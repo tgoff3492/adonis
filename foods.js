@@ -1,4 +1,4 @@
-/* Adonis food search: common foods with macros per serving, searchable offline.
+/* Meritum food search: common foods with macros per serving, searchable offline.
    Generic foods use USDA-style averages. Restaurant items are approximate and change over time.
    Row: [name, serving, protein g, carbs g, fat g, kcal override (alcohol), extra search words] */
 (function (root) {

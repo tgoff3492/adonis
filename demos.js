@@ -1,4 +1,4 @@
-/* Adonis exercise demos: a filmed clip when videos.js lists one, otherwise a simple drawn figure that plays each movement.
+/* Meritum exercise demos: a filmed clip when videos.js lists one, otherwise a simple drawn figure that plays each movement.
    Original artwork made in code (no photos, nothing licensed). One figure system, ~40 movement templates,
    every exercise in the library maps to one. Shared by index.html; Node can load it for checks. */
 (function (root) {

@@ -1,4 +1,4 @@
-/* Adonis plan engine: builds a 4-week plan from the questionnaire with fixed training rules.
+/* Meritum plan engine: builds a 4-week plan from the questionnaire with fixed training rules.
    Shared by index.html (the app) and lab.html (the Plan Lab). No network, no AI. */
 (function (root) {
 "use strict";

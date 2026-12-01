@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Adonis</title>
-<meta name="theme-color" content="#263A56" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1828" media="(prefers-color-scheme: dark)">
+<title>Meritum</title>
+<meta name="theme-color" content="#6E1F24" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#3E1014" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Adonis">
+<meta name="apple-mobile-web-app-title" content="Meritum">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Cinzel:wght@700&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#EEF0EC; --surface:#FFFFFF; --ink:#1D2C42; --muted:#5E6A78; --line:#E0E4DE; --field:#F3F5F2;
+  --bg:#F4EFE6; --surface:#FFFFFF; --ink:#1E1E22; --muted:#625B55; --line:#E4DCCF; --field:#F8F4EC;
   --protein:#C23B2E; --carbs:#2766B0; --fat:#C99414; --cal:#2E8B57; --focus:#2766B0;
-  --hero:#263A56; --hero-muted:#B9C4D3; --soft:#E2E8EF; --warnbg:#FBE7E4;
+  --hero:#6E1F24; --hero-muted:#E3CFC9; --soft:#EFE6DA; --warnbg:#FBE7E4; --gold:#E6C98E; --gold-btn:#D9B56E; --brand:#6E1F24;
   --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
   box-sizing:border-box;
@@ -30,15 +30,15 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#142033; --surface:#1E2D44; --ink:#E7EAE4; --muted:#A3AEBA; --line:#2E405A; --field:#263852;
+    --bg:#141214; --surface:#1F1B1D; --ink:#EDE7DD; --muted:#ABA298; --line:#352D2F; --field:#2A2427;
     --protein:#E0604F; --carbs:#7CAAE2; --fat:#E2B43A; --cal:#4DB07A; --focus:#7FB0EC;
-    --hero:#0E1828; --hero-muted:#9AA8BA; --soft:#2A3C56; --warnbg:#3A2526;
+    --hero:#3E1014; --hero-muted:#D3BBB5; --soft:#2E2628; --warnbg:#3A2526; --brand:#E6C98E;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#142033; --surface:#1E2D44; --ink:#E7EAE4; --muted:#A3AEBA; --line:#2E405A; --field:#263852;
+  --bg:#141214; --surface:#1F1B1D; --ink:#EDE7DD; --muted:#ABA298; --line:#352D2F; --field:#2A2427;
   --protein:#E0604F; --carbs:#7CAAE2; --fat:#E2B43A; --cal:#4DB07A; --focus:#7FB0EC;
-  --hero:#0E1828; --hero-muted:#9AA8BA; --soft:#2A3C56; --warnbg:#3A2526;
+  --hero:#3E1014; --hero-muted:#D3BBB5; --soft:#2E2628; --warnbg:#3A2526; --brand:#E6C98E;
 }
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -129,7 +129,7 @@ details.notes ul{margin:6px 0 0;padding-left:18px}
 #builder .in{max-width:560px;margin:0 auto;padding:16px 16px 120px}
 #builder .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 #builder .bar{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
-#builder .bar i{display:block;height:100%;background:var(--protein);transition:width .25s}
+#builder .bar i{display:block;height:100%;background:var(--gold-btn);transition:width .25s}
 #builder h2{font:700 28px/1.1 var(--display);margin:18px 0 6px}
 #auth{position:fixed;inset:0;z-index:45;background:var(--bg);overflow-y:auto;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 #auth .in{max-width:440px;margin:0 auto;padding:28px 18px 60px}
@@ -404,7 +404,7 @@ details.cue .fdemo{margin:8px 0 6px}
 #focus .fnav button{height:50px;border-radius:12px;border:1px solid var(--line);background:var(--field);font:700 18px var(--display);cursor:pointer;color:var(--ink)}
 #focus .fnav button:disabled{opacity:.4;cursor:default}
 #focus .fnav button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#focus .fnav button.fin2{background:var(--protein);border-color:var(--protein);color:#fff}
+#focus .fnav button.fin2{background:var(--gold-btn);border-color:var(--gold-btn);color:#1E1E22}
 body.focusing{overflow:hidden}
 body.focusing #rest{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 #rest{position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:30;max-width:536px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 12px 12px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
@@ -419,7 +419,7 @@ body.focusing #rest{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 @media (prefers-reduced-motion:reduce){#rest.go{animation:none}}
 #toast.win{background:var(--cal);color:#fff;font-size:17px;padding:12px 18px}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:69}
-#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:70;background:var(--fat);color:#263A56;font-weight:700;border-radius:24px;padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.25);width:max-content;max-width:min(92vw,420px);text-align:center}
+#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:70;background:var(--fat);color:#1E1E22;font-weight:700;border-radius:24px;padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.25);width:max-content;max-width:min(92vw,420px);text-align:center}
 .set .done{font-weight:700}
 
 .recap{background:var(--ink);color:var(--bg);border-radius:12px;padding:14px 16px;margin:14px 0 6px}
@@ -446,12 +446,12 @@ body.resting .wrap{padding-bottom:200px}
 .moves li{margin:4px 0}
 
 .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
-.wordmark{font:800 17px/1 var(--display);letter-spacing:.24em;color:var(--ink)}
+.wordmark{font:700 17px/1 "Cinzel",Georgia,serif;letter-spacing:.14em;color:var(--ink)}
 .brand{display:inline-flex;align-items:center;gap:9px}
 .brand .mark{width:34px;height:27px;color:var(--ink);flex:none}
 .mark-sm{width:26px;height:21px;color:var(--ink);flex:none;display:block}
 .sheetbrand{display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0 18px}
-.sheetbrand .mark{width:64px;height:51px;color:var(--ink)}
+.sheetbrand .mark{width:64px;height:51px;color:var(--brand)}
 .sheetbrand .wordmark{font-size:22px}
 #builder .top:has(+ .sheetbrand) .mark-sm{display:none}
 .iconbtn.person{width:38px;height:38px}
@@ -553,7 +553,7 @@ body.resting .wrap{padding-bottom:200px}
 .xbtn{border:0;background:none;color:var(--muted);font-size:16px;cursor:pointer;padding:4px 6px}
 .field select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);font:inherit}
 /* ---------- startup splash ---------- */
-#home{position:fixed;inset:0;z-index:50;background:#263A56;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:sp-out .4s 4.3s ease forwards}
+#home{position:fixed;inset:0;z-index:50;background:#6E1F24;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:sp-out .4s 4.3s ease forwards}
 #home[hidden]{display:none}
 #home.leaving{animation:sp-out .3s ease forwards;pointer-events:none}
 /* intro: the bar falls off the logo, the camera follows it down, it cracks the screen. Iron sharpening iron. */
@@ -562,9 +562,9 @@ body.resting .wrap{padding-bottom:200px}
 #home .in-logo svg{position:absolute;left:0;top:0;width:240px;height:190px}
 #home .in-bar{animation:in-bar 2.6s both linear;transform-origin:50% 59%}
 #home .in-quote{position:absolute;left:0;right:0;top:calc(170vh - 410px);height:240px;margin:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
-#home .in-quote i{display:flex;flex-direction:column;align-items:center;transform:rotate(-15deg);color:#ECEEEA;font:italic 800 clamp(40px,14.5vw,62px)/.9 var(--display);text-transform:uppercase;letter-spacing:.01em}
+#home .in-quote i{display:flex;flex-direction:column;align-items:center;transform:rotate(-15deg);color:#F4EFE6;font:italic 800 clamp(40px,14.5vw,62px)/.9 var(--display);text-transform:uppercase;letter-spacing:.01em}
 #home .in-quote span{display:block;animation:in-word .35s 2.4s both}
-#home .in-quote span:nth-of-type(2){color:#E0604F;animation-delay:2.6s}
+#home .in-quote span:nth-of-type(2){color:#E6C98E;animation-delay:2.6s}
 #home .in-quote span:nth-of-type(3){animation-delay:2.8s}
 #home .in-crack{position:absolute;left:50%;top:calc(170vh - 590px);width:390px;height:844px;margin-left:-195px;overflow:visible;pointer-events:none}
 #home .in-crack path{stroke-dasharray:1;stroke-dashoffset:1;animation:in-crack .35s 2.13s both ease-out}
@@ -609,8 +609,8 @@ html{background:var(--hero)}
 body{min-height:100vh}
 .wrap{padding-bottom:124px}
 header{position:relative;top:auto;margin:0 -16px;padding:14px 16px 40px;background:var(--hero);color:#fff;border:0;box-shadow:0 0 0 100vmax var(--hero);clip-path:inset(0 -100vmax)}
-header .brand .mark{color:#ECEEEA}
-header .wordmark{color:#fff}
+header .brand .mark{color:var(--gold)}
+header .wordmark{color:var(--gold)}
 header .iconbtn,header .todaybtn{background:rgba(255,255,255,.12);border:0;color:#fff}
 header .datebar h1{font:700 22px/1 var(--display);color:#fff}
 header .datebar h1 small{color:var(--hero-muted);font-size:14px}
@@ -691,35 +691,27 @@ h2{font:700 22px/1.1 var(--display)}
 .mtile .mb{height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin-top:10px}
 .mtile .mb i{display:block;height:100%;border-radius:3px}
 .primary.start,.hero2 .primary.start{font:700 17px/1.2 var(--body);font-style:normal;text-transform:none;letter-spacing:0}
-.primary.start,.hero2 .primary.start,.linkbtn.go{background:#C23B2E;color:#fff}
+.primary.start,.hero2 .primary.start,.linkbtn.go{background:var(--gold-btn);border-color:var(--gold-btn);color:#1E1E22}
 </style>
 </head>
 <body class="on-home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-  <symbol id="adonis-mark" viewBox="150 330 724 572">
-    <clipPath id="am-clip"><rect x="0" y="0" width="1024" height="852"/></clipPath>
-    <path clip-path="url(#am-clip)" d="M300 912 L512 352 L724 912" fill="none" stroke="currentColor" stroke-width="128" stroke-linejoin="miter" stroke-miterlimit="10"/>
-    <rect x="200" y="650" width="624" height="34" rx="6" fill="currentColor"/>
-    <rect x="214" y="562" width="52" height="210" rx="10" fill="#C23B2E"/>
-    <rect x="166" y="597" width="40" height="140" rx="9" fill="#C23B2E"/>
-    <rect x="758" y="562" width="52" height="210" rx="10" fill="#C23B2E"/>
-    <rect x="818" y="597" width="40" height="140" rx="9" fill="#C23B2E"/>
-  </symbol></defs></svg>
+  <symbol id="adonis-mark" viewBox="22 38 156 130"><g fill="currentColor"><ellipse cx="66" cy="147.9" rx="3.5" ry="13" transform="rotate(120 66 147.9)"/><ellipse cx="41.1" cy="123" rx="3.5" ry="13" transform="rotate(150 41.1 123)"/><ellipse cx="32" cy="89" rx="3.5" ry="13" transform="rotate(180 32 89)"/><ellipse cx="41.1" cy="55" rx="3.5" ry="13" transform="rotate(210 41.1 55)"/><ellipse cx="134" cy="147.9" rx="3.5" ry="13" transform="rotate(60 134 147.9)"/><ellipse cx="158.9" cy="123" rx="3.5" ry="13" transform="rotate(30 158.9 123)"/><ellipse cx="168" cy="89" rx="3.5" ry="13" transform="rotate(0 168 89)"/><ellipse cx="158.9" cy="55" rx="3.5" ry="13" transform="rotate(-30 158.9 55)"/><path d="M87 163L88.5 149L94.5 156L100 145L105.5 156L111.5 149L113 163Z"/><circle cx="88.5" cy="147.5" r="2"/><circle cx="100" cy="143.5" r="2.2"/><circle cx="111.5" cy="147.5" r="2"/><path d="M127.9 52.3 128.6 62.3 101.3 109.7Q101.3 109.7 100.4 111.3Q99.5 112.9 98.7 115.2Q97.8 117.6 97.7 119.8H96.9L93.2 111.8ZM65.5 111.3V118H55.3V117.1Q55.4 117.1 56.1 117.1Q56.8 117.1 56.8 117.1Q59.3 117.1 61.2 115.6Q63.1 114 63.5 111.3ZM69.6 112.8Q69.6 112.8 69.6 112.9Q69.6 113 69.6 113.2Q69.6 114.7 70.6 115.9Q71.7 117.2 73.2 117.2H74.6V118H68.9V112.8ZM71.1 52.3H72L75.2 61.5L69 118H62.6ZM72 52.3 102.1 101.7 96.9 119.8 69.6 74.1ZM128.7 52.3 137.5 118H122.7L118 75.7L127.9 52.3ZM134.6 111.3H136.6Q137.1 114 139 115.6Q140.9 117.1 143.3 117.1Q143.3 117.1 144 117.1Q144.7 117.1 144.8 117.1V118H134.6ZM122.1 112.8H122.8V118H117.1V117.2H118.6Q120.1 117.2 121.1 115.9Q122.1 114.7 122.1 113.2Q122.1 113 122.1 112.9Q122.1 112.8 122.1 112.8Z"/></g></symbol></defs></svg>
 <section id="home" aria-label="Iron sharpening iron. Tap to skip.">
   <div class="in-cam">
     <div class="in-logo">
-      <svg viewBox="150 330 724 572" aria-hidden="true"><clipPath id="in-clip"><rect x="0" y="0" width="1024" height="852"/></clipPath><path clip-path="url(#in-clip)" d="M300 912 L512 352 L724 912" fill="none" stroke="#ECEEEA" stroke-width="128" stroke-miterlimit="10"/></svg>
-      <svg class="in-bar" viewBox="150 330 724 572" aria-hidden="true"><rect x="200" y="650" width="624" height="34" rx="6" fill="#ECEEEA"/><rect x="214" y="562" width="52" height="210" rx="10" fill="#C23B2E"/><rect x="166" y="597" width="40" height="140" rx="9" fill="#C23B2E"/><rect x="758" y="562" width="52" height="210" rx="10" fill="#C23B2E"/><rect x="818" y="597" width="40" height="140" rx="9" fill="#C23B2E"/></svg>
+      <svg viewBox="150 330 724 572" aria-hidden="true"><g transform="translate(282 243) scale(2.3)" fill="#E6C98E"><ellipse cx="66" cy="147.9" rx="3.5" ry="13" transform="rotate(120 66 147.9)"/><ellipse cx="41.1" cy="123" rx="3.5" ry="13" transform="rotate(150 41.1 123)"/><ellipse cx="32" cy="89" rx="3.5" ry="13" transform="rotate(180 32 89)"/><ellipse cx="41.1" cy="55" rx="3.5" ry="13" transform="rotate(210 41.1 55)"/><ellipse cx="134" cy="147.9" rx="3.5" ry="13" transform="rotate(60 134 147.9)"/><ellipse cx="158.9" cy="123" rx="3.5" ry="13" transform="rotate(30 158.9 123)"/><ellipse cx="168" cy="89" rx="3.5" ry="13" transform="rotate(0 168 89)"/><ellipse cx="158.9" cy="55" rx="3.5" ry="13" transform="rotate(-30 158.9 55)"/><path d="M87 163L88.5 149L94.5 156L100 145L105.5 156L111.5 149L113 163Z"/><circle cx="88.5" cy="147.5" r="2"/><circle cx="100" cy="143.5" r="2.2"/><circle cx="111.5" cy="147.5" r="2"/><path d="M127.9 52.3 128.6 62.3 101.3 109.7Q101.3 109.7 100.4 111.3Q99.5 112.9 98.7 115.2Q97.8 117.6 97.7 119.8H96.9L93.2 111.8ZM65.5 111.3V118H55.3V117.1Q55.4 117.1 56.1 117.1Q56.8 117.1 56.8 117.1Q59.3 117.1 61.2 115.6Q63.1 114 63.5 111.3ZM69.6 112.8Q69.6 112.8 69.6 112.9Q69.6 113 69.6 113.2Q69.6 114.7 70.6 115.9Q71.7 117.2 73.2 117.2H74.6V118H68.9V112.8ZM71.1 52.3H72L75.2 61.5L69 118H62.6ZM72 52.3 102.1 101.7 96.9 119.8 69.6 74.1ZM128.7 52.3 137.5 118H122.7L118 75.7L127.9 52.3ZM134.6 111.3H136.6Q137.1 114 139 115.6Q140.9 117.1 143.3 117.1Q143.3 117.1 144 117.1Q144.7 117.1 144.8 117.1V118H134.6ZM122.1 112.8H122.8V118H117.1V117.2H118.6Q120.1 117.2 121.1 115.9Q122.1 114.7 122.1 113.2Q122.1 113 122.1 112.9Q122.1 112.8 122.1 112.8Z"/></g></svg>
+      <svg class="in-bar" viewBox="150 330 724 572" aria-hidden="true"><rect x="200" y="650" width="624" height="34" rx="6" fill="#F4EFE6"/><rect x="214" y="562" width="52" height="210" rx="10" fill="#E6C98E"/><rect x="166" y="597" width="40" height="140" rx="9" fill="#E6C98E"/><rect x="758" y="562" width="52" height="210" rx="10" fill="#E6C98E"/><rect x="818" y="597" width="40" height="140" rx="9" fill="#E6C98E"/></svg>
     </div>
     <p class="in-quote" aria-hidden="true"><i><span>Iron</span><span>sharpening</span><span>iron</span></i></p>
-    <svg class="in-crack" viewBox="0 0 390 844" aria-hidden="true"><g fill="none" stroke="#DCE3EC" stroke-opacity=".8" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path pathLength="1" d="M69 590 L44 552 L14 518 L-5 504"/><path pathLength="1" d="M69 590 L92 548 L118 502 L150 430"/><path pathLength="1" d="M69 590 L22 600 L-5 596"/><path pathLength="1" d="M69 590 L52 650 L32 720 L12 850"/><path pathLength="1" d="M69 590 L98 660 L128 760 L150 850"/><path pathLength="1" d="M69 590 L120 600 L195 588"/><path pathLength="1" d="M14 518 Q 2 560 22 600"/><path pathLength="1" d="M118 502 Q 140 552 120 600"/><path pathLength="1" d="M32 720 Q 64 742 98 660"/><path pathLength="1" d="M44 552 L70 530"/><path pathLength="1" d="M 321 590 L 346 552 L 376 518 L 395 504"/><path pathLength="1" d="M 321 590 L 298 548 L 272 502 L 240 430"/><path pathLength="1" d="M 321 590 L 368 600 L 395 596"/><path pathLength="1" d="M 321 590 L 338 650 L 358 720 L 378 850"/><path pathLength="1" d="M 321 590 L 292 660 L 262 760 L 240 850"/><path pathLength="1" d="M 321 590 L 270 600 L 195 588"/><path pathLength="1" d="M 376 518 Q 388 560 368 600"/><path pathLength="1" d="M 272 502 Q 250 552 270 600"/><path pathLength="1" d="M 358 720 Q 326 742 292 660"/><path pathLength="1" d="M 346 552 L 320 530"/></g><path pathLength="1" d="M52 572 L74 566 L90 580 L84 606 L62 610 L48 594 Z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/><path pathLength="1" d="M 338 572 L 316 566 L 300 580 L 306 606 L 328 610 L 342 594 Z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/></svg>
+    <svg class="in-crack" viewBox="0 0 390 844" aria-hidden="true"><g fill="none" stroke="#EBD7AE" stroke-opacity=".8" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path pathLength="1" d="M69 590 L44 552 L14 518 L-5 504"/><path pathLength="1" d="M69 590 L92 548 L118 502 L150 430"/><path pathLength="1" d="M69 590 L22 600 L-5 596"/><path pathLength="1" d="M69 590 L52 650 L32 720 L12 850"/><path pathLength="1" d="M69 590 L98 660 L128 760 L150 850"/><path pathLength="1" d="M69 590 L120 600 L195 588"/><path pathLength="1" d="M14 518 Q 2 560 22 600"/><path pathLength="1" d="M118 502 Q 140 552 120 600"/><path pathLength="1" d="M32 720 Q 64 742 98 660"/><path pathLength="1" d="M44 552 L70 530"/><path pathLength="1" d="M 321 590 L 346 552 L 376 518 L 395 504"/><path pathLength="1" d="M 321 590 L 298 548 L 272 502 L 240 430"/><path pathLength="1" d="M 321 590 L 368 600 L 395 596"/><path pathLength="1" d="M 321 590 L 338 650 L 358 720 L 378 850"/><path pathLength="1" d="M 321 590 L 292 660 L 262 760 L 240 850"/><path pathLength="1" d="M 321 590 L 270 600 L 195 588"/><path pathLength="1" d="M 376 518 Q 388 560 368 600"/><path pathLength="1" d="M 272 502 Q 250 552 270 600"/><path pathLength="1" d="M 358 720 Q 326 742 292 660"/><path pathLength="1" d="M 346 552 L 320 530"/></g><path pathLength="1" d="M52 572 L74 566 L90 580 L84 606 L62 610 L48 594 Z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/><path pathLength="1" d="M 338 572 L 316 566 L 300 580 L 306 606 L 328 610 L 342 594 Z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/></svg>
     <div class="in-flash"></div>
   </div>
 </section>
 <script>/* the intro plays once a day */try{const k="adonis-intro-day",d=new Date(),t=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();if(localStorage.getItem(k)===t){document.getElementById("home").hidden=true;document.body.classList.remove("on-home");}else localStorage.setItem(k,t);}catch(e){}</script>
 <div class="wrap">
   <header>
-    <div class="topbar"><span class="brand" aria-label="Adonis"><svg class="mark" aria-hidden="true"><use href="#adonis-mark"/></svg><span class="wordmark">ADONIS</span></span><div class="modesw" id="modesw" role="group" aria-label="Mode" hidden><button data-mode="me" aria-pressed="true">My training</button><button data-mode="coach" aria-pressed="false">Coach</button></div><button class="iconbtn person" id="menu" aria-label="Your account and settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20.5c1.6-3.6 4.6-5.5 8-5.5s6.4 1.9 8 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+    <div class="topbar"><span class="brand" aria-label="Meritum"><svg class="mark" aria-hidden="true"><use href="#adonis-mark"/></svg><span class="wordmark">MERITUM</span></span><div class="modesw" id="modesw" role="group" aria-label="Mode" hidden><button data-mode="me" aria-pressed="true">My training</button><button data-mode="coach" aria-pressed="false">Coach</button></div><button class="iconbtn person" id="menu" aria-label="Your account and settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20.5c1.6-3.6 4.6-5.5 8-5.5s6.4 1.9 8 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
     <div class="datebar">
       <button class="iconbtn" id="prev" aria-label="Previous day">‹</button>
       <h1 id="dtitle">Today<small id="dsub"></small></h1>
@@ -732,13 +724,13 @@ h2{font:700 22px/1.1 var(--display)}
   <main id="main"></main>
 </div>
 <section id="builder" hidden aria-label="Build my plan"></section>
-<section id="auth" hidden aria-label="Sign in to Adonis"></section>
+<section id="auth" hidden aria-label="Sign in to Meritum"></section>
 <section id="scanner" hidden aria-label="Barcode scanner">
   <video id="scanvid" playsinline muted autoplay></video>
   <div class="scanframe" aria-hidden="true"></div>
   <div class="scantop"><button class="iconbtn" id="scanclose" aria-label="Close scanner">✕</button><span id="scanmsg" role="status">Point your camera at the barcode</span></div>
   <form class="scanbottom" id="scantype"><label for="scancode">Or type the number under the barcode</label><div class="row2"><input id="scancode" inputmode="numeric" autocomplete="off" placeholder="e.g. 049000028911"><button class="linkbtn go" type="submit">Look up</button></div>
-  <p class="tip" style="color:#c9d1db">Looks up the number in Open Food Facts, a free public food database. Nothing else leaves your phone.</p></form>
+  <p class="tip" style="color:#E3CFC9">Looks up the number in Open Food Facts, a free public food database. Nothing else leaves your phone.</p></form>
 </section>
 <section id="focus" hidden aria-label="Workout mode"></section>
 <div id="rest" hidden role="timer" aria-live="off"></div>
@@ -839,12 +831,12 @@ function backupBanner(){
   return `<div class="msg adj"><p>${days===null ? "You haven't backed up yet." : `It's been ${days} days since your last backup.`} Your logs live only on this phone, so a backup keeps them safe.</p><div class="acts"><button class="linkbtn go" id="export">Save backup</button><button class="linkbtn" data-act="backup-later">Later</button></div></div>`;
 }
 async function exportData(){
-  const name = `adonis-backup-${todayStr()}.json`;
+  const name = `meritum-backup-${todayStr()}.json`;
   const blob = new Blob([JSON.stringify({app:"adonis",version:1,exported:new Date().toISOString(),...S},null,1)],{type:"application/json"});
   try{
     const file = new File([blob], name, {type:"application/json"});
     if(navigator.canShare && navigator.canShare({files:[file]})){
-      await navigator.share({files:[file], title:"Adonis backup"});
+      await navigator.share({files:[file], title:"Meritum backup"});
       markBackup(); setStatus("Backup saved"); return;
     }
   }catch(e){ if(e && e.name==="AbortError") return; }
@@ -869,7 +861,7 @@ async function importData(file){
     if(o.foods) S.foods = {...(S.foods||{}), ...o.foods};
     if(Array.isArray(o.sgoals)) S.sgoals = o.sgoals;
     cacheLocal(); render(); setStatus("Backup restored");
-  }catch(e){ setStatus("That file isn't an Adonis backup.") }
+  }catch(e){ setStatus("That file isn't a Meritum backup.") }
 }
 
 /* ---------- header ---------- */
@@ -971,7 +963,7 @@ function isTrainingDay(d){
   const dd = dayDef(p.dn); return dd && !dd.rest;
 }
 function todayTargets(){ return targetsOn(cur); }
-// own = Adonis's own numbers, ignoring anything a coach has set
+// own = Meritum's own numbers, ignoring anything a coach has set
 function targetsOn(d, own){
   const r = nutriNow(d), ct = own ? null : coachTargets();
   if(ct) return {cal:ct.cal, protein:ct.protein, carbs:ct.carbs, fat:ct.fat, r, coach:true};
@@ -1006,8 +998,8 @@ function planNotes(){
   return h;
 }
 function renderTrain(){
-  if(!S.plan) return `<h2>Let's build your plan</h2><p class="sub">Answer a few quick questions and Adonis builds a 4-week plan around your goal, schedule, equipment and anything you need to work around.</p>
-    <button class="primary" id="build" style="background:var(--protein);color:#fff">Build my plan</button>
+  if(!S.plan) return `<h2>Let's build your plan</h2><p class="sub">Answer a few quick questions and Meritum builds a 4-week plan around your goal, schedule, equipment and anything you need to work around.</p>
+    <button class="primary" id="build" style="background:var(--gold-btn);color:#1E1E22">Build my plan</button>
     <p class="sub" style="margin-top:14px">Moving from another phone? Tap the person icon at the top and choose Restore from backup.</p>`;
   const p = progInfo(cur), D = day(cur);
   if(p.before) return planCard()+`<h2>Not started yet</h2><p class="sub">Your program starts ${esc(parse(S.settings.start).toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"}))}. Change the start date on the Body tab.</p>`;
@@ -1182,13 +1174,13 @@ function renderEat(){
       <div class="k" style="margin-top:6px">Protein ${T.protein} g · Carbs ${T.carbs} g · Fat ${T.fat} g</div>
       ${coachActs?`<div class="acts">${coachActs}</div>`:""}</div>`;
   } else if(!S.nutri){
-    top = `<h2>Let's set up your nutrition</h2><p class="sub">A few quick questions and Adonis sets your daily calories, protein, carbs and fat. It updates itself as your weight and training change.</p>
-      <button class="primary" data-act="nutri-edit" style="background:var(--protein);color:#fff">Set up my nutrition</button>${ct?`<div class="nsum">${coachRow}<div class="acts">${coachActs}</div></div>`:""}`;
+    top = `<h2>Let's set up your nutrition</h2><p class="sub">A few quick questions and Meritum sets your daily calories, protein, carbs and fat. It updates itself as your weight and training change.</p>
+      <button class="primary" data-act="nutri-edit" style="background:var(--gold-btn);color:#1E1E22">Set up my nutrition</button>${ct?`<div class="nsum">${coachRow}<div class="acts">${coachActs}</div></div>`:""}`;
   } else {
     const canCut = r.status!=="pregnant" && !(r.cut && !r.cut.done);
     top = `${eatMessages(r)}<div class="nsum">${coachRow}
       <div class="acts" style="margin-top:0">${canCut?`<button class="linkbtn" data-act="start-cut">${r.goal==="cut"?"Set how long to cut":"Start a cut"}</button>`:""}${r.cut && !r.cut.done?`<button class="linkbtn" data-act="cut-end">End cut early</button>`:""}${r.status==="breastfeeding"?`<button class="linkbtn" data-act="bf-stop">Stopped breastfeeding</button>`:""}${coachActs}<button class="linkbtn" data-act="nutri-edit">Edit my answers</button><button class="linkbtn" data-act="nutri-why">How this is calculated</button></div>
-      ${T.coach?`<p class="tip" style="margin:10px 0 0">Adonis's own estimate today: ${(()=>{ const o = targetsOn(cur, true); return `${o.cal.toLocaleString()} cal · ${o.protein} g protein`; })()}. Your coach's numbers are what count toward your goals.</p>`:""}
+      ${T.coach?`<p class="tip" style="margin:10px 0 0">Meritum's own estimate today: ${(()=>{ const o = targetsOn(cur, true); return `${o.cal.toLocaleString()} cal · ${o.protein} g protein`; })()}. Your coach's numbers are what count toward your goals.</p>`:""}
       <div id="why" hidden>${whyBlock(r)}</div></div>`;
   }
   const list = D.food.length ? D.food.map((f,i)=>`
@@ -1336,9 +1328,9 @@ function bfResult(D){
   const sex = bfSex();
   if(how==="tape"){
     const need = [!num(D.waist)&&"waist", !(num(D.neck)||lastField("neck",cur))&&"neck", sex==="female"&&!(num(D.hips)||lastField("hips",cur))&&"hips"].filter(Boolean);
-    return `<span class="tip">${need.length ? `Enter your ${need.join(" and ")} and Adonis works out your body fat.` : "Those numbers don't add up. Double-check your waist and neck."}</span>`;
+    return `<span class="tip">${need.length ? `Enter your ${need.join(" and ")} and Meritum works out your body fat.` : "Those numbers don't add up. Double-check your waist and neck."}</span>`;
   }
-  return `<span class="tip">Enter all three skinfolds in millimeters and Adonis works out your body fat.</span>`;
+  return `<span class="tip">Enter all three skinfolds in millimeters and Meritum works out your body fat.</span>`;
 }
 function bodyFatCard(D){
   const how = bfMethod(), sex = bfSex(), t = todayStr();
@@ -1582,7 +1574,7 @@ function progressView(){
   }
   // strength goals
   const goals = S.sgoals || [];
-  h += `<h2>Strength goals</h2>${goals.length?"":`<p class="sub">Pick a benchmark to chase, like a 225 lb bench, 15 pull-ups or a sub-8 mile. Adonis tracks how close you are and when you'll get there.</p>`}
+  h += `<h2>Strength goals</h2>${goals.length?"":`<p class="sub">Pick a benchmark to chase, like a 225 lb bench, 15 pull-ups or a sub-8 mile. Meritum tracks how close you are and when you'll get there.</p>`}
     ${goals.map(goalCard).join("")}
     <button class="primary" data-sg="add" style="margin-top:4px">Add a strength goal</button>`;
   // goal + program settings
@@ -1717,7 +1709,7 @@ function testForm(g){
   const f = kind === "run"
     ? `<div class="field wide"><label for="sgt-t">Your time</label><input id="sgt-t" inputmode="text" placeholder="${esc(fmtTime(g.sec))}"><p class="tip">Time yourself over the full ${esc(sgLabel(g))}. A watch or phone app works.</p></div>`
     : kind === "lift"
-    ? `<div class="field" style="grid-column:span 2"><label for="sgt-w">Weight lb</label><input id="sgt-w" inputmode="decimal"></div><div class="field" style="grid-column:span 2"><label for="sgt-r">Reps</label><input id="sgt-r" inputmode="numeric" value="1"></div><p class="tip" style="grid-column:1/-1;margin:0">Your best set. Adonis works out your estimated max from it.</p>`
+    ? `<div class="field" style="grid-column:span 2"><label for="sgt-w">Weight lb</label><input id="sgt-w" inputmode="decimal"></div><div class="field" style="grid-column:span 2"><label for="sgt-r">Reps</label><input id="sgt-r" inputmode="numeric" value="1"></div><p class="tip" style="grid-column:1/-1;margin:0">Your best set. Meritum works out your estimated max from it.</p>`
     : `<div class="field wide"><label for="sgt-r">Reps in one set</label><input id="sgt-r" inputmode="numeric"><p class="tip">One all-out set, full range of motion.</p></div>`;
   const shown = t => kind === "run" ? fmtTime(t.sec) : kind === "lift" ? `${t.w} lb × ${t.r}` : `${t.r} reps`;
   return `<p class="sub">${esc(goalTitle(g))}</p><div class="card"><div class="row">
@@ -1875,7 +1867,7 @@ const TQ = [
     : [["muscle","Build muscle"],["fatloss","Lose fat and keep muscle"],["strength","Get stronger"],["general","General fitness"]]},
   {k:"experience", t:a=> a.track==="cardio" ? "How fit are you right now?" : a.track==="functional" ? "How experienced are you with training?" : "How long have you been lifting consistently?",
     opts:a=> a.track==="cardio" ? [["1","Just getting started"],["2","I work out a few times a week"],["3","I train hard most weeks"]] : [["1","Under 6 months"],["2","6 months to 2 years"],["3","2+ years"]]},
-  {k:"cardio", multi:true, only:a=>a.track==="cardio" || a.track==="hybrid", t:"What cardio do you like?", sub:"Pick everything you'd do. Adonis mixes them up.",
+  {k:"cardio", multi:true, only:a=>a.track==="cardio" || a.track==="hybrid", t:"What cardio do you like?", sub:"Pick everything you'd do. Meritum mixes them up.",
     opts:[["run","Running"],["bike","Cycling or spin bike"],["row","Rowing"],["swim","Swimming"],["walk","Walking or hiking"],["elliptical","Elliptical or stair climber"]]},
   {k:"days", t:"How many days a week can you train?", opts:[["2","2 days"],["3","3 days"],["4","4 days"],["5","5 days"],["6","6 days"]]},
   {k:"time", t:"How long is each workout?", opts:[["30","30 minutes"],["45","45 minutes"],["60","60 minutes"],["75","75+ minutes"]]},
@@ -1884,7 +1876,7 @@ const TQ = [
     opts:[["bb","Barbell and rack"],["db_light","Dumbbells (light set)"],["db_full","Dumbbells (full set)"],["bench","Bench"],["cab","Cables or machines"],["pu","Pull-up bar"],["band","Resistance bands"],["mb","Medicine ball or slam ball"],["kb","Kettlebells"],["none","None (bodyweight only)"]]},
   {k:"around", multi:true, t:"Anything we should plan around?", sub:"Check all that apply.", none:"none", excl:[["pregnant","postpartum"]],
     opts:[["shoulders","Shoulders"],["lowback","Lower back"],["knees","Knees"],["wrists","Elbows or wrists"],["pelvic","Pelvic floor or bladder leaks","Adds a pelvic floor warm-up and skips jumping"],["pregnant","Pregnant"],["postpartum","Postpartum"],["none","None"]]},
-  {k:"dueDate", type:"fields", only:a=>(a.around||[]).includes("pregnant"), t:"When is your due date?", sub:"Adonis uses it to keep your workouts and nutrition right for each stage, automatically.",
+  {k:"dueDate", type:"fields", only:a=>(a.around||[]).includes("pregnant"), t:"When is your due date?", sub:"Meritum uses it to keep your workouts and nutrition right for each stage, automatically.",
     fields:[{k:"dueDate", label:"Due date", type:"date", wide:true}],
     check:a=>{ if(!a.dueDate) return "Enter your due date."; const d=N.daysBetween(a.dueDate, todayStr()); if(d<-21||d>290) return "That date doesn't look right. Check the year."; return ""; }},
   {k:"prePreg", only:a=>(a.around||[]).includes("pregnant"), t:"Before pregnancy, how hard were you training?", sub:"Your plan matches the intensity you're used to. Every exercise has an Easier option.", opts:[["1","Not much"],["2","A few times a week, moderate"],["3","Hard, most days"]]},
@@ -1900,7 +1892,7 @@ const NQ = [
     check:a=>{ if(!(+a.age>=14 && +a.age<=90)) return "Enter an age between 14 and 90.";
       if(!(+a.weight>=70 && +a.weight<=600)) return "Enter your weight in pounds.";
       const h=(+a.hFt||0)*12+(+a.hIn||0); if(!(h>=48 && h<=90)) return "Enter your height in feet and inches."; return ""; }},
-  {k:"status", only:a=>a.sex==="female", t:"Are you pregnant or breastfeeding?", sub:"Adonis adjusts your calories automatically for either one.", opts:[["none","Neither"],["pregnant","Pregnant"],["breastfeeding","Breastfeeding"]]},
+  {k:"status", only:a=>a.sex==="female", t:"Are you pregnant or breastfeeding?", sub:"Meritum adjusts your calories automatically for either one.", opts:[["none","Neither"],["pregnant","Pregnant"],["breastfeeding","Breastfeeding"]]},
   {k:"dueDate", type:"fields", only:a=>a.sex==="female" && a.status==="pregnant", t:"When is your due date?", fields:[{k:"dueDate", label:"Due date", type:"date", wide:true}],
     check:a=>{ if(!a.dueDate) return "Enter your due date."; const d=N.daysBetween(a.dueDate, todayStr()); if(d<-21||d>290) return "That date doesn't look right. Check the year."; return ""; }},
   {k:"babyMonths", only:a=>a.sex==="female" && a.status==="breastfeeding", t:"How old is your baby?", opts:[["2","Under 6 months"],["8","6 months or older"]]},
@@ -2059,7 +2051,7 @@ const OV_CELL = {"Easy cardio + strength":"Easy + lift", "Tempo + strength":"Tem
 const OV_SHORT = n => OV_CELL[n] || n.replace(/^Full body /, "Full ").replace(/ recovery$/i, "");
 function ovSplitLine(title){
   const t = String(title).replace(/,\s*\d+ days?$/i, "").replace(/^Full body/i, "full body"), lc = t.charAt(0).toLowerCase() + t.slice(1);
-  return `Adonis built ${/^[aeiou]/i.test(lc) ? "an" : "a"} ${lc} plan around that`;
+  return `Meritum built ${/^[aeiou]/i.test(lc) ? "an" : "a"} ${lc} plan around that`;
 }
 function ovList(arr){ return arr.length < 2 ? arr.join("") : arr.slice(0,-1).join(", ") + " and " + arr[arr.length-1]; }
 function ovWeekTag(note, w){
@@ -2133,7 +2125,7 @@ function overviewHTML(fresh){
   return `<div class="ov-hero"><div class="k">${fresh ? "Built for you" : "Your current block"}</div><h3>${esc(P.title)}</h3><div class="when">${esc(fmt(start,{month:"long",day:"numeric"}))} to ${esc(fmt(end,{month:"long",day:"numeric"}))}</div>
       <div class="ov-nums"><div><b>${nTrain}</b><span>days a week</span></div><div><b>${mins||"—"}</b><span>minutes each</span></div><div><b>${workouts}</b><span>workouts total</span></div></div></div>
     ${P.warning?`<div class="warn"><b>Stop and call your provider</b> ${esc(P.warning.replace(/^Stop and call your OB or midwife if you notice /,"if you notice "))}</div>`:""}
-    <h2>What Adonis built</h2><div class="card ov-write">${paras.map(x=>`<p>${esc(x)}</p>`).join("")}</div>
+    <h2>What Meritum built</h2><div class="card ov-write">${paras.map(x=>`<p>${esc(x)}</p>`).join("")}</div>
     ${P.notes && P.notes.length?`<div class="card"><ul style="margin:0;padding-left:18px">${P.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`:""}
     <h2>Your 4 weeks</h2><p class="sub">Tap any day to jump to it.</p>
     <div class="ov-cal" role="group" aria-label="4-week calendar"><div></div>${heads}${rows}</div>
@@ -2226,7 +2218,7 @@ function cutSummary(el){
   const end = parse(addDays(todayStr(), cut.weeks*7)).toLocaleDateString(undefined,{month:"long",day:"numeric"});
   sumShell(el, `${r.cal.toLocaleString()} calories a day`, `${cut.weeks}-week cut, ending ${end}`,
     `<div class="card"><dl class="kv"><dt>Protein</dt><dd>${r.protein} g</dd><dt>Carbs</dt><dd>${r.carbs} g</dd><dt>Fat</dt><dd>${r.fat} g</dd><dt>Planned loss</dt><dd>about ${Math.abs(Math.round(r.delta/500*10)/10)} lb a week</dd></dl></div>
-    <p class="sub">Keep lifting heavy during the cut. It tells your body to hold on to muscle. Adonis checks your weekly trend and suggests changes if you're losing too fast or too slow.</p>
+    <p class="sub">Keep lifting heavy during the cut. It tells your body to hold on to muscle. Meritum checks your weekly trend and suggests changes if you're losing too fast or too slow.</p>
     ${r.notes.length?`<div class="card"><ul style="margin:0;padding-left:18px">${r.notes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}`, "Start my cut");
 }
 function startCut(){
@@ -2500,7 +2492,7 @@ function heroToday(){
   const dn = parse(cur).toLocaleDateString(undefined,{weekday:"long", month:"short", day:"numeric"});
   const head = !S.plan ? "Let's get rolling" : p.before ? "Almost go time" : P.rest ? (P.name==="Rest" ? "Rest day" : "Recovery day") : `${P.name} day`;
   const tag = TAGLINES[(diff(cur, "2026-01-01") % TAGLINES.length + TAGLINES.length) % TAGLINES.length];
-  const kick = !S.plan ? "Welcome to Adonis" : p.before ? "Starting soon" : `Week ${p.week} of 4${isToday?"":` · ${dn}`}`;
+  const kick = !S.plan ? "Welcome to Meritum" : p.before ? "Starting soon" : `Week ${p.week} of 4${isToday?"":` · ${dn}`}`;
   return `<span class="hk">${esc(kick)}</span><div class="hh">${esc(head)}</div><p class="hs">${esc(tag)}</p>`;
 }
 function heroTrain(){
@@ -2555,7 +2547,7 @@ function renderToday(){
   if(COACHING && COACHING.note && COACHING.note.text) h += `<div class="tcard coachnote"><div class="th"><b>From ${esc(COACHING.coachName)}</b>${COACHING.note.t?`<span>${esc(ago(COACHING.note.t))}</span>`:""}</div><p>${esc(COACHING.note.text)}</p></div>`;
 
   // workout
-  if(!S.plan) h += `<div class="tcard"><div class="th"><b>Your training plan</b></div><p>Answer a few quick questions and Adonis builds a 4-week plan around your goal, schedule and equipment.</p><button class="primary" id="build" style="background:var(--protein);color:#fff">Build my plan</button></div>`;
+  if(!S.plan) h += `<div class="tcard"><div class="th"><b>Your training plan</b></div><p>Answer a few quick questions and Meritum builds a 4-week plan around your goal, schedule and equipment.</p><button class="primary" id="build" style="background:var(--gold-btn);color:#1E1E22">Build my plan</button></div>`;
   else if(p.before) h += `<div class="tcard"><div class="th"><b>Training</b></div><p>Your program starts ${esc(parse(S.settings.start).toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"}))}.</p></div>`;
   else if(P.rest){
     const did = D.recovery || [];
@@ -2864,7 +2856,7 @@ const FEEDBACK_EMAIL = "feedback.adonisapp@gmail.com";   // set to the feedback 
 const APP_VERSION = "2026.11.20.4";   // bump with the cache VERSION in sw.js on every release
 function openMenu(){
   const u = Cloud.user;
-  openSheet("Your Adonis", `<div class="sheetbrand"><svg class="mark" aria-hidden="true"><use href="#adonis-mark"/></svg><span class="wordmark">ADONIS</span></div><div class="menu-list">
+  openSheet("Your Meritum", `<div class="sheetbrand"><svg class="mark" aria-hidden="true"><use href="#adonis-mark"/></svg><span class="wordmark">MERITUM</span></div><div class="menu-list">
     ${u ? `<button class="menu-item" data-menu="account"><span class="avatar" aria-hidden="true">${esc(initial(u))}</span><span>${esc(u.displayName || "Your account")}<small>${esc(u.email || "")}</small></span></button>` : ""}
     ${u ? `<button class="menu-item" data-coach="mine"><span>Your coach<small>${COACH.mine ? `Linked to ${esc(COACH.mine.name)}` : "Have a trainer? Enter their invite code"}</small></span></button>
     <button class="menu-item" data-coach="coach"><span>Coach mode<small>${coachOn() ? "Your clients and invite code" : "For trainers with an activation code"}</small></span></button>` : ""}
@@ -2872,7 +2864,7 @@ function openMenu(){
     <button class="menu-item" data-menu="backup"><span>Save a backup<small>${u ? "Optional, since your account saves everything" : S.settings.lastBackup?`Last backup: ${esc(parse(S.settings.lastBackup).toLocaleDateString(undefined,{month:"short",day:"numeric"}))}`:"No backup yet"}</small></span></button>
     <button class="menu-item" data-menu="restore"><span>Restore from backup<small>Load a backup file, like when you get a new phone</small></span></button>
     <button class="menu-item danger" data-menu="reset"><span>Reset all plans<small>Start fresh with new workout, nutrition and meal plans</small></span></button>
-  </div><p class="tip" style="margin-top:16px">Adonis version ${APP_VERSION}</p>`);
+  </div><p class="tip" style="margin-top:16px">Meritum version ${APP_VERSION}</p>`);
 }
 function resetHTML(){
   const has = [S.plan?"your workout plan":"", S.nutri?"your nutrition targets":"", S.mealplan?"your meal plan":""].filter(Boolean);
@@ -2913,7 +2905,7 @@ document.addEventListener("click", async e=>{
     const text = ($("#fbtext").value || "").trim();
     if(!text){ $("#fberr").textContent = "Write a quick note first."; return; }
     const body = feedbackBody(text);
-    if(FEEDBACK_EMAIL){ location.href = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent("Adonis feedback")}&body=${encodeURIComponent(body)}`; return; }
+    if(FEEDBACK_EMAIL){ location.href = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent("Meritum feedback")}&body=${encodeURIComponent(body)}`; return; }
     try{ await navigator.clipboard.writeText(body); showToast("Copied. Paste it into a text or email."); }catch(err){ $("#fberr").textContent = "Couldn't copy. Select the text and copy it yourself."; }
   }
 });
@@ -3112,7 +3104,7 @@ function manualFood(code, offline, prefill){
   const f = prefill || {};
   FOODCTX = {code, manual:true, prefill:prefill||null};
   openSheet(prefill ? "Fix this food" : "Add this food", `
-    <p class="sub">${prefill ? "Update the numbers from the label. Adonis remembers your version for this barcode." : offline ? "You're offline, so this barcode can't be looked up right now. Enter it from the label and Adonis will remember it." : "This barcode isn't in the food database yet. Enter it once from the nutrition label and Adonis will remember it next time."}</p>
+    <p class="sub">${prefill ? "Update the numbers from the label. Meritum remembers your version for this barcode." : offline ? "You're offline, so this barcode can't be looked up right now. Enter it from the label and Meritum will remember it." : "This barcode isn't in the food database yet. Enter it once from the nutrition label and Meritum will remember it next time."}</p>
     <div class="card"><div class="row">
       <div class="field wide"><label for="mf-name">Food name</label><input id="mf-name" value="${esc(f.name||"")}" placeholder="e.g. H-E-B Protein Bar"></div>
       <div class="field wide"><label for="mf-label">Serving size on the label</label><input id="mf-label" value="${esc(f.label||"")}" placeholder="e.g. 1 bar (60 g)"></div>
@@ -3152,7 +3144,7 @@ document.addEventListener("input", e=>{
 
 /* ---------- accounts: sign-in screen, account page, sync hooks (cloud.js does the Firebase work) ---------- */
 function initial(u){ return (((u && (u.displayName || u.email)) || "?").trim().charAt(0) || "?").toUpperCase(); }
-const AUTHBRAND = `<div class="sheetbrand"><svg class="mark" aria-hidden="true"><use href="#adonis-mark"/></svg><span class="wordmark">ADONIS</span></div>`;
+const AUTHBRAND = `<div class="sheetbrand"><svg class="mark" aria-hidden="true"><use href="#adonis-mark"/></svg><span class="wordmark">MERITUM</span></div>`;
 const GHOST = `style="background:var(--field);color:var(--ink);border:1px solid var(--line)"`;
 let AUTH = {mode:"signup", email:"", msg:"", ok:""}, mergeResolve = null;
 function showAuth(mode, extra){ AUTH = {...AUTH, msg:"", ok:"", ...(extra||{}), mode}; const el = $("#auth"); el.hidden = false; renderAuth(); el.scrollTop = 0; }
@@ -3192,7 +3184,7 @@ function renderAuth(){
       <div class="err" role="alert">${esc(a.msg)}</div>
       <button class="primary start" type="submit">Sign in</button></form>
     <button class="alt" data-auth-go="reset">Forgot your password?</button>
-    <button class="alt" style="margin-top:0" data-auth-go="signup">New to Adonis? Create an account</button>${keepNote}`;
+    <button class="alt" style="margin-top:0" data-auth-go="signup">New to Meritum? Create an account</button>${keepNote}`;
   $("#auth").innerHTML = `<div class="in">${AUTHBRAND}${h}</div>`;
 }
 document.addEventListener("submit", async e=>{
@@ -3239,7 +3231,7 @@ document.addEventListener("click", async e=>{
     closeBuilder(); showAuth("signin"); return;
   }
   if(g==="delete"){
-    openSheet("Delete account", `<p class="sub">This permanently erases your Adonis account and everything saved to it: plans, logs, weigh-ins, records and saved foods. It can't be undone.</p>
+    openSheet("Delete account", `<p class="sub">This permanently erases your Meritum account and everything saved to it: plans, logs, weigh-ins, records and saved foods. It can't be undone.</p>
       <form class="card acct" data-acct="delete"><input type="email" autocomplete="username" value="${esc(Cloud.user.email||"")}" hidden>
       <div class="field"><label for="ac-delpw">Enter your password to confirm</label><input id="ac-delpw" type="password" autocomplete="current-password"></div>
       <label class="checkrow"><input type="checkbox" id="ac-delok"><span>I understand everything in my account will be erased.</span></label>
@@ -3291,7 +3283,7 @@ function openAccount(){
   const u = Cloud.user; if(!u){ closeBuilder(); return; }
   const since = u.metadata && u.metadata.creationTime ? new Date(u.metadata.creationTime).toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"}) : "";
   openSheet("Your account", `<div class="acct">
-    <div class="card acct-card"><span class="avatar" aria-hidden="true">${esc(initial(u))}</span><div><b>${esc(u.displayName || "Adonis athlete")}</b><small>${esc(u.email || "")}</small></div></div>
+    <div class="card acct-card"><span class="avatar" aria-hidden="true">${esc(initial(u))}</span><div><b>${esc(u.displayName || "Meritum athlete")}</b><small>${esc(u.email || "")}</small></div></div>
     <p class="tip" id="syncline" role="status">${syncLine()}</p>${since ? `<p class="tip">Member since ${esc(since)}</p>` : ""}
     <h3>Name</h3>
     <form class="card" data-acct="name" novalidate><div class="field"><label for="ac-name">First name</label><input id="ac-name" autocomplete="given-name" autocapitalize="words" value="${esc(u.displayName || "")}"></div>
@@ -3365,7 +3357,7 @@ function openMyCoach(){
       <p class="tip">Unlinking stops their access right away. Your data stays in your account.</p></div>`);
     return;
   }
-  openSheet("Your coach", `<div class="acct"><p class="sub">Working with a trainer or coach? Enter the invite code they gave you to link your Adonis account.</p>
+  openSheet("Your coach", `<div class="acct"><p class="sub">Working with a trainer or coach? Enter the invite code they gave you to link your Meritum account.</p>
     <form class="card" data-coachf="link" novalidate><div class="field"><label for="co-code">Invite code</label><input id="co-code" class="codein" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="12" placeholder="ABCD-2345"></div>
     <div class="err" role="alert"></div><button class="primary" type="submit">Link to my coach</button></form>
     <p class="tip">Your coach will see your plan, workouts, food and weigh-ins. They can't change your logs, and you can unlink anytime.</p></div>`);
@@ -3396,7 +3388,7 @@ function openCoach(){
   openSheet("Coach", `<div class="modesw" role="group" aria-label="Mode" style="margin:0 auto 16px;width:max-content"><button data-mode="me" aria-pressed="false">My training</button><button data-mode="coach" aria-pressed="true">Coach</button></div>
     <div class="acct"><div class="card codecard"><div class="sub" style="margin:0">Your invite code</div>
       <div class="code" aria-label="Invite code ${esc(p.code.split("").join(" "))}">${esc(prettyCode(p.code))}</div>
-      <p class="tip" style="margin:0">Clients enter it in Adonis under the menu, then Your coach.</p>
+      <p class="tip" style="margin:0">Clients enter it in Meritum under the menu, then Your coach.</p>
       <div class="btnrow"><button data-coach="copy">Copy</button>${navigator.share ? `<button data-coach="share">Share</button>` : ""}<button data-coach="newcode">New code</button></div></div>
     <h3>Your clients</h3><div class="card" id="roster" aria-live="polite"><p class="empty">Loading your clients…</p></div>
     ${COACH.admin ? keysHTML() : ""}
@@ -3414,7 +3406,7 @@ async function openClient(c){
   try{ const data = await Cloud.coach.clientData(c.client); CLIENT = {...c, data}; renderClient(); }
   catch(e){ openSheet(c.name, `<div class="acct"><p class="sub">Couldn't load ${esc(c.name)}'s account. ${esc(Cloud.coach.friendly(e))}</p><button class="primary" data-coach="coach" ${GHOST}>Back to your clients</button></div>`); }
 }
-// Adonis's own targets for the client, worked out from their saved answers and weigh-ins (null if they haven't set up nutrition)
+// Meritum's own targets for the client, worked out from their saved answers and weigh-ins (null if they haven't set up nutrition)
 function estimateFor(main, days){
   if(!main || !main.nutri || !N) return null;
   const mine = S; let r = null;
@@ -3443,14 +3435,14 @@ function renderClient(){
   openSheet(c.name, `<div class="acct"><button class="linkbtn" data-coach="coach">‹ All clients</button>
     <h3>Daily macro targets</h3>
     <form class="card" data-coachf="targets" novalidate>
-      <p class="tip" style="margin-top:0">${T ? `${first} sees these as “Set by your coach.”` : `Not set. ${first} is using Adonis's own targets.`}</p>
+      <p class="tip" style="margin-top:0">${T ? `${first} sees these as “Set by your coach.”` : `Not set. ${first} is using Meritum's own targets.`}</p>
       <div class="qarow">
         <label class="qm qp"><span>Protein</span><input id="ct-p" inputmode="numeric" value="${esc(start.protein)}" aria-label="Protein grams a day"><i>g</i></label>
         <label class="qm qc"><span>Carbs</span><input id="ct-c" inputmode="numeric" value="${esc(start.carbs)}" aria-label="Carb grams a day"><i>g</i></label>
         <label class="qm qf"><span>Fat</span><input id="ct-f" inputmode="numeric" value="${esc(start.fat)}" aria-label="Fat grams a day"><i>g</i></label>
       </div>
       <div class="kcal" aria-live="polite"><b id="ct-cal">${calOf(start).toLocaleString()}</b>calories a day, from the macros</div>
-      <p class="tip">${est ? `Adonis's estimate for ${first} today: ${est.cal.toLocaleString()} cal · ${est.protein} g protein · ${est.carbs} g carbs · ${est.fat} g fat.` : `${first} hasn't set up nutrition in Adonis, so there's no estimate to compare.`}</p>
+      <p class="tip">${est ? `Meritum's estimate for ${first} today: ${est.cal.toLocaleString()} cal · ${est.protein} g protein · ${est.carbs} g carbs · ${est.fat} g fat.` : `${first} hasn't set up nutrition in Meritum, so there's no estimate to compare.`}</p>
       <label class="chk"><input type="checkbox" id="ct-edit" ${co.letEdit ? "checked" : ""}><span>Let ${first} switch back to their own targets</span></label>
       <div class="err" role="alert"></div>
       <button class="primary" type="submit">${T ? "Save targets" : "Set targets"}</button>
@@ -3522,16 +3514,16 @@ document.addEventListener("click", async e=>{
     if(g==="retry"){ withCoach(COACHNEXT==="mine" ? openMyCoach : openCoach); return; }
     if(g==="back"){ (COACHNEXT==="mine" ? openMyCoach : COACHNEXT==="client" && CLIENT ? renderClient : openCoach)(); return; }
     if(g==="client"){ openClient({id:t.dataset.id, client:t.dataset.client, name:t.dataset.name}); return; }
-    if(g==="cleartargets"){ busy("Clearing…"); await saveClient({targets:null, letEdit:false}, `${CLIENT.name} is back on Adonis's own targets.`); return; }
+    if(g==="cleartargets"){ busy("Clearing…"); await saveClient({targets:null, letEdit:false}, `${CLIENT.name} is back on Meritum's own targets.`); return; }
     if(g==="clearnote"){ busy("Clearing…"); await saveClient({note:null}, "Note cleared."); return; }
     if(g==="own-on" || g==="own-off"){ try{ localStorage.setItem(OWN_KEY, g==="own-on" ? "1" : "0"); }catch(x){} render(); showToast(g==="own-on" ? "Using your own targets." : "Using your coach's targets."); return; }
     if(g==="start"){ busy("Turning on…"); COACH.profile = await C.activate(""); renderModeSwitch(); openCoach(); showToast("Coach mode is on. Share your invite code with clients.", true); return; }
-    if(g==="request"){ openSheet("Send feedback", feedbackHTML()); setTimeout(()=>{ const x = $("#fbtext"); if(x){ x.value = "I'd like coach access for Adonis.\nName:\nWhere I coach:\nAbout how many clients:"; x.focus(); } }, 50); return; }
+    if(g==="request"){ openSheet("Send feedback", feedbackHTML()); setTimeout(()=>{ const x = $("#fbtext"); if(x){ x.value = "I'd like coach access for Meritum.\nName:\nWhere I coach:\nAbout how many clients:"; x.focus(); } }, 50); return; }
     if(g==="copykey"){ try{ await navigator.clipboard.writeText(prettyKey(t.dataset.key)); showToast("Activation code copied."); }catch(x){ showToast("Couldn't copy. Press and hold the code to copy it."); } return; }
     if(g==="delkey"){ confirmSheet("Cancel activation code", `${esc(prettyKey(t.dataset.key))} will stop working. Nobody has used it yet.`, "Cancel this code", "delkey-go", `data-key="${esc(t.dataset.key)}"`); return; }
     if(g==="delkey-go"){ busy("Cancelling…"); await C.deleteKey(t.dataset.key); openCoach(); showToast("Code cancelled."); return; }
     if(g==="copy"){ try{ await navigator.clipboard.writeText(prettyCode(COACH.profile.code)); showToast("Code copied."); }catch(x){ showToast("Couldn't copy. Press and hold the code to copy it."); } return; }
-    if(g==="share"){ try{ await navigator.share({title:"Train with me on Adonis", text:`I'm coaching on Adonis. In the app, open the menu, tap Your coach and enter my invite code: ${prettyCode(COACH.profile.code)}`, url: location.origin + location.pathname}); }catch(x){} return; }
+    if(g==="share"){ try{ await navigator.share({title:"Train with me on Meritum", text:`I'm coaching on Meritum. In the app, open the menu, tap Your coach and enter my invite code: ${prettyCode(COACH.profile.code)}`, url: location.origin + location.pathname}); }catch(x){} return; }
     if(g==="newcode"){ confirmSheet("New invite code", "Your current code stops working. Clients already linked to you stay linked.", "Make a new code", "newcode-go"); return; }
     if(g==="newcode-go"){ busy("Making a new code…"); const code = await C.newCode(); COACH.profile = {...COACH.profile, code}; openCoach(); showToast("New code ready.", true); return; }
     if(g==="remove"){ const n = t.dataset.name; confirmSheet("Remove client", `${esc(n)} will be unlinked and you'll lose access to their logs right away. Their data stays in their account.`, `Remove ${esc(n)}`, "remove-go", `data-id="${esc(t.dataset.id)}" data-name="${esc(n)}"`); return; }
@@ -3557,7 +3549,7 @@ document.addEventListener("submit", async e=>{
       const t = {protein:v("#ct-p"), carbs:v("#ct-c"), fat:v("#ct-f")};
       if(!(t.protein>=30 && t.protein<=400 && t.carbs>=0 && t.carbs<=800 && t.fat>=15 && t.fat<=300)) throw {coachMsg:"Check the numbers: protein 30–400 g, carbs 0–800 g, fat 15–300 g, whole numbers."};
       t.cal = calOf(t);
-      await saveClient({targets:t, letEdit:$("#ct-edit").checked}, `Targets saved. ${CLIENT.name} sees them next time they open Adonis.`);
+      await saveClient({targets:t, letEdit:$("#ct-edit").checked}, `Targets saved. ${CLIENT.name} sees them next time they open Meritum.`);
     }
     if(kind==="note"){
       const text = $("#ct-note").value.trim();

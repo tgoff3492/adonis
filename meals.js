@@ -1,4 +1,4 @@
-/* Adonis meal plans: a library of real meals whose protein, carb and fat ingredients scale
+/* Meritum meal plans: a library of real meals whose protein, carb and fat ingredients scale
    separately so each meal hits its share of the day's targets. Each meal rotates through
    flavor profiles (a spice blend plus a simple sauce) and comes with step-by-step cooking.
    Runs on the phone, no AI. */
