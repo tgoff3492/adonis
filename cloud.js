@@ -1,4 +1,4 @@
-/* Adonis accounts and sync (Firebase Auth + Firestore).
+/* Meritum accounts and sync (Firebase Auth + Firestore).
  *
  * The phone stays the fast, offline copy (localStorage "adonis-v1"). When someone is signed in, every save
  * also goes up to their account a couple of seconds later, and opening the app pulls down anything changed
@@ -61,7 +61,7 @@
     if (/network-request-failed|unavailable|deadline-exceeded/.test(c) || !navigator.onLine) return "Can't reach the internet. Check your connection and try again.";
     if (/requires-recent-login/.test(c)) return "For your security, sign out and back in, then try again.";
     if (/permission-denied/.test(c)) return "Your account couldn't be reached (permission denied). Send feedback from the menu so it can be fixed.";
-    if (/operation-not-allowed/.test(c)) return "Email sign-in isn't turned on for Adonis yet.";
+    if (/operation-not-allowed/.test(c)) return "Email sign-in isn't turned on for Meritum yet.";
     return "Something went wrong. Try again.";
   }
 
@@ -137,7 +137,7 @@
         meta.synced = Date.now(); saveMeta(); setState("synced");
       } catch (e) {
         saveMeta(); setState(navigator.onLine === false || /network|unavailable/.test((e && e.code) || "") ? "offline" : "error");
-        if (window.console) console.warn("Adonis sync:", e);
+        if (window.console) console.warn("Meritum sync:", e);
       } finally {
         busy = null;
         if (again) { again = false; schedule(1500); }
@@ -424,7 +424,7 @@
       try {
         if (name) await FB.updateProfile(cred.user, { displayName: name });
         await FB.setDoc(FB.doc(db, "users", cred.user.uid), { name: name || "", email, app: "adonis", created: FB.serverTimestamp(), updated: FB.serverTimestamp() }, { merge: true });
-      } catch (e) { if (window.console) console.warn("Adonis profile:", e); }
+      } catch (e) { if (window.console) console.warn("Meritum profile:", e); }
     },
     signIn(email, password) { return FB.signInWithEmailAndPassword(auth, email, password); },
     resetPassword(email) { return FB.sendPasswordResetEmail(auth, email); },
@@ -462,7 +462,7 @@
         cs.forEach(s => refs.push(FB.doc(db, "users", user.uid, "coach", s.id)));
         const p = await Coach.profile();
         if (p) { if (p.code) refs.push(CR.invite(p.code)); refs.push(CR.coach()); }
-      } catch (e) { if (window.console) console.warn("Adonis coach cleanup:", e); }
+      } catch (e) { if (window.console) console.warn("Meritum coach cleanup:", e); }
       await deleteAll(refs);
       await FB.deleteUser(user);
       meta = {}; try { localStorage.removeItem(META_KEY); } catch (e) {}

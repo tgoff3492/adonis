@@ -1,4 +1,4 @@
-/* Adonis coach: form cues, rest times, today's weight suggestion and personal records.
+/* Meritum coach: form cues, rest times, today's weight suggestion and personal records.
    Pure functions, no network. */
 (function (root) {
 "use strict";
