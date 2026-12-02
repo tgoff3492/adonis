@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Cinzel:wght@700&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@1,500&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F4EFE6; --surface:#FFFFFF; --ink:#1E1E22; --muted:#625B55; --line:#E4DCCF; --field:#F8F4EC;
@@ -553,54 +553,42 @@ body.resting .wrap{padding-bottom:200px}
 .xbtn{border:0;background:none;color:var(--muted);font-size:16px;cursor:pointer;padding:4px 6px}
 .field select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);font:inherit}
 /* ---------- startup splash ---------- */
-#home{position:fixed;inset:0;z-index:50;background:#6E1F24;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:sp-out .4s 4.3s ease forwards}
+/* intro: a burin engraves the M, the laurel rises pair by pair, the crown, then the name. Full on the first open of the day, short after that. */
+#home{position:fixed;inset:0;z-index:50;background:#6E1F24;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:sp-out .45s 4.9s ease forwards}
+#home.short{animation-delay:1.6s}
 #home[hidden]{display:none}
 #home.leaving{animation:sp-out .3s ease forwards;pointer-events:none}
-/* intro: the bar falls off the logo, the camera follows it down, it cracks the screen. Iron sharpening iron. */
-#home .in-cam{position:absolute;left:0;top:0;width:100%;height:200vh;animation:in-cam 2.6s both linear}
-#home .in-logo{position:absolute;left:50%;top:calc(40vh - 95px);width:240px;height:190px;margin-left:-120px;animation:in-pop .55s .1s both cubic-bezier(.2,1.4,.4,1)}
-#home .in-logo svg{position:absolute;left:0;top:0;width:240px;height:190px}
-#home .in-bar{animation:in-bar 2.6s both linear;transform-origin:50% 59%}
-#home .in-quote{position:absolute;left:0;right:0;top:calc(170vh - 410px);height:240px;margin:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
-#home .in-quote i{display:flex;flex-direction:column;align-items:center;transform:rotate(-15deg);color:#F4EFE6;font:italic 800 clamp(40px,14.5vw,62px)/.9 var(--display);text-transform:uppercase;letter-spacing:.01em}
-#home .in-quote span{display:block;animation:in-word .35s 2.4s both}
-#home .in-quote span:nth-of-type(2){color:#E6C98E;animation-delay:2.6s}
-#home .in-quote span:nth-of-type(3){animation-delay:2.8s}
-#home .in-crack{position:absolute;left:50%;top:calc(170vh - 590px);width:390px;height:844px;margin-left:-195px;overflow:visible;pointer-events:none}
-#home .in-crack path{stroke-dasharray:1;stroke-dashoffset:1;animation:in-crack .35s 2.13s both ease-out}
-#home .in-flash{position:absolute;left:0;top:100vh;width:100%;height:100vh;background:#fff;pointer-events:none;animation:in-flash .4s 2.13s both}
-@keyframes in-pop{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
-@keyframes in-cam{
-  0%,42%{transform:translateY(0);animation-timing-function:cubic-bezier(.55,0,1,.45)}
-  82%{transform:translateY(-100vh)}
-  84%{transform:translate(5px,calc(6px - 100vh))}
-  86%{transform:translate(-5px,calc(-5px - 100vh))}
-  88%{transform:translate(3px,calc(3px - 100vh))}
-  90%{transform:translate(-2px,calc(-2px - 100vh))}
-  93%,100%{transform:translateY(-100vh)}
-}
-@keyframes in-bar{
-  0%,30%{transform:none}
-  35%{transform:translateY(-3px) rotate(-1.5deg)}
-  39%{transform:translateY(-1px) rotate(1.5deg)}
-  42%{transform:translateY(0) rotate(0) scale(1);animation-timing-function:cubic-bezier(.55,0,1,.45)}
-  82%{transform:translateY(calc(130vh - 65px)) scale(1.4);animation-timing-function:ease-out}
-  87%{transform:translateY(calc(130vh - 78px)) scale(1.4)}
-  92%,100%{transform:translateY(calc(130vh - 65px)) scale(1.4)}
-}
-@keyframes in-crack{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes in-flash{0%{opacity:0}10%{opacity:.25}100%{opacity:0}}
-@keyframes in-word{0%{opacity:0;transform:scale(1.35)}60%{opacity:1;transform:scale(.97)}100%{opacity:1;transform:scale(1)}}
-@keyframes sp-fade{to{opacity:1}}
+#home .mi-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:40px}
+#home .mi-emb{position:relative;width:240px;height:200px;margin-bottom:24px}
+#home.short .mi-emb{width:196px;height:163px;margin-bottom:22px}
+#home .mi-emb svg,#home .mi-wipe{position:absolute;left:0;top:0;width:100%;height:100%}
+#home .mi-wipe{animation:mi-wipe .8s .15s linear both}
+#home.short .mi-wipe{animation-duration:.45s;animation-delay:.05s}
+#home .mi-wipe svg{filter:drop-shadow(0 1px 0 rgba(0,0,0,.35))}
+#home .mi-burin{position:absolute;top:10%;height:54%;width:1.5px;background:#E6C98E;box-shadow:0 0 6px #E9C77E;opacity:0;animation:mi-burin .8s .15s linear both}
+#home.short .mi-burin{animation-duration:.45s;animation-delay:.05s}
+#home .mi-leaf{opacity:0;animation:mi-in .3s ease-out both}
+#home .mi-gl{opacity:0;animation:mi-glow .7s ease-out both}
+#home .mi-word{margin:0;font:700 32px/1 "Cinzel",Georgia,serif;letter-spacing:.22em;padding-left:.22em;color:#F4EFE6;white-space:nowrap}
+#home.short .mi-word{font-size:26px}
+#home .mi-word span{display:inline-block;opacity:0;animation:mi-rise .4s ease-out both}
+#home .mi-rule{display:block;width:96px;height:1px;background:#E6C98E;margin:14px 0;transform:scaleX(0);animation:mi-rule .45s 2.85s ease-out both}
+#home .mi-tag{margin:0;font:italic 500 23px/1.2 "Cormorant Garamond",Georgia,serif;color:#E6C98E;opacity:0;animation:mi-rise .45s 3.1s ease-out both}
+#home.short .mi-rule,#home.short .mi-tag{display:none}
+#home .mi-stage .mi-a{animation-delay:var(--d)}
+#home.short .mi-stage .mi-a{animation-delay:var(--s)}
+@keyframes mi-wipe{from{clip-path:inset(0 79% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes mi-burin{0%{left:21%;opacity:1}82%{opacity:1}100%{left:79%;opacity:0}}
+@keyframes mi-in{from{opacity:0}to{opacity:1}}
+@keyframes mi-glow{0%{opacity:0}25%{opacity:.9}100%{opacity:0}}
+@keyframes mi-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes mi-rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes sp-out{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){
-  #home{animation:sp-out .4s 2.4s ease forwards}
-  #home .in-cam{animation:none;transform:translateY(-100vh)}
-  #home .in-logo{animation:none}
-  #home .in-bar{animation:none;transform:translateY(calc(130vh - 65px)) scale(1.4)}
-  #home .in-crack path{animation:none;stroke-dashoffset:0}
-  #home .in-flash{display:none}
-  #home .in-quote span,#home .in-quote span:nth-of-type(n){opacity:0;animation:sp-fade .4s .2s both}
+  #home,#home.short{animation:sp-out .4s 1.8s ease forwards}
+  #home .mi-wipe,#home .mi-leaf,#home .mi-word span,#home .mi-tag{animation:none;opacity:1;clip-path:none;transform:none}
+  #home .mi-rule{animation:none;transform:none}
+  #home .mi-burin,#home .mi-gl{display:none}
 }
 body.on-home{overflow:hidden}
 
@@ -697,18 +685,19 @@ h2{font:700 22px/1.1 var(--display)}
 <body class="on-home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
   <symbol id="adonis-mark" viewBox="22 38 156 130"><g fill="currentColor"><ellipse cx="66" cy="147.9" rx="3.5" ry="13" transform="rotate(120 66 147.9)"/><ellipse cx="41.1" cy="123" rx="3.5" ry="13" transform="rotate(150 41.1 123)"/><ellipse cx="32" cy="89" rx="3.5" ry="13" transform="rotate(180 32 89)"/><ellipse cx="41.1" cy="55" rx="3.5" ry="13" transform="rotate(210 41.1 55)"/><ellipse cx="134" cy="147.9" rx="3.5" ry="13" transform="rotate(60 134 147.9)"/><ellipse cx="158.9" cy="123" rx="3.5" ry="13" transform="rotate(30 158.9 123)"/><ellipse cx="168" cy="89" rx="3.5" ry="13" transform="rotate(0 168 89)"/><ellipse cx="158.9" cy="55" rx="3.5" ry="13" transform="rotate(-30 158.9 55)"/><path d="M87 163L88.5 149L94.5 156L100 145L105.5 156L111.5 149L113 163Z"/><circle cx="88.5" cy="147.5" r="2"/><circle cx="100" cy="143.5" r="2.2"/><circle cx="111.5" cy="147.5" r="2"/><path d="M127.9 52.3 128.6 62.3 101.3 109.7Q101.3 109.7 100.4 111.3Q99.5 112.9 98.7 115.2Q97.8 117.6 97.7 119.8H96.9L93.2 111.8ZM65.5 111.3V118H55.3V117.1Q55.4 117.1 56.1 117.1Q56.8 117.1 56.8 117.1Q59.3 117.1 61.2 115.6Q63.1 114 63.5 111.3ZM69.6 112.8Q69.6 112.8 69.6 112.9Q69.6 113 69.6 113.2Q69.6 114.7 70.6 115.9Q71.7 117.2 73.2 117.2H74.6V118H68.9V112.8ZM71.1 52.3H72L75.2 61.5L69 118H62.6ZM72 52.3 102.1 101.7 96.9 119.8 69.6 74.1ZM128.7 52.3 137.5 118H122.7L118 75.7L127.9 52.3ZM134.6 111.3H136.6Q137.1 114 139 115.6Q140.9 117.1 143.3 117.1Q143.3 117.1 144 117.1Q144.7 117.1 144.8 117.1V118H134.6ZM122.1 112.8H122.8V118H117.1V117.2H118.6Q120.1 117.2 121.1 115.9Q122.1 114.7 122.1 113.2Q122.1 113 122.1 112.9Q122.1 112.8 122.1 112.8Z"/></g></symbol></defs></svg>
-<section id="home" aria-label="Iron sharpening iron. Tap to skip.">
-  <div class="in-cam">
-    <div class="in-logo">
-      <svg viewBox="150 330 724 572" aria-hidden="true"><g transform="translate(282 243) scale(2.3)" fill="#E6C98E"><ellipse cx="66" cy="147.9" rx="3.5" ry="13" transform="rotate(120 66 147.9)"/><ellipse cx="41.1" cy="123" rx="3.5" ry="13" transform="rotate(150 41.1 123)"/><ellipse cx="32" cy="89" rx="3.5" ry="13" transform="rotate(180 32 89)"/><ellipse cx="41.1" cy="55" rx="3.5" ry="13" transform="rotate(210 41.1 55)"/><ellipse cx="134" cy="147.9" rx="3.5" ry="13" transform="rotate(60 134 147.9)"/><ellipse cx="158.9" cy="123" rx="3.5" ry="13" transform="rotate(30 158.9 123)"/><ellipse cx="168" cy="89" rx="3.5" ry="13" transform="rotate(0 168 89)"/><ellipse cx="158.9" cy="55" rx="3.5" ry="13" transform="rotate(-30 158.9 55)"/><path d="M87 163L88.5 149L94.5 156L100 145L105.5 156L111.5 149L113 163Z"/><circle cx="88.5" cy="147.5" r="2"/><circle cx="100" cy="143.5" r="2.2"/><circle cx="111.5" cy="147.5" r="2"/><path d="M127.9 52.3 128.6 62.3 101.3 109.7Q101.3 109.7 100.4 111.3Q99.5 112.9 98.7 115.2Q97.8 117.6 97.7 119.8H96.9L93.2 111.8ZM65.5 111.3V118H55.3V117.1Q55.4 117.1 56.1 117.1Q56.8 117.1 56.8 117.1Q59.3 117.1 61.2 115.6Q63.1 114 63.5 111.3ZM69.6 112.8Q69.6 112.8 69.6 112.9Q69.6 113 69.6 113.2Q69.6 114.7 70.6 115.9Q71.7 117.2 73.2 117.2H74.6V118H68.9V112.8ZM71.1 52.3H72L75.2 61.5L69 118H62.6ZM72 52.3 102.1 101.7 96.9 119.8 69.6 74.1ZM128.7 52.3 137.5 118H122.7L118 75.7L127.9 52.3ZM134.6 111.3H136.6Q137.1 114 139 115.6Q140.9 117.1 143.3 117.1Q143.3 117.1 144 117.1Q144.7 117.1 144.8 117.1V118H134.6ZM122.1 112.8H122.8V118H117.1V117.2H118.6Q120.1 117.2 121.1 115.9Q122.1 114.7 122.1 113.2Q122.1 113 122.1 112.9Q122.1 112.8 122.1 112.8Z"/></g></svg>
-      <svg class="in-bar" viewBox="150 330 724 572" aria-hidden="true"><rect x="200" y="650" width="624" height="34" rx="6" fill="#F4EFE6"/><rect x="214" y="562" width="52" height="210" rx="10" fill="#E6C98E"/><rect x="166" y="597" width="40" height="140" rx="9" fill="#E6C98E"/><rect x="758" y="562" width="52" height="210" rx="10" fill="#E6C98E"/><rect x="818" y="597" width="40" height="140" rx="9" fill="#E6C98E"/></svg>
+<section id="home" aria-label="Meritum. Health Well Earned. Tap to skip.">
+  <div class="mi-stage" aria-hidden="true">
+    <div class="mi-emb">
+      <svg viewBox="22 38 156 130"><defs><filter id="mi-blur" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="2.4"/></filter></defs><g fill="#E6C98E"><ellipse class="mi-gl mi-a" style="--d:1.05s;--s:0.35s" filter="url(#mi-blur)" cx="66" cy="147.9" rx="3.5" ry="13" transform="rotate(120 66 147.9)"/><ellipse class="mi-gl mi-a" style="--d:1.05s;--s:0.35s" filter="url(#mi-blur)" cx="134" cy="147.9" rx="3.5" ry="13" transform="rotate(60 134 147.9)"/><ellipse class="mi-gl mi-a" style="--d:1.21s;--s:0.42s" filter="url(#mi-blur)" cx="41.1" cy="123" rx="3.5" ry="13" transform="rotate(150 41.1 123)"/><ellipse class="mi-gl mi-a" style="--d:1.21s;--s:0.42s" filter="url(#mi-blur)" cx="158.9" cy="123" rx="3.5" ry="13" transform="rotate(30 158.9 123)"/><ellipse class="mi-gl mi-a" style="--d:1.37s;--s:0.49s" filter="url(#mi-blur)" cx="32" cy="89" rx="3.5" ry="13" transform="rotate(180 32 89)"/><ellipse class="mi-gl mi-a" style="--d:1.37s;--s:0.49s" filter="url(#mi-blur)" cx="168" cy="89" rx="3.5" ry="13" transform="rotate(0 168 89)"/><ellipse class="mi-gl mi-a" style="--d:1.53s;--s:0.56s" filter="url(#mi-blur)" cx="41.1" cy="55" rx="3.5" ry="13" transform="rotate(210 41.1 55)"/><ellipse class="mi-gl mi-a" style="--d:1.53s;--s:0.56s" filter="url(#mi-blur)" cx="158.9" cy="55" rx="3.5" ry="13" transform="rotate(-30 158.9 55)"/><g class="mi-gl mi-a" style="--d:1.85s;--s:.7s" filter="url(#mi-blur)"><path d="M87 163L88.5 149L94.5 156L100 145L105.5 156L111.5 149L113 163Z"/><circle cx="88.5" cy="147.5" r="2"/><circle cx="100" cy="143.5" r="2.2"/><circle cx="111.5" cy="147.5" r="2"/></g><ellipse class="mi-leaf mi-a" style="--d:1.05s;--s:0.35s" cx="66" cy="147.9" rx="3.5" ry="13" transform="rotate(120 66 147.9)"/><ellipse class="mi-leaf mi-a" style="--d:1.05s;--s:0.35s" cx="134" cy="147.9" rx="3.5" ry="13" transform="rotate(60 134 147.9)"/><ellipse class="mi-leaf mi-a" style="--d:1.21s;--s:0.42s" cx="41.1" cy="123" rx="3.5" ry="13" transform="rotate(150 41.1 123)"/><ellipse class="mi-leaf mi-a" style="--d:1.21s;--s:0.42s" cx="158.9" cy="123" rx="3.5" ry="13" transform="rotate(30 158.9 123)"/><ellipse class="mi-leaf mi-a" style="--d:1.37s;--s:0.49s" cx="32" cy="89" rx="3.5" ry="13" transform="rotate(180 32 89)"/><ellipse class="mi-leaf mi-a" style="--d:1.37s;--s:0.49s" cx="168" cy="89" rx="3.5" ry="13" transform="rotate(0 168 89)"/><ellipse class="mi-leaf mi-a" style="--d:1.53s;--s:0.56s" cx="41.1" cy="55" rx="3.5" ry="13" transform="rotate(210 41.1 55)"/><ellipse class="mi-leaf mi-a" style="--d:1.53s;--s:0.56s" cx="158.9" cy="55" rx="3.5" ry="13" transform="rotate(-30 158.9 55)"/><g class="mi-leaf mi-a" style="--d:1.85s;--s:.7s"><path d="M87 163L88.5 149L94.5 156L100 145L105.5 156L111.5 149L113 163Z"/><circle cx="88.5" cy="147.5" r="2"/><circle cx="100" cy="143.5" r="2.2"/><circle cx="111.5" cy="147.5" r="2"/></g></g></svg>
+      <div class="mi-wipe"><svg viewBox="22 38 156 130"><path d="M127.9 52.3 128.6 62.3 101.3 109.7Q101.3 109.7 100.4 111.3Q99.5 112.9 98.7 115.2Q97.8 117.6 97.7 119.8H96.9L93.2 111.8ZM65.5 111.3V118H55.3V117.1Q55.4 117.1 56.1 117.1Q56.8 117.1 56.8 117.1Q59.3 117.1 61.2 115.6Q63.1 114 63.5 111.3ZM69.6 112.8Q69.6 112.8 69.6 112.9Q69.6 113 69.6 113.2Q69.6 114.7 70.6 115.9Q71.7 117.2 73.2 117.2H74.6V118H68.9V112.8ZM71.1 52.3H72L75.2 61.5L69 118H62.6ZM72 52.3 102.1 101.7 96.9 119.8 69.6 74.1ZM128.7 52.3 137.5 118H122.7L118 75.7L127.9 52.3ZM134.6 111.3H136.6Q137.1 114 139 115.6Q140.9 117.1 143.3 117.1Q143.3 117.1 144 117.1Q144.7 117.1 144.8 117.1V118H134.6ZM122.1 112.8H122.8V118H117.1V117.2H118.6Q120.1 117.2 121.1 115.9Q122.1 114.7 122.1 113.2Q122.1 113 122.1 112.9Q122.1 112.8 122.1 112.8Z" fill="#F4EFE6"/></svg></div>
+      <i class="mi-burin"></i>
     </div>
-    <p class="in-quote" aria-hidden="true"><i><span>Iron</span><span>sharpening</span><span>iron</span></i></p>
-    <svg class="in-crack" viewBox="0 0 390 844" aria-hidden="true"><g fill="none" stroke="#EBD7AE" stroke-opacity=".8" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path pathLength="1" d="M69 590 L44 552 L14 518 L-5 504"/><path pathLength="1" d="M69 590 L92 548 L118 502 L150 430"/><path pathLength="1" d="M69 590 L22 600 L-5 596"/><path pathLength="1" d="M69 590 L52 650 L32 720 L12 850"/><path pathLength="1" d="M69 590 L98 660 L128 760 L150 850"/><path pathLength="1" d="M69 590 L120 600 L195 588"/><path pathLength="1" d="M14 518 Q 2 560 22 600"/><path pathLength="1" d="M118 502 Q 140 552 120 600"/><path pathLength="1" d="M32 720 Q 64 742 98 660"/><path pathLength="1" d="M44 552 L70 530"/><path pathLength="1" d="M 321 590 L 346 552 L 376 518 L 395 504"/><path pathLength="1" d="M 321 590 L 298 548 L 272 502 L 240 430"/><path pathLength="1" d="M 321 590 L 368 600 L 395 596"/><path pathLength="1" d="M 321 590 L 338 650 L 358 720 L 378 850"/><path pathLength="1" d="M 321 590 L 292 660 L 262 760 L 240 850"/><path pathLength="1" d="M 321 590 L 270 600 L 195 588"/><path pathLength="1" d="M 376 518 Q 388 560 368 600"/><path pathLength="1" d="M 272 502 Q 250 552 270 600"/><path pathLength="1" d="M 358 720 Q 326 742 292 660"/><path pathLength="1" d="M 346 552 L 320 530"/></g><path pathLength="1" d="M52 572 L74 566 L90 580 L84 606 L62 610 L48 594 Z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/><path pathLength="1" d="M 338 572 L 316 566 L 300 580 L 306 606 L 328 610 L 342 594 Z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/></svg>
-    <div class="in-flash"></div>
+    <p class="mi-word"><span class="mi-a" style="--d:2.35s;--s:0.60s">M</span><span class="mi-a" style="--d:2.41s;--s:0.64s">E</span><span class="mi-a" style="--d:2.47s;--s:0.68s">R</span><span class="mi-a" style="--d:2.53s;--s:0.72s">I</span><span class="mi-a" style="--d:2.59s;--s:0.76s">T</span><span class="mi-a" style="--d:2.65s;--s:0.80s">U</span><span class="mi-a" style="--d:2.71s;--s:0.84s">M</span></p>
+    <i class="mi-rule"></i>
+    <p class="mi-tag">Health Well Earned</p>
   </div>
 </section>
-<script>/* the intro plays once a day */try{const k="adonis-intro-day",d=new Date(),t=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();if(localStorage.getItem(k)===t){document.getElementById("home").hidden=true;document.body.classList.remove("on-home");}else localStorage.setItem(k,t);}catch(e){}</script>
+<script>/* full intro on the first open of the day, short after that */try{const k="adonis-intro-day",d=new Date(),t=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();if(localStorage.getItem(k)===t)document.getElementById("home").classList.add("short");else localStorage.setItem(k,t);}catch(e){}</script>
 <div class="wrap">
   <header>
     <div class="topbar"><span class="brand" aria-label="Meritum"><svg class="mark" aria-hidden="true"><use href="#adonis-mark"/></svg><span class="wordmark">MERITUM</span></span><div class="modesw" id="modesw" role="group" aria-label="Mode" hidden><button data-mode="me" aria-pressed="true">My training</button><button data-mode="coach" aria-pressed="false">Coach</button></div><button class="iconbtn person" id="menu" aria-label="Your account and settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20.5c1.6-3.6 4.6-5.5 8-5.5s6.4 1.9 8 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
