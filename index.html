@@ -371,6 +371,9 @@ details.cue .fdemo{margin:8px 0 6px}
 #focus .fprog{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
 #focus .fprog i{display:block;height:100%;background:var(--cal);transition:width .3s}
 #focus .fcount{font:600 15px var(--display);color:var(--muted);white-space:nowrap}
+#focus .ftime{font:700 15px var(--display);font-variant-numeric:tabular-nums;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:3px 8px;white-space:nowrap}
+.wclock{text-align:center;color:var(--muted);font-size:14px;margin:14px 0 -6px}
+.wclock b{color:var(--ink);font-variant-numeric:tabular-nums}
 #focus .fkick{font:700 14px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--protein);margin:18px 0 2px}
 #focus .fname{font:800 38px/1 var(--display);font-style:italic;text-transform:uppercase;letter-spacing:.01em;margin:0 0 10px;overflow-wrap:anywhere}
 #focus .frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -1055,7 +1058,8 @@ function renderTrain(){
   const anyDone = Object.values(D.lifts).some(ss=>ss.some(x=>x.done));
   return `${recapCard()}${planLine(p)}${trainCrossCards(p)}${planNotes()}<p class="sub">${esc(weekNote(p.week).replace(/([^.!?])$/,"$1."))} ${restTxt}</p>
     <div id="lifts">${cards}</div>
-    <button class="primary${D.complete?" ok":""}" id="complete">${D.complete?"Workout finished ✓":"Finish workout"}</button>`;
+    ${D.startedAt && !D.complete ? `<p class="wclock">Workout time <b data-wclock>${wclockTxt(D)}</b></p>` : ""}
+    <button class="primary${D.complete?" ok":""}" id="complete">${D.complete?`Workout finished ✓${D.dur!=null?` · ${wclockTxt(D)}`:""}`:"Finish workout"}</button>`;
 }
 
 /* ---------- eat ---------- */
@@ -1776,7 +1780,10 @@ function toggleSet(D, name, orig, i, sw){
   } else { delete s.pr; }
 }
 function toggleComplete(D){
-  D.complete=!D.complete; saveDay(cur); render();
+  D.complete=!D.complete;
+  if(D.complete && D.startedAt && D.dur==null) D.dur = Date.now() - D.startedAt;   // freeze the workout clock
+  if(!D.complete) delete D.dur;                                                   // un-finished: clock picks back up
+  saveDay(cur); render();
   if(D.complete && cur===todayStr() && firstTime(cur,"workout")){ const st = weekStats(weekStartOf(cur)); celebrate(`Workout done. That's ${st.done}${st.planned?` of ${st.planned}`:""} this week.`, true); }
 }
 function render(){
@@ -2493,7 +2500,7 @@ function heroTrain(){
   const lifts = P.ex.filter(x=>x.type!=="cardio" && x.type!=="circuit");
   const sets = lifts.reduce((a,e)=>a+rx(e,p.week).s,0);
   const done = Object.values(D.lifts||{}).reduce((a,ss)=>a+ss.filter(x=>x.done).length,0);
-  const btn = D.complete ? `<p class="hs">Workout finished ✓</p>` : lifts.length ? `<button class="primary start" id="focusgo">${done?"Resume workout":"Start workout"}</button>` : "";
+  const btn = D.complete ? `<p class="hs">Workout finished ✓${D.dur!=null?` in ${wclockTxt(D)}`:""}</p>` : lifts.length ? `<button class="primary start" id="focusgo">${done?"Resume workout":"Start workout"}</button>` : "";
   return `<span class="hk">${esc(kick)}</span><div class="hh">${esc(P.name)}</div>
     <div class="hstats"><div><b>${P.ex.length}</b><span>exercises</span></div><div><b>${sets}</b><span>sets</span></div><div><b>${done}</b><span>sets done</span></div></div>${btn}`;
 }
@@ -2544,7 +2551,7 @@ function renderToday(){
   } else {
     const L = focusList(), total = L.reduce((a,x)=>a+x.R.s,0), done = L.reduce((a,x)=>a+D.lifts[x.name].slice(0,x.R.s).filter(s=>s.done).length,0);
     const others = P.ex.length - L.length, prs = Object.values(D.lifts).reduce((a,ss)=>a+ss.filter(s=>s.pr).length,0);
-    const status = D.complete ? `Finished ✓${prs?` · ${prs} new record${prs>1?"s":""}`:""}` : done ? `${done} of ${total} sets done` : `${L.length} exercises · ${total} sets${others?` + ${others} more`:""}`;
+    const status = D.complete ? `Finished ✓${D.dur!=null?` · ${wclockTxt(D)}`:""}${prs?` · ${prs} new record${prs>1?"s":""}`:""}` : done ? `${done} of ${total} sets done` : `${L.length} exercises · ${total} sets${others?` + ${others} more`:""}`;
     h += `<div class="tcard"><div class="th"><b>Workout</b><span>${esc(status)}</span></div>
       <p>${esc(L.slice(0,4).map(x=>x.name).join(", "))}${L.length>4?", and more":""}.</p>
       ${D.complete ? `<button class="linkbtn" data-gotab="train">See what you did</button>`
@@ -2600,6 +2607,7 @@ function openFocus(){
   const L = focusList(); if(!L.length) return;
   const D = day(cur), i = L.findIndex(x=>D.lifts[x.name].slice(0,x.R.s).some(s=>!s.done));
   FOCUS = {i: i<0 ? L.length-1 : i};
+  if(!D.complete && !D.startedAt && cur===todayStr()){ D.startedAt = Date.now(); saveDay(cur); }   // workout clock starts on "Start workout"
   $("#focus").hidden = false; document.body.classList.add("focusing"); renderFocus();
 }
 function closeFocus(){ FOCUS = null; $("#focus").hidden = true; document.body.classList.remove("focusing"); render(); }
@@ -2650,7 +2658,7 @@ function renderFocus(){
   el.innerHTML = `<div class="fwrap"><div class="fin">
       <div class="ftop"><button class="iconbtn" data-fclose aria-label="Back to the list">✕</button><svg class="mark-sm" aria-hidden="true"><use href="#adonis-mark"/></svg>
         <div class="fprog" role="progressbar" aria-label="Sets done" aria-valuenow="${done}" aria-valuemin="0" aria-valuemax="${total}"><i style="width:${total?Math.round(done/total*100):0}%"></i></div>
-        <span class="fcount">${FOCUS.i+1} of ${L.length}</span></div>
+        ${D.startedAt ? `<span class="ftime" role="timer" aria-label="Workout time">${wclockTxt(D)}</span>` : ""}<span class="fcount">${FOCUS.i+1} of ${L.length}</span></div>
       <div class="fkick">${esc(dayDef(progInfo(cur).dn).name)}${ssRole(dayDef(progInfo(cur).dn).ex, e)?" · Superset":""}</div>
       <h2 class="fname">${esc(name)}</h2>
       <div class="frow"><span class="tagpill">${R.s} sets × ${esc(amrap?"max":R.r)}</span>${note?`<span class="tip" style="margin:0">${esc(note)}</span>`:""}</div>
@@ -2718,6 +2726,18 @@ $("#focus").addEventListener("click", e=>{
     render(); return;
   }
 });
+
+/* ---------- workout clock: total time since "Start workout" ---------- */
+function wclockTxt(D){
+  const ms = D.dur!=null ? D.dur : D.startedAt ? Date.now() - D.startedAt : 0;
+  const t = Math.max(0, Math.floor(ms/1000)), h = Math.floor(t/3600), m = Math.floor(t/60)%60, sec = String(t%60).padStart(2,"0");
+  return h ? `${h}:${String(m).padStart(2,"0")}:${sec}` : `${m}:${sec}`;
+}
+setInterval(()=>{
+  const D = S.days && S.days[cur]; if(!D || !D.startedAt || D.complete) return;
+  const txt = wclockTxt(D);
+  document.querySelectorAll("#focus .ftime, [data-wclock]").forEach(el=>{ if(el.textContent!==txt) el.textContent = txt; });
+}, 1000);
 
 /* ---------- rest timer + toasts ---------- */
 let REST = null, restTick = null, audioCtx = null, wakeLock = null;
