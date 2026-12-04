@@ -59,7 +59,26 @@ jobs:
           P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
           echo "ASC_KEY_PATH=$RUNNER_TEMP/AuthKey.p8" >> "$GITHUB_ENV"
-          printf '%s\n' "$P8" > "$RUNNER_TEMP/AuthKey.p8"
+          # Rebuild a clean .p8 from whatever was pasted into the secret: stray spaces, Windows line
+          # endings, quotes, a missing BEGIN/END line or the whole key on one line all still work.
+          python3 - <<'PY'
+          import base64, os, re, textwrap
+          raw = os.environ.get("P8", "").replace("\\r", "").replace("\\n", "\n").strip().strip("'\"")
+          body = re.sub(r"-+\s*(BEGIN|END)[A-Z ]*PRIVATE KEY\s*-+", "", raw)
+          body = re.sub(r"[^A-Za-z0-9+/=]", "", body)
+          try:
+              der = base64.b64decode(body, validate=True)
+          except Exception:
+              der = b""
+          print(f"ASC_KEY_P8: {len(raw)} characters pasted, {len(der)} bytes of key found")
+          if len(der) < 100:
+              raise SystemExit("::error::ASC_KEY_P8 doesn't hold an App Store Connect key. Open the AuthKey_XXXX.p8 file in a text editor and paste all of it into the secret, BEGIN and END lines included.")
+          pem = "-----BEGIN PRIVATE KEY-----\n" + "\n".join(textwrap.wrap(body, 64)) + "\n-----END PRIVATE KEY-----\n"
+          with open(os.path.join(os.environ["RUNNER_TEMP"], "AuthKey.p8"), "w") as f:
+              f.write(pem)
+          PY
+          openssl pkey -in "$RUNNER_TEMP/AuthKey.p8" -noout 2>/dev/null \
+            || { echo "::error::ASC_KEY_P8 isn't a readable private key. Paste the whole AuthKey_XXXX.p8 file again, from a fresh download if needed."; exit 1; }
 
       - name: Build (archive)
         env:
