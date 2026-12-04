@@ -1,0 +1,19 @@
+{
+  "name": "meritum",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Meritum: the web app (served by GitHub Pages from this folder) and its iOS app shell (ios/, built with Capacitor).",
+  "scripts": {
+    "www": "node scripts/build-www.mjs",
+    "ios:sync": "node scripts/build-www.mjs && npx cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.3.7",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/ios": "^8.3.7",
+    "@capacitor/share": "^8.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.3.7"
+  }
+}

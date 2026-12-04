@@ -832,6 +832,11 @@ function backupBanner(){
 async function exportData(){
   const name = `meritum-backup-${todayStr()}.json`;
   const blob = new Blob([JSON.stringify({app:"adonis",version:1,exported:new Date().toISOString(),...S},null,1)],{type:"application/json"});
+  if(window.MeritumNative && MeritumNative.on){
+    try{ if(await MeritumNative.saveFile(blob, name, "Meritum backup")){ markBackup(); setStatus("Backup saved"); } }
+    catch(e){ setStatus("Couldn't save the backup"); }
+    return;
+  }
   try{
     const file = new File([blob], name, {type:"application/json"});
     if(navigator.canShare && navigator.canShare({files:[file]})){
@@ -3539,7 +3544,7 @@ document.addEventListener("click", async e=>{
     if(g==="delkey"){ confirmSheet("Cancel activation code", `${esc(prettyKey(t.dataset.key))} will stop working. Nobody has used it yet.`, "Cancel this code", "delkey-go", `data-key="${esc(t.dataset.key)}"`); return; }
     if(g==="delkey-go"){ busy("Cancelling…"); await C.deleteKey(t.dataset.key); openCoach(); showToast("Code cancelled."); return; }
     if(g==="copy"){ try{ await navigator.clipboard.writeText(prettyCode(COACH.profile.code)); showToast("Code copied."); }catch(x){ showToast("Couldn't copy. Press and hold the code to copy it."); } return; }
-    if(g==="share"){ try{ await navigator.share({title:"Train with me on Meritum", text:`I'm coaching on Meritum. In the app, open the menu, tap Your coach and enter my invite code: ${prettyCode(COACH.profile.code)}`, url: location.origin + location.pathname}); }catch(x){} return; }
+    if(g==="share"){ try{ await navigator.share({title:"Train with me on Meritum", text:`I'm coaching on Meritum. In the app, open the menu, tap Your coach and enter my invite code: ${prettyCode(COACH.profile.code)}`, url: (window.MeritumNative && MeritumNative.on) ? MeritumNative.webUrl : location.origin + location.pathname}); }catch(x){} return; }
     if(g==="newcode"){ confirmSheet("New invite code", "Your current code stops working. Clients already linked to you stay linked.", "Make a new code", "newcode-go"); return; }
     if(g==="newcode-go"){ busy("Making a new code…"); const code = await C.newCode(); COACH.profile = {...COACH.profile, code}; openCoach(); showToast("New code ready.", true); return; }
     if(g==="remove"){ const n = t.dataset.name; confirmSheet("Remove client", `${esc(n)} will be unlinked and you'll lose access to their logs right away. Their data stays in their account.`, `Remove ${esc(n)}`, "remove-go", `data-id="${esc(t.dataset.id)}" data-name="${esc(n)}"`); return; }
@@ -3607,7 +3612,7 @@ render();
 Cloud.start(CloudApp);
 // accounts are on and this phone isn't signed in yet: show the sign-up screen behind the splash
 if(Cloud.enabled && !Cloud.claimed) showAuth("signup");
-if("serviceWorker" in navigator){
+if("serviceWorker" in navigator && !(window.MeritumNative && MeritumNative.on)){
   // when a new version takes over, reload once so the screen shows the new code (not on the very first install)
   const hadSW = !!navigator.serviceWorker.controller; let reloaded = false;
   navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadSW && !reloaded) { reloaded = true; location.reload(); } });
