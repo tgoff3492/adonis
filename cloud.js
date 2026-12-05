@@ -33,13 +33,17 @@
   function freshMeta(uid) { return { uid, lastPull: 0, mainT: 0, main: "", days: {}, wipe: 0, synced: 0 }; }
   function hash(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + "." + s.length; }
   // the app makes an empty entry for any day you open; those aren't logs and never need uploading
+  // a day only opened, never logged: the Train tab fills in empty set rows ({w:"", r:"", done:false})
+  // when it shows a workout, so look inside lists and objects rather than counting them as logged
+  function emptyVal(v) {
+    if (v == null || v === "" || v === false || v === 0) return true;
+    if (Array.isArray(v)) return v.every(emptyVal);
+    if (typeof v === "object") return Object.values(v).every(emptyVal);
+    return false;
+  }
   function blankDay(D) {
     if (!D || typeof D !== "object") return true;
-    return Object.keys(D).every(k => {
-      if (k === "date") return true;
-      const v = D[k];
-      return v == null || v === "" || v === false || v === 0 || (Array.isArray(v) ? !v.length : typeof v === "object" && !Object.keys(v).length);
-    });
+    return Object.keys(D).every(k => k === "date" || emptyVal(D[k]));
   }
   function tms(t) { return t && typeof t.toMillis === "function" ? t.toMillis() : +t || 0; }
   function setState(s) { state = s; A && A.onStatus && A.onStatus(s); }

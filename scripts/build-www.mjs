@@ -33,6 +33,15 @@ let html = readFileSync(idx, 'utf8').replace(/\s*<link rel="manifest"[^>]*>/, ''
 const hook = '<script src="firebase-config.js"></script>';
 if (!html.includes(hook)) { console.error('index.html: firebase-config.js script tag not found'); process.exit(1); }
 html = html.replace(hook, `<script src="vendor/capacitor-core.js"></script>\n<script src="native.js"></script>\n${hook}`);
+// stamp the TestFlight build number on the version shown in the menu and in feedback emails,
+// so a tester's note can be matched to the build they ran (GitHub Actions sets GITHUB_RUN_NUMBER,
+// the same number the workflow gives the iOS build)
+const build = process.env.MERITUM_BUILD || process.env.GITHUB_RUN_NUMBER;
+if (build) {
+  const ver = /const APP_VERSION = "([^"]*)";/;
+  if (!ver.test(html)) { console.error('index.html: APP_VERSION not found'); process.exit(1); }
+  html = html.replace(ver, (_, v) => `const APP_VERSION = "${v} (build ${build})";`);
+}
 writeFileSync(idx, html);
 
 const size = (p) => statSync(p).isDirectory() ? readdirSync(p).reduce((s, n) => s + size(join(p, n)), 0) : statSync(p).size;

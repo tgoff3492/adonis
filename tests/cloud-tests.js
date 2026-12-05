@@ -243,6 +243,12 @@ const serverDays = uid => [...server.docs.keys()].filter(k => k.startsWith(`user
   check("deleted account can't sign in", !server.users.has("wife@example.com"));
   check("TJ's data untouched", serverDays(uid).length === 1201);
 
+  /* 15. a day only opened on the Train tab (empty set rows) counts as blank, a typed weight doesn't */
+  const opened = {date:"2026-12-06", food:[], lifts:{"Back Squat":[{w:"",r:"",done:false},{w:"",r:"",done:false}]}, weight:"", bf:"", recovery:[], complete:false};
+  check("opened-only day is blank", D.C.blankDay(opened));
+  check("day with a typed weight is not blank", !D.C.blankDay({...opened, lifts:{"Back Squat":[{w:"135",r:"",done:false}]}}));
+  check("day with a done set is not blank", !D.C.blankDay({...opened, lifts:{"Push-up":[{w:"",r:"",done:true}]}}));
+
   console.log(`${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
 })().catch(e => { console.log("CRASH", e); process.exit(1); });
