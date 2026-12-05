@@ -572,10 +572,13 @@ body.resting .wrap{padding-bottom:200px}
 #home .mi-emb{position:relative;width:240px;height:200px;margin-bottom:24px}
 #home.short .mi-emb{width:196px;height:163px;margin-bottom:22px}
 #home .mi-emb svg,#home .mi-wipe{position:absolute;left:0;top:0;width:100%;height:100%}
-#home .mi-wipe{animation:mi-wipe .8s .15s linear both}
-#home.short .mi-wipe{animation-duration:.45s;animation-delay:.05s}
+/* the wipe slides a clipping frame and counter-slides the M inside it: transforms run off the main thread, so the reveal stays smooth while the app starts up */
+#home .mi-wipe{overflow:hidden;animation:mi-wipe .8s .15s linear both}
+#home .mi-wipe>svg{animation:mi-wipe-in .8s .15s linear both}
+#home.short .mi-wipe,#home.short .mi-wipe>svg{animation-duration:.45s;animation-delay:.05s}
 #home .mi-wipe svg{filter:drop-shadow(0 1px 0 rgba(0,0,0,.35))}
-#home .mi-burin{position:absolute;top:10%;height:54%;width:1.5px;background:#E6C98E;box-shadow:0 0 6px #E9C77E;opacity:0;animation:mi-burin .8s .15s linear both}
+#home .mi-burin{position:absolute;top:10%;left:0;width:100%;height:54%;opacity:0;animation:mi-burin .8s .15s linear both}
+#home .mi-burin::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1.5px;background:#E6C98E;box-shadow:0 0 6px #E9C77E}
 #home.short .mi-burin{animation-duration:.45s;animation-delay:.05s}
 #home .mi-leaf{opacity:0;animation:mi-in .3s ease-out both}
 #home .mi-gl{opacity:0;animation:mi-glow .7s ease-out both}
@@ -587,8 +590,9 @@ body.resting .wrap{padding-bottom:200px}
 #home.short .mi-rule,#home.short .mi-tag{display:none}
 #home .mi-stage .mi-a{animation-delay:var(--d)}
 #home.short .mi-stage .mi-a{animation-delay:var(--s)}
-@keyframes mi-wipe{from{clip-path:inset(0 79% 0 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes mi-burin{0%{left:21%;opacity:1}82%{opacity:1}100%{left:79%;opacity:0}}
+@keyframes mi-wipe{from{transform:translateX(-79%)}to{transform:none}}
+@keyframes mi-wipe-in{from{transform:translateX(79%)}to{transform:none}}
+@keyframes mi-burin{0%{transform:translateX(21%);opacity:1}82%{opacity:1}100%{transform:translateX(79%);opacity:0}}
 @keyframes mi-in{from{opacity:0}to{opacity:1}}
 @keyframes mi-glow{0%{opacity:0}25%{opacity:.9}100%{opacity:0}}
 @keyframes mi-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -598,8 +602,11 @@ body.resting .wrap{padding-bottom:200px}
   #home,#home.short{animation:sp-out .4s 1.8s ease forwards}
   #home .mi-wipe,#home .mi-leaf,#home .mi-word span,#home .mi-tag{animation:none;opacity:1;clip-path:none;transform:none}
   #home .mi-rule{animation:none;transform:none}
+  #home .mi-wipe>svg{animation:none;transform:none}
   #home .mi-burin,#home .mi-gl{display:none}
 }
+/* held on its first frame until the app has finished starting up and the intro's fonts are in (see the end of the main script) */
+#home.wait,#home.wait *,#home.wait *::before{animation-play-state:paused!important}
 body.on-home{overflow:hidden}
 
 /* ---------- Coach look: navy header with a per-tab hero, rounded content sheet, soft cards, floating tab bar ---------- */
@@ -690,12 +697,32 @@ h2{font:700 22px/1.1 var(--display)}
 .mtile .mb i{display:block;height:100%;border-radius:3px}
 .primary.start,.hero2 .primary.start{font:700 17px/1.2 var(--body);font-style:normal;text-transform:none;letter-spacing:0}
 .primary.start,.hero2 .primary.start,.linkbtn.go{background:var(--gold-btn);border-color:var(--gold-btn);color:#1E1E22}
+/* ---------- supersets: one framed group, with the order spelled out between the two cards ---------- */
+.ssgroup{position:relative;margin:0 0 12px;padding:12px 10px 10px;border-radius:22px;background:var(--soft);border:2px solid var(--gold-btn)}
+.ssgroup .ex{margin:0}
+.ssgroup.is-done{border-color:var(--cal)}
+.sshead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 6px}
+.sskick{font:800 13px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.sskick::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--gold-btn)}
+.ssgroup.is-done .sskick::before{background:var(--cal)}
+.ssround{font:700 13px/1 var(--body);padding:6px 10px;border-radius:999px;background:var(--surface);color:var(--ink);font-variant-numeric:tabular-nums}
+.ssgroup.is-done .ssround{background:var(--cal);color:#fff}
+.sshow{margin:6px 6px 10px;font-size:13px;color:var(--muted)}
+.sslink{display:flex;align-items:center;gap:8px;margin:6px 0;padding:0 14px;font:600 12px/1 var(--body);color:var(--muted)}
+.sslink::before{content:"↓";display:grid;place-items:center;width:22px;height:22px;border-radius:11px;background:var(--gold-btn);color:#1E1E22;font:800 13px/1 var(--body)}
+.sslink.back{margin:8px 0 0}
+.sslink.back::before{content:"↻";background:var(--surface);color:var(--ink)}
+.ssgroup .ex.ss-a .exnum,.ssgroup .ex.ss-b .exnum{color:var(--ink)}
+.ssli::marker{color:var(--gold-btn)}
+.ssli.ss-a{margin-top:4px}
+.ssli.ss-b{margin-bottom:4px}
+.ssmark{display:inline-block;margin-left:4px;padding:2px 7px;border-radius:6px;background:var(--gold-btn);color:#1E1E22;font:700 11px/1.3 var(--body);letter-spacing:.04em;text-transform:uppercase;vertical-align:1px}
 </style>
 </head>
 <body class="on-home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
   <symbol id="adonis-mark" viewBox="22 38 156 130"><g fill="currentColor"><ellipse cx="66" cy="147.9" rx="3.5" ry="13" transform="rotate(120 66 147.9)"/><ellipse cx="41.1" cy="123" rx="3.5" ry="13" transform="rotate(150 41.1 123)"/><ellipse cx="32" cy="89" rx="3.5" ry="13" transform="rotate(180 32 89)"/><ellipse cx="41.1" cy="55" rx="3.5" ry="13" transform="rotate(210 41.1 55)"/><ellipse cx="134" cy="147.9" rx="3.5" ry="13" transform="rotate(60 134 147.9)"/><ellipse cx="158.9" cy="123" rx="3.5" ry="13" transform="rotate(30 158.9 123)"/><ellipse cx="168" cy="89" rx="3.5" ry="13" transform="rotate(0 168 89)"/><ellipse cx="158.9" cy="55" rx="3.5" ry="13" transform="rotate(-30 158.9 55)"/><path d="M87 163L88.5 149L94.5 156L100 145L105.5 156L111.5 149L113 163Z"/><circle cx="88.5" cy="147.5" r="2"/><circle cx="100" cy="143.5" r="2.2"/><circle cx="111.5" cy="147.5" r="2"/><path d="M127.9 52.3 128.6 62.3 101.3 109.7Q101.3 109.7 100.4 111.3Q99.5 112.9 98.7 115.2Q97.8 117.6 97.7 119.8H96.9L93.2 111.8ZM65.5 111.3V118H55.3V117.1Q55.4 117.1 56.1 117.1Q56.8 117.1 56.8 117.1Q59.3 117.1 61.2 115.6Q63.1 114 63.5 111.3ZM69.6 112.8Q69.6 112.8 69.6 112.9Q69.6 113 69.6 113.2Q69.6 114.7 70.6 115.9Q71.7 117.2 73.2 117.2H74.6V118H68.9V112.8ZM71.1 52.3H72L75.2 61.5L69 118H62.6ZM72 52.3 102.1 101.7 96.9 119.8 69.6 74.1ZM128.7 52.3 137.5 118H122.7L118 75.7L127.9 52.3ZM134.6 111.3H136.6Q137.1 114 139 115.6Q140.9 117.1 143.3 117.1Q143.3 117.1 144 117.1Q144.7 117.1 144.8 117.1V118H134.6ZM122.1 112.8H122.8V118H117.1V117.2H118.6Q120.1 117.2 121.1 115.9Q122.1 114.7 122.1 113.2Q122.1 113 122.1 112.9Q122.1 112.8 122.1 112.8Z"/></g></symbol></defs></svg>
-<section id="home" aria-label="Meritum. Health Well Earned. Tap to skip.">
+<section id="home" class="wait" aria-label="Meritum. Health Well Earned. Tap to skip.">
   <div class="mi-stage" aria-hidden="true">
     <div class="mi-emb">
       <svg viewBox="22 38 156 130"><defs><filter id="mi-blur" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="2.4"/></filter></defs><g fill="#E6C98E"><ellipse class="mi-gl mi-a" style="--d:1.05s;--s:0.35s" filter="url(#mi-blur)" cx="66" cy="147.9" rx="3.5" ry="13" transform="rotate(120 66 147.9)"/><ellipse class="mi-gl mi-a" style="--d:1.05s;--s:0.35s" filter="url(#mi-blur)" cx="134" cy="147.9" rx="3.5" ry="13" transform="rotate(60 134 147.9)"/><ellipse class="mi-gl mi-a" style="--d:1.21s;--s:0.42s" filter="url(#mi-blur)" cx="41.1" cy="123" rx="3.5" ry="13" transform="rotate(150 41.1 123)"/><ellipse class="mi-gl mi-a" style="--d:1.21s;--s:0.42s" filter="url(#mi-blur)" cx="158.9" cy="123" rx="3.5" ry="13" transform="rotate(30 158.9 123)"/><ellipse class="mi-gl mi-a" style="--d:1.37s;--s:0.49s" filter="url(#mi-blur)" cx="32" cy="89" rx="3.5" ry="13" transform="rotate(180 32 89)"/><ellipse class="mi-gl mi-a" style="--d:1.37s;--s:0.49s" filter="url(#mi-blur)" cx="168" cy="89" rx="3.5" ry="13" transform="rotate(0 168 89)"/><ellipse class="mi-gl mi-a" style="--d:1.53s;--s:0.56s" filter="url(#mi-blur)" cx="41.1" cy="55" rx="3.5" ry="13" transform="rotate(210 41.1 55)"/><ellipse class="mi-gl mi-a" style="--d:1.53s;--s:0.56s" filter="url(#mi-blur)" cx="158.9" cy="55" rx="3.5" ry="13" transform="rotate(-30 158.9 55)"/><g class="mi-gl mi-a" style="--d:1.85s;--s:.7s" filter="url(#mi-blur)"><path d="M87 163L88.5 149L94.5 156L100 145L105.5 156L111.5 149L113 163Z"/><circle cx="88.5" cy="147.5" r="2"/><circle cx="100" cy="143.5" r="2.2"/><circle cx="111.5" cy="147.5" r="2"/></g><ellipse class="mi-leaf mi-a" style="--d:1.05s;--s:0.35s" cx="66" cy="147.9" rx="3.5" ry="13" transform="rotate(120 66 147.9)"/><ellipse class="mi-leaf mi-a" style="--d:1.05s;--s:0.35s" cx="134" cy="147.9" rx="3.5" ry="13" transform="rotate(60 134 147.9)"/><ellipse class="mi-leaf mi-a" style="--d:1.21s;--s:0.42s" cx="41.1" cy="123" rx="3.5" ry="13" transform="rotate(150 41.1 123)"/><ellipse class="mi-leaf mi-a" style="--d:1.21s;--s:0.42s" cx="158.9" cy="123" rx="3.5" ry="13" transform="rotate(30 158.9 123)"/><ellipse class="mi-leaf mi-a" style="--d:1.37s;--s:0.49s" cx="32" cy="89" rx="3.5" ry="13" transform="rotate(180 32 89)"/><ellipse class="mi-leaf mi-a" style="--d:1.37s;--s:0.49s" cx="168" cy="89" rx="3.5" ry="13" transform="rotate(0 168 89)"/><ellipse class="mi-leaf mi-a" style="--d:1.53s;--s:0.56s" cx="41.1" cy="55" rx="3.5" ry="13" transform="rotate(210 41.1 55)"/><ellipse class="mi-leaf mi-a" style="--d:1.53s;--s:0.56s" cx="158.9" cy="55" rx="3.5" ry="13" transform="rotate(-30 158.9 55)"/><g class="mi-leaf mi-a" style="--d:1.85s;--s:.7s"><path d="M87 163L88.5 149L94.5 156L100 145L105.5 156L111.5 149L113 163Z"/><circle cx="88.5" cy="147.5" r="2"/><circle cx="100" cy="143.5" r="2.2"/><circle cx="111.5" cy="147.5" r="2"/></g></g></svg>
@@ -707,7 +734,7 @@ h2{font:700 22px/1.1 var(--display)}
     <p class="mi-tag">Health Well Earned</p>
   </div>
 </section>
-<script>/* full intro on the first open of the day, short after that */try{const k="adonis-intro-day",d=new Date(),t=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();if(localStorage.getItem(k)===t)document.getElementById("home").classList.add("short");else localStorage.setItem(k,t);}catch(e){}</script>
+<script>/* full intro on the first open of the day, short after that; none at all when the page just reloaded itself for an update */(()=>{const h=document.getElementById("home");try{if(sessionStorage.getItem("meritum-skip-intro")){sessionStorage.removeItem("meritum-skip-intro");h.hidden=true;document.body.classList.remove("on-home");return;}}catch(e){}try{const k="adonis-intro-day",d=new Date(),t=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();if(localStorage.getItem(k)===t)h.classList.add("short");else localStorage.setItem(k,t);}catch(e){}/* safety net: never leave the intro frozen if startup fails */setTimeout(()=>h.classList.remove("wait"),3000);})()</script>
 <div class="wrap">
   <header>
     <div class="topbar"><span class="brand" aria-label="Meritum"><svg class="mark" aria-hidden="true"><use href="#adonis-mark"/></svg><span class="wordmark">MERITUM</span></span><div class="modesw" id="modesw" role="group" aria-label="Mode" hidden><button data-mode="me" aria-pressed="true">My training</button><button data-mode="coach" aria-pressed="false">Coach</button></div><button class="iconbtn person" id="menu" aria-label="Your account and settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20.5c1.6-3.6 4.6-5.5 8-5.5s6.4 1.9 8 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
@@ -799,6 +826,31 @@ function ssPartner(list, e){
   return null;
 }
 const ssRole = (list, e) => ssPartner(list, e) ? (e.pair || e.tag.slice(-1)) : "";
+/* workout screen: each superset pair sits in one frame, with the order to do them in and a round counter */
+function groupSupersets(P, cardList, D, week){
+  let h = "";
+  for(let i=0;i<P.ex.length;i++){
+    const a = P.ex[i], b = P.ex[i+1];
+    if(!(b && ssRole(P.ex, a)==="a" && ssPartner(P.ex, a)===b)){ h += cardList[i]; continue; }
+    const na = shown(a, D), nb = shown(b, D), sa = rx(a, week).s, sb = rx(b, week).s;
+    const doneOf = (nm, k) => (D.lifts[nm] || []).slice(0, k).filter(x=>x.done).length;
+    const da = doneOf(na, sa), db = doneOf(nb, sb), total = Math.max(sa, sb);
+    const finished = da >= sa && db >= sb, round = Math.min(total, Math.min(da, db) + 1);
+    let restTxt = "Rest";
+    if(CO && CO.restFor){ const goal = S.plan && S.plan.answers ? S.plan.answers.goal : "muscle", mode = S.plan ? S.plan.mode : "normal";
+      const sec = Math.max(CO.restFor(na, goal, mode), CO.restFor(nb, goal, mode)); if(sec>0) restTxt = `Rest ${sec>=60 ? (sec%60 ? `${Math.floor(sec/60)}:${String(sec%60).padStart(2,"0")}` : `${sec/60} min`) : `${sec} s`}`; }
+    h += `<div class="ssgroup${finished?" is-done":""}" role="group" aria-label="Superset: ${esc(na)} and ${esc(nb)}">
+      <div class="sshead"><span class="sskick">Superset</span><span class="ssround">${finished ? "Done ✓" : `Round ${round} of ${total}`}</span></div>
+      <p class="sshow">One set of each, back to back. Rest after the second, then repeat.</p>
+      ${cardList[i]}
+      <div class="sslink" aria-hidden="true"><span>No rest · straight to the next</span></div>
+      ${cardList[i+1]}
+      <div class="sslink back" aria-hidden="true"><span>${esc(restTxt)}, then back to the top</span></div>
+    </div>`;
+    i++;
+  }
+  return h;
+}
 function isBW(name, e){ const x = E && E.BY_NAME[name]; return x ? (x.eq.length===0 && x.p!=="cond") : !!e.bw; }
 
 /* ---------- storage ---------- */
@@ -1013,7 +1065,7 @@ function renderTrain(){
       <div class="chips" id="recov">${RECOVERY.map(r=>`<button class="chip" data-rec="${esc(r)}" aria-pressed="${D.recovery.includes(r)}">${esc(r)}</button>`).join("")}</div>`;
   }
   let n = 0;
-  const cards = P.ex.map((e,ei)=>{
+  const cardList = P.ex.map((e,ei)=>{
     if(e.type==="cardio" || e.type==="circuit"){ n++; return specialCard(e, ei, D, p.week, n); }
     const role = ssRole(P.ex, e);
     if(role!=="b") n++;
@@ -1029,7 +1081,7 @@ function renderTrain(){
     const hint = sug ? `<span class="sug">${esc(sug.text)}</span>` : last ? `Last time: ${last.w?esc(last.w)+" lb × ":""}${esc(last.r||"—")} reps` : "";
     const cue = CO ? CO.cues(name) : "";
     const swapped = name !== e.n;
-    const noteTxt = swapped ? ((E && E.PF_NOTES[name]) || "") : (e.note || "");
+    const noteTxt = swapped ? ((E && E.PF_NOTES[name]) || "") : (e.note || "").split(". ").filter(t=>!/^Superset with /.test(t)).join(". ");
     const note = [esc(noteTxt), hint].filter(Boolean).join(". ");
     const bw = isBW(name, e);
     const lib = E && E.BY_NAME[name];
@@ -1059,12 +1111,13 @@ function renderTrain(){
       if(swapped) bits.push(`<button data-swap="${esc(e.n)}" data-to="${esc(e.n)}">Undo</button><span class="was">Swapped from ${esc(e.n)}</span>`);
       if(bits.length) sw = `<div class="swaps">${bits.join("")}</div>`;
     }
-    return `<section class="ex${role?" linked":""}">
+    return `<section class="ex${role?" linked ss-"+role:""}">
       <div class="exhead"><span class="exnum">${esc(num_)}</span><span class="exname">${esc(name)}</span>${simple?"":`<span class="tagpill">${R.s} × ${esc(e.amrap&&!swapped?"max":R.r)}</span>`}</div>
       ${note?`<div class="exnote">${note}</div>`:""}
       ${cue||hasDemo(name)?`<details class="cue"><summary>How to do it</summary><div class="fdemo" data-demo="${esc(name)}" hidden></div>${cue?`<ul>${cue.split(" · ").map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}</details>`:""}
       <div class="sets">${rows}</div>${sw}</section>`;
-  }).join("");
+  });
+  const cards = groupSupersets(P, cardList, D, p.week);
   const restTxt = S.plan && S.plan.mode==="recovery" ? "Go slowly and rest whenever you need." : "Dark grey numbers are filled in for you: tap ✓ to log them as-is, or type what you actually did.";
   const liftCount = P.ex.filter(x=>x.type!=="cardio" && x.type!=="circuit").length;
   const anyDone = Object.values(D.lifts).some(ss=>ss.some(x=>x.done));
@@ -1942,7 +1995,7 @@ let F = null, bi = 0, bview = "q";
 function visibleQ(){ return F.qs.filter(q=>!q.only || q.only(F.a)); }
 const optsOf = q => typeof q.opts === "function" ? q.opts(F.a) : q.opts;
 const fieldsOf = q => typeof q.fields === "function" ? q.fields(F.a) : q.fields;
-function leaveHome(skip){const h=$("#home");if(!h||h.hidden)return;if(skip)h.classList.add("leaving");document.body.classList.remove("on-home");setTimeout(()=>h.hidden=true,skip?300:50)}
+function leaveHome(skip){const h=$("#home");if(!h||h.hidden)return;h.classList.remove("wait");if(skip)h.classList.add("leaving");document.body.classList.remove("on-home");setTimeout(()=>h.hidden=true,skip?300:50)}
 $("#home").addEventListener("click",()=>leaveHome(true));
 $("#home").addEventListener("animationend",e=>{if(e.target.id==="home"&&e.animationName==="sp-out")leaveHome(false)});
 setTimeout(()=>leaveHome(false),6000); // safety net if animations don't run
@@ -2028,7 +2081,7 @@ function openBuilder(prefill){
 }
 function planSummary(el){
   const plan = E.generate({...F.a, start:todayStr()});
-  const days = plan.days.map((d,i)=>`<div class="pday"><b>Day ${i+1}: ${esc(d.name)}</b>${d.rest?`<div class="rest">${d.name==="Rest"?"Rest":"Walk, stretch or easy cardio"}</div>`:`<ol>${d.ex.map(e=>`<li>${esc(e.n)} <span class="sub">${e.type==="cardio"||e.type==="circuit" ? esc(e.wk[0].r) : `${e.wk[0].s} × ${esc(e.wk[0].r)}`}</span></li>`).join("")}</ol>`}</div>`).join("");
+  const days = plan.days.map((d,i)=>`<div class="pday"><b>Day ${i+1}: ${esc(d.name)}</b>${d.rest?`<div class="rest">${d.name==="Rest"?"Rest":"Walk, stretch or easy cardio"}</div>`:`<ol>${d.ex.map(e=>`<li${ssRole(d.ex,e)?` class="ssli ss-${ssRole(d.ex,e)}"`:""}>${esc(e.n)}${ssRole(d.ex,e)==="a"?` <span class="ssmark">Superset</span>`:""} <span class="sub">${e.type==="cardio"||e.type==="circuit" ? esc(e.wk[0].r) : `${e.wk[0].s} × ${esc(e.wk[0].r)}`}</span></li>`).join("")}</ol>`}</div>`).join("");
   sumShell(el, plan.title, "4 weeks. Week 1 is shown; the app adjusts sets, reps and weight each week.",
     `${plan.warning?`<div class="warn"><b>Stop and call your provider</b> ${esc(plan.warning.replace(/^Stop and call your OB or midwife if you notice /,"if you notice "))}</div>`:""}
     ${plan.notes.length?`<div class="card"><ul style="margin:0;padding-left:18px">${plan.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`:""}${days}`, "Start today");
@@ -2126,7 +2179,7 @@ function overviewHTML(fresh){
   const seen = new Set();
   const dayCards = train.filter(d=>{ if(seen.has(d.name)) return false; seen.add(d.name); return true; }).map(d=>{
     const ex = (d.ex||[]).filter(e=>e.n!=="Pelvic Floor Warm-Up");
-    return `<details class="card ov-day"><summary><b>${esc(d.name)}</b><span>${ex.length} exercise${ex.length===1?"":"s"}</span></summary><ol>${(d.ex||[]).map(e=>`<li>${esc(e.n)} <span class="sub">${e.type==="cardio"||e.type==="circuit" ? esc(e.wk[0].r) : `${e.wk[0].s} × ${esc(e.wk[0].r)}`}</span></li>`).join("")}</ol></details>`;
+    return `<details class="card ov-day"><summary><b>${esc(d.name)}</b><span>${ex.length} exercise${ex.length===1?"":"s"}</span></summary><ol>${(d.ex||[]).map(e=>`<li${ssRole(d.ex,e)?` class="ssli ss-${ssRole(d.ex,e)}"`:""}>${esc(e.n)}${ssRole(d.ex,e)==="a"?` <span class="ssmark">Superset</span>`:""} <span class="sub">${e.type==="cardio"||e.type==="circuit" ? esc(e.wk[0].r) : `${e.wk[0].s} × ${esc(e.wk[0].r)}`}</span></li>`).join("")}</ol></details>`;
   }).join("");
 
   const workouts = nTrain * 4;
@@ -3612,10 +3665,18 @@ render();
 Cloud.start(CloudApp);
 // accounts are on and this phone isn't signed in yet: show the sign-up screen behind the splash
 if(Cloud.enabled && !Cloud.claimed) showAuth("signup");
+// start the intro now that the startup work is done, once its fonts are in (capped, so a slow network never holds it up)
+(() => {
+  const h = $("#home"); if(!h || h.hidden || !h.classList.contains("wait")) return;
+  let go = false;
+  const start = () => { if(go) return; go = true; requestAnimationFrame(() => requestAnimationFrame(() => h.classList.remove("wait"))); };
+  const fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 32px "Cinzel"'), document.fonts.load('italic 500 23px "Cormorant Garamond"')]) : Promise.resolve();
+  fonts.then(start, start); setTimeout(start, 900);
+})();
 if("serviceWorker" in navigator && !(window.MeritumNative && MeritumNative.on)){
   // when a new version takes over, reload once so the screen shows the new code (not on the very first install)
   const hadSW = !!navigator.serviceWorker.controller; let reloaded = false;
-  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadSW && !reloaded) { reloaded = true; location.reload(); } });
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadSW && !reloaded) { reloaded = true; try{ sessionStorage.setItem("meritum-skip-intro","1"); }catch(e){} location.reload(); } });
   navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => {
     // a home-screen app can sit in the background for days: check for an update whenever it comes back to the front
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") r.update().catch(()=>{}); });
