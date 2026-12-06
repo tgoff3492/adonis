@@ -1,0 +1,18 @@
+# Checks that the live sites serve their share pictures. Runs on a push to site-art.
+name: Live check
+on:
+  push:
+    branches: [site-art]
+    paths: ['.github/workflows/live-check.yml', '.github/live-urls.txt']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sleep 20
+          while read -r u; do
+            [ -z "$u" ] && continue
+            curl -sSL -o /tmp/f -w "%{http_code} %{content_type} %{size_download} $u\n" "$u?nocache=$GITHUB_RUN_ID" || echo "ERR $u"
+            case "$u" in */|*.html) grep -o '<meta property="og:image" content="[^"]*"\|<meta name="twitter:card" content="[^"]*"\|<link rel="icon" href="[^"]*"' /tmp/f | sed 's/^/    /';; esac
+          done < .github/live-urls.txt
