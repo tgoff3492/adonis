@@ -98,7 +98,8 @@ async function open(page) {
   await page.waitForTimeout(1500);
   const home = await page.$('#home'); if (home) { await home.click().catch(() => {}); }
   await page.waitForTimeout(1200);
-  await page.evaluate(() => { const h = document.getElementById('home'); if (h) h.style.display = 'none'; });
+  await page.evaluate(() => { const h = document.getElementById('home'); if (h) h.style.display = 'none'; try { hideAuth(); } catch (e) {} });
+  await page.addStyleTag({ content: '#auth{display:none!important}' });
 }
 async function tabTo(page, t, bs) {
   await page.evaluate(([t, bs]) => { tab = t; if (bs !== undefined) bsub = bs; cur = todayStr(); render(); window.scrollTo(0, 0); }, [t, bs]);
