@@ -23,5 +23,10 @@ jobs:
           python3 -m http.server 8080 >/dev/null 2>&1 &
           sleep 2
           OUT="$GITHUB_WORKSPACE/art" node "$RUNNER_TEMP/pw/capture.mjs"
-      - uses: actions/upload-artifact@v4
-        with: { name: meritum-art, path: art }
+      - name: Save the shots on this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add art
+          git commit -m "Site art: demo shots [skip ci]" || exit 0
+          git push
