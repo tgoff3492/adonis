@@ -348,8 +348,18 @@ const dayLog = (date, n) => ({ date, food: [{ name: "Eggs", p: n }], lifts: {}, 
   await client.C.deleteAccount("password1");
   check("deleted client: link removed", ![...server.docs.keys()].some(k => k.startsWith("links/")));
   check("deleted client: data removed", ![...server.docs.keys()].some(k => k.startsWith(`users/${ju}/`)));
-  await coach.C.deleteAccount("password1");
+
+  /* a coach whose access was switched off can still delete their account, even with a client linked
+     (the rules no longer let them clear what they set for that client, so that step can't sink the rest) */
+  await O.link(p3.code);
+  const ou = other.C.user.uid;
+  await K.setCoaching(ou, { note: { text: "Keep going", t: Date.now() } });
+  server.docs.set(`coaches/${cu}`, { ...server.docs.get(`coaches/${cu}`), active: false });
+  e = await rejects(coach.C.deleteAccount("password1"));
+  check("switched-off coach can delete their account", !e, e && (e.code || e.message));
   check("deleted coach: profile and code removed", !server.docs.has(`coaches/${cu}`) && !server.docs.has(`invites/${p3.code}`));
+  check("deleted coach: link to their client removed", ![...server.docs.keys()].some(k => k.startsWith("links/")));
+  check("deleted coach: account gone", !server.users.has("coach@example.com"));
 
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
