@@ -1,6 +1,10 @@
+https://tgoff3492.github.io/Tomestead/
+https://tgoff3492.github.io/Tomestead/support.html
+https://tgoff3492.github.io/Tomestead/privacy.html
+https://tgoff3492.github.io/Tomestead/share/tomestead-share.jpg
+https://tgoff3492.github.io/Tomestead/share/tomestead-header.jpg
+https://tgoff3492.github.io/Tomestead/share/tomestead-header@2x.jpg
+https://tgoff3492.github.io/Tomestead/favicon.ico
+https://tgoff3492.github.io/Tomestead/icons/favicon-32.png
 https://tgoff3492.github.io/adonis/
 https://tgoff3492.github.io/adonis/share/meritum-share.jpg
-https://tgoff3492.github.io/adonis/share/meritum-header.jpg
-https://tgoff3492.github.io/adonis/share/meritum-header@2x.jpg
-https://tgoff3492.github.io/adonis/favicon.ico
-https://tgoff3492.github.io/adonis/icons/favicon-32.png
