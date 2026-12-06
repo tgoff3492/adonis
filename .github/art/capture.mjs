@@ -100,6 +100,13 @@ async function open(page) {
   await page.waitForTimeout(1200);
   await page.evaluate(() => { const h = document.getElementById('home'); if (h) h.style.display = 'none'; try { hideAuth(); } catch (e) {} });
   await page.addStyleTag({ content: '#auth{display:none!important}' });
+  await page.evaluate(() => {
+    const re = /env\(\s*safe-area-inset-(top|bottom|left|right)\s*(,[^()]*(\([^()]*\))?[^()]*)?\)/g;
+    const px = { top: '59px', bottom: '34px', left: '0px', right: '0px' };
+    for (const st of document.querySelectorAll('style')) st.textContent = st.textContent.replace(re, (_, side) => px[side]);
+    try { S.recapSeen[addDays(weekStartOf(todayStr()), -7)] = true; cacheLocal(); render(); } catch (e) {}
+  });
+  await page.waitForTimeout(500);
 }
 async function tabTo(page, t, bs) {
   await page.evaluate(([t, bs]) => { tab = t; if (bs !== undefined) bsub = bs; cur = todayStr(); render(); window.scrollTo(0, 0); }, [t, bs]);
