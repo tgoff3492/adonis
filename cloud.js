@@ -460,7 +460,12 @@
       // coaching: unlink from a coach and from any clients, retire the invite code, clear coach-set data
       try {
         const asClient = await linksWhere("client"), asCoach = await linksWhere("coach");
-        asCoach.forEach(l => refs.push(CR.coaching(l.client)));   // before the links, so the rules still allow it
+        // clear what this coach set for each client first, while the links still exist. On its own and per client:
+        // if coach access was switched off, the rules refuse it, and that mustn't stop the account being deleted
+        for (const l of asCoach) {
+          try { await deleteAll([CR.coaching(l.client)]); }
+          catch (e) { if (window.console) console.warn("Meritum: couldn't clear what you set for a client:", e); }
+        }
         [...asClient, ...asCoach].forEach(l => refs.push(CR.link(l.id)));
         const cs = await FB.getDocs(FB.collection(db, "users", user.uid, "coach"));
         cs.forEach(s => refs.push(FB.doc(db, "users", user.uid, "coach", s.id)));

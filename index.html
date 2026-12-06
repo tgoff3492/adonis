@@ -13,9 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@1,500&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
 :root{
   --bg:#F4EFE6; --surface:#FFFFFF; --ink:#1E1E22; --muted:#625B55; --line:#E4DCCF; --field:#F8F4EC;
@@ -2828,6 +2826,7 @@ setInterval(()=>{
 
 /* ---------- rest timer + toasts ---------- */
 let REST = null, restTick = null, audioCtx = null, wakeLock = null;
+const NATIVE = !!(window.MeritumNative && MeritumNative.on);
 function audio(){
   try{
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
@@ -2842,6 +2841,7 @@ function beep(){
       const t0 = ctx.currentTime + off; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.5, t0+0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0+0.22); o.start(t0); o.stop(t0+0.25); });
   }catch(e){}
   try{ navigator.vibrate && navigator.vibrate([200,100,200]); }catch(e){}   // Android only; iPhone browsers can't vibrate
+  if(NATIVE) MeritumNative.buzz();   // the iPhone app can: felt even with the phone on silent, which mutes the beep
 }
 /* keep the screen on while resting, so the phone doesn't lock and silence the timer */
 async function holdScreen(on){
@@ -2854,6 +2854,7 @@ function startRest(sec){
   const ctx = audio();   // unlock sound on this tap (iPhone): play a silent blip inside the tap
   try{ const b = ctx.createBuffer(1, 1, 22050), src = ctx.createBufferSource(); src.buffer = b; src.connect(ctx.destination); src.start(0); }catch(e){}
   holdScreen(true);
+  if(NATIVE) MeritumNative.restPermission();   // first rest only: lets the iPhone app alert you when it's locked or in the background
   REST = {end: Date.now() + sec*1000, total: sec*1000, done:false};
   clearInterval(restTick); restTick = setInterval(drawRest, 250); drawRest();
 }
@@ -2861,14 +2862,18 @@ function drawRest(){
   const el = $("#rest");
   if(!REST){ el.hidden = true; clearInterval(restTick); document.body.classList.remove("resting"); holdScreen(false); return; }
   const left = Math.max(0, REST.end - Date.now());
-  if(left === 0 && !REST.done){ REST.done = true; beep(); setTimeout(()=>{ if(REST && REST.done){ REST = null; drawRest(); } }, 4000); }
+  if(left === 0 && !REST.done){ REST.done = true; if(Date.now() - REST.end < 3000) beep(); setTimeout(()=>{ if(REST && REST.done){ REST = null; drawRest(); } }, 4000); }
   const mm = Math.floor(Math.ceil(left/1000)/60), ss = String(Math.ceil(left/1000)%60).padStart(2,"0");
   el.hidden = false; el.classList.toggle("go", REST.done); document.body.classList.add("resting");
   el.innerHTML = REST.done
     ? `<div class="rrow"><div class="rt">Go! Next set</div><button data-rest="close">Done</button></div>`
     : `<div class="rrow"><div class="rt"><small>Rest</small>${mm}:${ss}</div><button data-rest="add">+15s</button><button data-rest="skip">Skip</button></div><div class="rbar"><i style="width:${100 - left/REST.total*100}%"></i></div>`;
 }
-document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && REST){ if(!REST.done) holdScreen(true); drawRest(); } });
+document.addEventListener("visibilitychange", ()=>{
+  // iPhone app: the page stops running in the background, so hand the end of the rest to a notification, and take it back on return
+  if(NATIVE){ if(document.hidden && REST && !REST.done) MeritumNative.restAlert(REST.end); else if(!document.hidden) MeritumNative.restAlertCancel(); }
+  if(!document.hidden && REST){ if(!REST.done) holdScreen(true); drawRest(); }
+});
 $("#rest").addEventListener("click", e=>{
   const b = e.target.closest("[data-rest]"); if(!b || !REST) return;
   if(b.dataset.rest==="add"){ REST.end += 15000; REST.total += 15000; drawRest(); }
