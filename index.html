@@ -1004,7 +1004,7 @@ function planNotes(){
 function renderTrain(){
   if(!S.plan) return `<h2>Let's build your plan</h2><p class="sub">Answer a few quick questions and Meritum builds a 4-week plan around your goal, schedule, equipment and anything you need to work around.</p>
     <button class="primary" id="build" style="background:var(--gold-btn);color:#1E1E22">Build my plan</button>
-    <p class="sub" style="margin-top:14px">Moving from another phone? Tap the person icon at the top and choose Restore from backup.</p>`;
+    ${Cloud.user?"":`<p class="sub" style="margin-top:14px">Moving from another phone? Tap the person icon at the top and choose Restore from backup.</p>`}`;
   const p = progInfo(cur), D = day(cur);
   if(p.before) return planCard()+`<h2>Not started yet</h2><p class="sub">Your program starts ${esc(parse(S.settings.start).toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"}))}. Change the start date on the Body tab.</p>`;
   const P = dayDef(p.dn);
@@ -1721,6 +1721,81 @@ function testForm(g){
       <div class="field wide"><label for="sgt-d">Date</label><input id="sgt-d" type="date" value="${esc(todayStr())}" max="${esc(todayStr())}"></div>${f}
     </div><div class="err" id="sgerr" role="alert"></div><button class="primary" data-sg="savetest" data-id="${esc(g.id)}">Save test</button></div>
     ${list.length ? `<h3 class="ch" style="margin-top:18px">Past tests</h3><div class="card"><ul class="log">${list.map(t=>`<li><span>${esc(sd(t.d))}</span><span>${esc(shown(t))} <button class="xbtn" data-sgtdel="${esc(g.id)}|${esc(t.id)}" aria-label="Remove test from ${esc(sd(t.d))}">✕</button></span></li>`).join("")}</ul></div>` : ""}`;
+}
+
+/* ----- records ----- */
+function liftRecords(from){
+  const out = {};
+  Object.keys(S.days).sort().forEach(k=>{
+    if(from && k < from) return;
+    Object.entries(S.days[k].lifts||{}).forEach(([n,sets])=>sets.forEach(s=>{
+      const w = num(s.w), r = Math.floor(num(s.r)); if(r <= 0) return;
+      const R = out[n] = out[n] || {n, e:0, reps:{}, maxReps:0, dates:[]};
+      if(w > 0){
+        const e = CO.e1rm(w, r); if(e > R.e){ R.e = e; R.eSet = {w, r, d:k}; R.dates.push(k); }
+        [1,3,5,8,10].forEach(N=>{ if(r >= N && (!R.reps[N] || w > R.reps[N].w)){ R.reps[N] = {w, d:k}; R.dates.push(k); } });
+      } else if(r > R.maxReps){ R.maxReps = r; R.mrD = k; R.dates.push(k); }
+    }));
+  });
+  return Object.values(out).map(R=>({...R, d: R.dates.sort().pop()})).sort((a,b)=>b.d.localeCompare(a.d) || b.e - a.e);
+}
+function paceFmt(minPer){ const m = Math.floor(minPer), s = Math.round((minPer-m)*60); return s===60 ? `${m+1}:00` : `${m}:${pad(s)}`; }
+const PACE = {mi:{div:1, lbl:"per mile"}, m:{div:500, lbl:"per 500 m"}, yd:{div:100, lbl:"per 100 yd"}};
+function cardioRecords(from){
+  const mods = {}, circ = {};
+  Object.keys(S.days).sort().forEach(k=>{
+    if(from && k < from) return;
+    Object.entries(S.days[k].cardio||{}).forEach(([key,c])=>{
+      if(!c.done) return;
+      const m = cardioMeta(k, key, c);
+      if(m.type==="circuit"){
+        const sc = num(c.score); if(!sc || !m.fmt || !(m.score==="time" || m.score==="rounds")) return;
+        const cur_ = circ[m.fmt]; if(!cur_ || (m.score==="time" ? sc < cur_.v : sc > cur_.v)) circ[m.fmt] = {v:sc, d:k, st:m.score};
+        return;
+      }
+      const id = m.mod || m.name, R = mods[id] = mods[id] || {label: MOD_LABEL[m.mod] || m.name, unit:m.unit};
+      const min = num(c.min), dist = num(c.dist);
+      if(min > 0 && (!R.long || min > R.long.v)) R.long = {v:min, d:k};
+      if(dist > 0 && (!R.far || dist > R.far.v)) R.far = {v:dist, d:k};
+      if(min > 0 && dist > 0 && PACE[m.unit]){ const p = min / (dist / PACE[m.unit].div); if(!R.fast || p < R.fast.v) R.fast = {v:p, d:k}; }
+    });
+  });
+  return {mods: Object.values(mods), circ: Object.entries(circ).map(([f,v])=>({f, ...v}))};
+}
+function recordsView(){
+  const t = todayStr(), preg = isPregnant(), pf = S.profile || {};
+  const babyOk = pf.babyFrom && diff(t, pf.babyFrom) < 730;
+  if(!babyOk) recScope = "all"; else if(!recScope) recScope = "baby";
+  const from = recScope==="baby" ? pf.babyFrom : "";
+  let h = "";
+  if(preg) h += `<div class="msg"><p>New-record alerts are paused while you're pregnant. Lifting strong and steady is the goal right now, not new highs. Your past records are saved below.</p></div>`;
+  if(babyOk) h += `<div class="chips" style="margin:14px 0 4px"><button class="chip" data-recscope="baby" aria-pressed="${recScope==="baby"}">Since baby</button><button class="chip" data-recscope="all" aria-pressed="${recScope==="all"}">All time</button></div>
+    ${recScope==="baby"?`<p class="tip">Records since ${esc(sd(pf.babyFrom))}. Your body has done something huge. These are your new starting points.</p>`:""}`;
+  const lifts = liftRecords(from), cr = cardioRecords(from);
+  if(!preg && recScope!=="baby"){
+    const recent = prsBetween(addDays(t,-30), t);
+    if(recent.length) h += `<h2>New in the last 30 days</h2><div class="card"><ul class="prs">${recent.slice(0,5).map(x=>`<li><span>${esc(x.name)}</span><span>${esc(x.w)} lb × ${esc(x.r)}</span><span class="d">${esc(sd(x.d))}</span></li>`).join("")}</ul>${recent.length>5?`<p class="tip" style="margin:6px 0 0">Plus ${recent.length-5} more this month.</p>`:""}</div>`;
+  }
+  if(!lifts.length && !cr.mods.length && !cr.circ.length)
+    return h + `<div class="card" style="margin-top:14px"><p class="empty">${recScope==="baby"?"No records since baby yet. Your first workouts set the bar.":"Your records fill in automatically as you log workouts on the Train tab."}</p></div>`;
+  if(lifts.length){
+    h += `<h2>Lifts</h2><p class="sub">Estimated max for each lift. Tap one to see your rep records: the heaviest weight you've lifted for at least that many reps.</p>`;
+    h += `<div class="card reclist">` + lifts.map(R=> R.e > 0 ? `<details class="rec"><summary><span class="rn">${esc(R.n)}</span><span class="rv">${Math.round(R.e)} lb</span></summary>
+        <div class="rbig">Est. max from ${esc(R.eSet.w)} × ${esc(R.eSet.r)} on ${esc(sd(R.eSet.d))}</div>
+        <div class="rreps">${[1,3,5,8,10].map(N=>`<span><small>${N} rep${N>1?"s":""}</small><b>${R.reps[N]?esc(R.reps[N].w):"—"}</b></span>`).join("")}</div>
+        ${R.maxReps?`<p class="tip" style="margin:8px 0 0">Bodyweight: ${R.maxReps} reps in one set</p>`:""}</details>`
+      : `<details class="rec"><summary><span class="rn">${esc(R.n)}</span><span class="rv">${R.maxReps} reps</span></summary><div class="rbig">Most reps in one set, on ${esc(sd(R.mrD))}</div></details>`).join("") + `</div>`;
+  }
+  if(cr.mods.length){
+    h += `<h2>Cardio</h2>` + cr.mods.map(R=>`<div class="card rec"><div class="rh"><b>${esc(R.label)}</b></div><ul class="log">
+      ${R.far?`<li><span>Longest distance</span><span>${esc(r1(R.far.v))} ${esc(UNIT_NAME[R.unit]||"")} · ${esc(sd(R.far.d))}</span></li>`:""}
+      ${R.long?`<li><span>Longest session</span><span>${esc(r1(R.long.v))} min · ${esc(sd(R.long.d))}</span></li>`:""}
+      ${R.fast?`<li><span>Fastest pace</span><span>${esc(paceFmt(R.fast.v))} ${esc(PACE[R.unit].lbl)} · ${esc(sd(R.fast.d))}</span></li>`:""}</ul></div>`).join("");
+  }
+  if(cr.circ.length){
+    h += `<h2>Conditioning</h2><div class="card"><ul class="log">${cr.circ.map(c=>`<li><span>${esc(c.f)}</span><span>${c.st==="time"?`${esc(c.v)} min`:`${esc(c.v)} rounds`} · ${esc(sd(c.d))}</span></li>`).join("")}</ul></div>`;
+  }
+  return h;
 }
 
 /* ----- body tab events ----- */
@@ -2874,7 +2949,7 @@ function checkBodyWins(d, what){
 
 /* ---------- account menu: reset plans, send feedback ---------- */
 const FEEDBACK_EMAIL = "feedback.adonisapp@gmail.com";   // set to the feedback inbox, e.g. "adonis.feedback@gmail.com"
-const APP_VERSION = "2026.11.20.4";   // bump with the cache VERSION in sw.js on every release
+const APP_VERSION = "2026.12.05.1";   // bump with the cache VERSION in sw.js on every release
 function openMenu(){
   const u = Cloud.user;
   openSheet("Your Meritum", `<div class="sheetbrand"><svg class="mark" aria-hidden="true"><use href="#adonis-mark"/></svg><span class="wordmark">MERITUM</span></div><div class="menu-list">
@@ -2904,7 +2979,7 @@ function feedbackHTML(){
 }
 function feedbackBody(text){
   const plan = S.plan ? `${S.plan.title}${S.plan.answers && S.plan.answers.track ? ` (${S.plan.answers.track})` : ""}` : "none";
-  return `${text}\n\n---\nAdonis ${APP_VERSION}\nPlan: ${plan}\nNutrition set up: ${S.nutri?"yes":"no"}, meal plan: ${S.mealplan?"yes":"no"}\nInstalled: ${window.matchMedia("(display-mode: standalone)").matches || navigator.standalone ? "home screen" : "browser"}\nDevice: ${navigator.userAgent}`;
+  return `${text}\n\n---\nMeritum ${APP_VERSION}\nPlan: ${plan}\nNutrition set up: ${S.nutri?"yes":"no"}, meal plan: ${S.mealplan?"yes":"no"}\nInstalled: ${window.MeritumNative && MeritumNative.on ? "iPhone app" : window.matchMedia("(display-mode: standalone)").matches || navigator.standalone ? "home screen" : "browser"}\nDevice: ${navigator.userAgent}`;
 }
 $("#menu").addEventListener("click", openMenu);
 document.addEventListener("click", async e=>{
