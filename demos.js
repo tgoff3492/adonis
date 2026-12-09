@@ -290,7 +290,7 @@ T.legpress = () => {
 // hinge family: rdl, deadlift, goodmorning, single-leg rdl, pull-through
 T.hinge = (o = {}) => {
   // hips travel back, shins stay nearly vertical, and the arms hang straight down so the weight stays over mid-foot
-  const A = { ...STAND, ...HANG }, B = { hip: [86, 82], t: 72, an: [122, G], ua: 90, fa: 90 };
+  let A = { ...STAND, ...HANG }, B = { hip: [86, 82], t: 72, an: [122, G], ua: 90, fa: 90 };
   if (o.dl) Object.assign(B, { hip: [95, 97.8], t: 63.2, ua: 100, fa: 100 });   // bar on the floor against the shins, hips above the knees
   if (o.gm) { for (const f of [A, B]) { delete f.ua; delete f.fa; f.ht = [-7, -1]; f.eb = -1; } }
   if (o.sl) {
@@ -298,6 +298,14 @@ T.hinge = (o = {}) => {
     Object.assign(B, { hip: [86, 80], t: 76 });
     Object.assign(A, { ta2: 89, sa2: 89, ft2: 0 }); Object.assign(B, { ta2: 172, sa2: 172, ft2: 100 });
     var mid = { hip: [104, 74], t: 36, an: [122, G], ua: 90, fa: 90, ta2: 128, sa2: 128, ft2: 20 };
+  }
+  if (!o.dl && !o.gm && !o.sl && !o.cable) {
+    // Romanian deadlift: the weight travels straight down over mid-foot (x 125), just in front of the legs, never
+    // swinging forward. Knees bend a little and stay there while the hips push back; the shins tip back slightly, and
+    // the shoulders end up just ahead of the bar with the arms long. Lowers to just below the knee.
+    A = { hip: [119.5, 68.1], t: 2.4, an: [122, G], hand: [125, 72.5], eb: 1 };
+    mid = { hip: [98.3, 74.3], t: 46, an: [122, G], hand: [125, 92], eb: 1 };
+    B = { hip: [93.4, 76.5], t: 70.7, an: [122, G], hand: [125, 110], eb: 1 };
   }
   const props = o.gm ? (o.band ? [{ k: "band", from: [122, 140], to: "shb" }] : [{ k: "plate", at: "shb" }]) : loadProps(o.eq, "hand", o.eq === "db" ? "hand2" : null);
   if (o.cable) { props.push({ k: "cable", from: [36, 132], to: "hand" }); A.ua = A.fa = 92; B.ua = B.fa = 120; }   // hands reach back between the legs
