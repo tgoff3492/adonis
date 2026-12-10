@@ -733,6 +733,18 @@ h2{font:700 22px/1.1 var(--display)}
 .ssli.ss-a{margin-top:4px}
 .ssli.ss-b{margin-bottom:4px}
 .ssmark{display:inline-block;margin-left:4px;padding:2px 7px;border-radius:6px;background:var(--gold-btn);color:#1E1E22;font:700 11px/1.3 var(--body);letter-spacing:.04em;text-transform:uppercase;vertical-align:1px}
+/* Meritum Premium */
+.pw-lead{text-align:center;font-size:16px;margin:0 0 14px;color:var(--muted)}
+.pw-feats{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:10px}
+.pw-feats li{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.pw-feats b{font-size:16px}.pw-feats span{font-size:14px;color:var(--muted)}
+.pw-opt small{display:block;font-size:14px;color:var(--muted);font-weight:500;margin-top:2px}
+.pw-badge{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--protein);border-radius:20px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.pw-buy[disabled]{opacity:.6}
+.pw-terms{margin-top:10px;line-height:1.45}
+.pw-promise{border-color:var(--gold, var(--line))}
+.pw-links{text-align:center;margin:14px 0 24px}.pw-links a{color:inherit}
+.premium-card .k::after{content:" · Premium";color:var(--protein)}
 </style>
 </head>
 <body class="on-home">
@@ -793,6 +805,7 @@ h2{font:700 22px/1.1 var(--display)}
 <script src="meals.js"></script>
 <script src="foods.js"></script>
 <script src="coach.js"></script>
+<script src="premium.js"></script>
 <script src="videos.js"></script>
 <script src="demos.js"></script>
 <script>
@@ -800,7 +813,7 @@ const DEFAULTS = {start:todayStr(), cal:2400, protein:175, carbs:265, fat:70, go
 const RECOVERY = ["Walking","Yoga","Stretching","Mobility","Hiking","Foam rolling","Biking"];
 
 /* ---------- state ---------- */
-let S = {settings:{...DEFAULTS}, days:{}, plan:null, profile:{}, nutri:null, blockSeen:{}, mealplan:null, foods:{}, recapSeen:{}, sgoals:[]};
+let S = {settings:{...DEFAULTS}, days:{}, plan:null, profile:{}, nutri:null, blockSeen:{}, mealplan:null, foods:{}, recapSeen:{}, sgoals:[], legacyFree:false};
 const Cloud = window.AdonisCloud;
 const MP = window.AdonisMeals;
 const N = window.AdonisNutrition;
@@ -871,7 +884,7 @@ function isBW(name, e){ const x = E && E.BY_NAME[name]; return x ? (x.eq.length=
 
 /* ---------- storage ---------- */
 function cacheLocal(){try{localStorage.setItem("adonis-v1", JSON.stringify(S))}catch(e){} Cloud.touch()}
-function fromObj(o){o=o||{};return {settings:{...DEFAULTS,...o.settings},days:o.days||{},plan:o.plan||null,profile:o.profile||{},nutri:o.nutri||null,blockSeen:o.blockSeen||{},mealplan:o.mealplan||null,foods:o.foods||{},recapSeen:o.recapSeen||{},sgoals:o.sgoals||[]}}
+function fromObj(o){o=o||{};return {settings:{...DEFAULTS,...o.settings},days:o.days||{},plan:o.plan||null,profile:o.profile||{},nutri:o.nutri||null,blockSeen:o.blockSeen||{},mealplan:o.mealplan||null,foods:o.foods||{},recapSeen:o.recapSeen||{},sgoals:o.sgoals||[],legacyFree:!!o.legacyFree}}
 function loadLocal(){try{const r=localStorage.getItem("adonis-v1");if(r)S=fromObj(JSON.parse(r))}catch(e){}}
 function setStatus(t){$("#status").textContent=t}
 const timers = {};
@@ -1022,7 +1035,7 @@ function latestBody(){
 }
 function nutriInputs(){
   const a = {...S.nutri.a, ...S.profile};
-  return a;
+  return premiumCarbs(a);
 }
 function nutriNow(onDate){
   if(!S.nutri || !N) return null;
@@ -1219,7 +1232,10 @@ function eatMessages(r){
     const startedAgo = n.started ? N.daysBetween(todayStr(), n.started) : 99;
     if(!snoozed && startedAgo >= 14){
       const sug = N.trendCheck(weights(), r.goal, r.pace, todayStr(), r.weight);
-      if(sug){
+      if(sug && !hasPremium()){
+        if(!seen["premium-checkin"]) out.push(`<div class="msg"><p>${esc(sug.why)}: ${sug.change>0?"+":""}${sug.change} lb this week. With Premium, your calories adjust each week from your weigh-ins so you stay on pace.</p><div class="acts"><button class="linkbtn go" data-premium="checkin">See Premium</button><button class="linkbtn" data-seen="premium-checkin">Not now</button></div></div>`);
+      }
+      else if(sug){
         out.push(`<div class="msg adj"><p>${esc(sug.why)}: ${sug.change>0?"+":""}${sug.change} lb this week${r.goal!=="maintain"?` against a goal of ${sug.target>0?"+":""}${sug.target} lb`:""}. ${sug.adj<0?"Lower":"Raise"} your daily calories by ${Math.abs(sug.adj)}?</p><div class="acts"><button class="linkbtn go" data-act="adj-yes" data-adj="${sug.adj}">Yes, update</button><button class="linkbtn" data-act="adj-no">Not now</button></div></div>`);
       }
     }
@@ -1666,6 +1682,7 @@ function progressView(){
 }
 // lean mass vs fat mass: body fat % times the weight around that day. Shows whether weight change is muscle or fat.
 function leanMassSection(bf){
+  if(!hasPremium()) return `<h2>Muscle vs fat</h2>${premiumCard("lean", "", "See how much of your weight change is muscle and how much is fat, from your body fat check-ins. Part of Meritum Premium.")}`;
   const ws = weights();
   const pts = bf.map(p=>{ const w = avg7(ws, p.d) ?? (ws.filter(x=>Math.abs(diff(x.d,p.d))<=3).sort((a,b)=>Math.abs(diff(a.d,p.d))-Math.abs(diff(b.d,p.d)))[0]||{}).w;
     return w ? {d:p.d, lean:w*(1-p.v/100), fat:w*p.v/100} : null; }).filter(Boolean);
@@ -1943,6 +1960,7 @@ function toggleComplete(D){
   if(D.complete && cur===todayStr() && firstTime(cur,"workout")){ const st = weekStats(weekStartOf(cur)); celebrate(`Workout done. That's ${st.done}${st.planned?` of ${st.planned}`:""} this week.`, true); }
 }
 function render(){
+  checkLegacy();
   renderHeader();
   document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected", b.dataset.tab===tab));
   $("#main").innerHTML = backupBanner() + (tab==="today" ? renderToday() : tab==="train" ? renderTrain() : tab==="eat" ? renderEat() : renderBody());
@@ -2065,7 +2083,7 @@ const NQ = [
     sub:"",
     subf:a=> a.goal==="cut" ? "Faster isn't always better. A steady pace keeps more muscle and energy." : "Muscle can only grow so fast. Gaining faster than that mostly adds fat, so slower is leaner.",
     opts:a=> a.goal==="cut" ? cutPaceOpts(+a.weight, a.sex==="female" && a.status==="breastfeeding") : bulkPaceOpts(+a.weight)},
-  {k:"carbs", only:()=>!!S.plan, t:"Carbs every day, or more on training days?", opts:[["same","Same every day"],["cycle","More on training days","Less on rest days, same weekly total"]]},
+  {k:"carbs", only:()=>!!S.plan, t:"Carbs every day, or more on training days?", opts:()=>[["same","Same every day"],["cycle", hasPremium()?"More on training days":"More on training days · Premium", hasPremium()?"Less on rest days, same weekly total":"Less on rest days, same weekly total. Turns on when you have Premium"]]},
 ];
 function lbWk(w, pct){ const v = w ? Math.round(w*pct*4)/4 : 0; return v ? `About ${v} lb a week` : `About ${pct*100}% of your body weight a week`; }
 function cutPaceOpts(w, bf){
@@ -2329,7 +2347,7 @@ function nutriAnswersToInputs(a){
     babyMonths: +a.babyMonths||0, goal: female && a.status==="pregnant" ? "maintain" : a.goal};
 }
 function nutriSummary(el){
-  const p = nutriAnswersToInputs(F.a);
+  const p = premiumCarbs(nutriAnswersToInputs(F.a));
   const b = latestBody();
   const r = N.compute(p, {today:todayStr(), trainingDays: S.plan ? trainingDaysPerWeek() : (+F.a.workDays||0), bf:p.bfMode==="tape"?null:b.bf, adj:0});
   const carbs = r.cycle ? `${r.carbsTrain} g training days · ${r.carbsRest} g rest days` : `${r.carbs} g`;
@@ -2432,6 +2450,9 @@ function ensureWeek(){
 function weekDayIndex(d){ const mp = S.mealplan; if(!mp || !mp.week) return -1; const i = diff(d, mp.week.start); return i>=0 && i<7 ? i : -1; }
 function mealSection(D, T){
   if(!S.nutri) return "";
+  if(!hasPremium()) return premiumCard("meals", S.mealplan ? "Your meal plan is saved" : "Meal plan", S.mealplan
+    ? "Premium brings back your week of meals, the grocery list and prep days, right where you left them."
+    : "Get a week of real meals sized to your targets, with a grocery list and prep days. Part of Meritum Premium.");
   if(!S.mealplan) return `<div class="nsum" style="margin-top:6px"><div class="k">Meal plan</div><p style="margin:6px 0 0">Get a week of real meals sized to your targets, with a grocery list.</p><div class="acts"><button class="linkbtn go" data-act="meals-setup">Build my meal plan</button></div></div>`;
   ensureWeek();
   const di = weekDayIndex(cur);
@@ -2533,6 +2554,7 @@ function startMeals(){
 document.addEventListener("click", e=>{
   const t = e.target.closest("button"); if(!t) return;
   const act = t.dataset.act; if(!act || !act.startsWith("meal")) return;
+  if(!hasPremium() && act!=="meal-premium"){ openPaywall("meals"); return; }
   if(act==="meals-setup"){ openMealSetup(); return; }
   if(act==="meals-new"){ S.mealplan.week = MP.planWeek({...mealPrefs(), targets: targetsOn(todayStr())}, todayStr()); S.mealplan.got = {}; cacheLocal(); cur = todayStr(); render(); setStatus("Fresh week of meals"); return; }
   if(act==="meals-grocery"){ openSheet("Grocery list", groceryHTML()); return; }
@@ -3025,10 +3047,130 @@ function checkBodyWins(d, what){
 
 /* ---------- account menu: reset plans, send feedback ---------- */
 const FEEDBACK_EMAIL = "feedback.adonisapp@gmail.com";   // set to the feedback inbox, e.g. "adonis.feedback@gmail.com"
-const APP_VERSION = "2026.12.09.1";   // bump with the cache VERSION in sw.js on every release
+const APP_VERSION = "2026.12.10.1";   // bump with the cache VERSION in sw.js on every release
+/* ---------- Meritum Premium ----------
+   Everything needed to get results is free. Premium adds things that save time or go deeper:
+   meal plans (grocery and prep lists), weekly calorie check-ins, carb cycling and the muscle vs fat chart.
+   The Meritum Promise: anyone already using those before Premium existed keeps them free, for good.
+   That's anyone with logged days or plans dated before PREMIUM_FROM; the flag then lives in their profile. */
+const PREMIUM_FROM = "2026-12-12";
+const TERMS_URL = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
+const PRIVACY_URL = "https://tgoff3492.github.io/adonis/privacy.html";
+function firstDataDate(){
+  const ds = Object.keys(S.days||{}).filter(d=>{ const D = S.days[d]; return D && ((D.food&&D.food.length) || Object.keys(D.lifts||{}).length || D.weight || D.complete); });
+  if(S.plan && S.settings.start) ds.push(S.settings.start);
+  if(S.nutri && S.nutri.started) ds.push(S.nutri.started);
+  if(S.mealplan && S.mealplan.week) ds.push(S.mealplan.week.start);
+  return ds.sort()[0] || "";
+}
+function checkLegacy(){
+  if(S.legacyFree) return;
+  const first = firstDataDate();
+  if(first && first < PREMIUM_FROM){ S.legacyFree = true; cacheLocal(); }
+}
+function hasPremium(){ return !!(S.legacyFree || (window.Premium && Premium.purchased())); }
+function premiumCarbs(a){ return a && a.carbs==="cycle" && !hasPremium() ? {...a, carbs:"same"} : a; }
+function premiumStatus(){
+  const k = window.Premium && Premium.kind();
+  if(k) return {lifetime:"Lifetime. Thank you for supporting Meritum", annual:"Yearly subscription", monthly:"Monthly subscription"}[k];
+  if(S.legacyFree) return "Free for you, because you were here first";
+  return "Meal plans, weekly check-ins and more";
+}
+function premiumCard(why, title, text){
+  return `<div class="nsum premium-card" style="margin-top:6px">${title?`<div class="k">${esc(title)}</div>`:""}<p style="margin:6px 0 0">${esc(text)}</p><div class="acts"><button class="linkbtn go" data-premium="${esc(why)}">See Premium</button></div></div>`;
+}
+let PW = {sel:"annual", busy:false, products:null, err:""};
+function pwPeriod(per){
+  if(!per) return "";
+  const n = +per.numberOfUnits||0, u = +per.unit;
+  if(u===0 && n%7===0) return `${n/7}-week`;
+  return `${n}-${["day","week","month","year"][u]||"day"}`;
+}
+function pwTrial(p){
+  const i = p && p.introductoryPrice;
+  return i && +i.paymentMode===0 && +p.introEligibility===2 ? pwPeriod(i.subscriptionPeriod) : "";
+}
+function pwMoney(p, v){ try{ return new Intl.NumberFormat(undefined,{style:"currency",currency:p.currencyCode}).format(v); }catch(e){ return ""; } }
+function paywallHTML(){
+  const P = PW.products, k = window.Premium && Premium.kind();
+  const feats = [
+    ["Meal plans", "A week of real meals sized to your targets, with a grocery list and prep days"],
+    ["Weekly check-ins", "Your calories adjust from your weigh-ins so you stay on pace"],
+    ["Carb cycling", "More carbs on training days, less on rest days, same weekly total"],
+    ["Muscle vs fat", "See how much of your weight change is muscle and how much is fat"],
+  ];
+  if(P && P.annual && P.annual.isFamilyShareable) feats.push(["Family Sharing", "One yearly or lifetime purchase covers your household"]);
+  let h = `<div class="sheetbrand"><svg class="mark" aria-hidden="true"><use href="#adonis-mark"/></svg><span class="wordmark">MERITUM PREMIUM</span></div>
+    <p class="pw-lead">Everything you need to get results is free. Premium saves you time and goes deeper.</p>
+    <ul class="pw-feats">${feats.map(([t,d])=>`<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join("")}</ul>`;
+  if(k){
+    h += `<div class="nsum"><div class="k">You have Premium</div><p style="margin:6px 0 0">${esc(premiumStatus())}.</p>${k!=="lifetime"?`<div class="acts"><button class="linkbtn" data-pw="manage">Manage subscription</button></div>`:""}</div>`;
+  } else if(S.legacyFree){
+    h += `<div class="nsum"><div class="k">Premium is free for you</div><p style="margin:6px 0 0">You were using these features before Premium existed, so they stay free for you. That's the Meritum Promise. If you'd like to support Meritum anyway, the plans are below.</p></div>`;
+  }
+  if(!k){
+    if(!(window.Premium && Premium.available())) h += `<p class="tip">Premium is available in the Meritum app for iPhone.</p>`;
+    else if(PW.err) h += `<div class="nsum"><p style="margin:0">${esc(PW.err)}</p><div class="acts"><button class="linkbtn" data-pw="retry">Try again</button></div></div>`;
+    else if(!P) h += `<p class="tip">Loading prices…</p>`;
+    else {
+      const opt = (key, name, price, sub, badge) => P[key] ? `<button class="opt single pw-opt" data-pw="sel" data-k="${key}" role="radio" aria-checked="${PW.sel===key}" aria-pressed="${PW.sel===key}"><span class="box">${PW.sel===key?"✓":""}</span><span><b>${esc(name)}</b>${badge?` <em class="pw-badge">${esc(badge)}</em>`:""}<small>${esc(price)}${sub?` · ${esc(sub)}`:""}</small></span></button>` : "";
+      const a = P.annual, m = P.monthly, l = P.lifetime, trial = pwTrial(a);
+      h += `<div class="opts" role="radiogroup" aria-label="Choose a plan">
+        ${a?opt("annual","Yearly",`${a.priceString} a year`,`${pwMoney(a, a.price/12)} a month`, trial?`${trial} free trial`:"Best value"):""}
+        ${m?opt("monthly","Monthly",`${m.priceString} a month`,""):""}
+        ${l?opt("lifetime","Lifetime",`${l.priceString} once`,"No subscription, keep it for good"):""}
+      </div>`;
+      const sp = P[PW.sel] || a || m || l, isSub = PW.sel!=="lifetime", t = PW.sel==="annual" ? trial : "";
+      const per = PW.sel==="annual" ? "year" : "month";
+      h += `<button class="primary pw-buy" data-pw="buy" ${PW.busy?"disabled":""}>${PW.busy ? "One moment…" : t ? "Start my free trial" : PW.sel==="lifetime" ? "Buy Lifetime" : "Subscribe"}</button>
+        <p class="tip pw-terms">${isSub
+          ? `${t ? `Free for ${t.replace("-"," ")}, then ${esc(sp.priceString)} a ${per}. ` : `${esc(sp.priceString)} a ${per}. `}Payment is charged to your Apple ID. The subscription renews automatically unless you cancel at least 24 hours before the end of the current period. Manage or cancel it any time in your iPhone's Settings, under your name, then Subscriptions.`
+          : `One payment of ${esc(sp.priceString)}, charged to your Apple ID. No subscription and nothing renews.`}</p>`;
+    }
+  }
+  h += `<div class="nsum pw-promise"><div class="k">The Meritum Promise</div><p style="margin:6px 0 0">A feature that's free today never moves behind the paywall. No ads, and we never sell your data.</p></div>
+    <p class="tip pw-links">${window.Premium && Premium.available() ? `<button class="linkbtn sm" data-pw="restore">Restore purchases</button> ` : ""}<a href="${TERMS_URL}" target="_blank" rel="noopener">Terms of Use</a> · <a href="${PRIVACY_URL}" target="_blank" rel="noopener">Privacy Policy</a></p>`;
+  return h;
+}
+function paywallDraw(){ const el = $("#builder .pw"); if(el) el.innerHTML = paywallHTML(); }
+function openPaywall(why){
+  PW = {sel: PW.sel || "annual", busy:false, products:PW.products, err:""};
+  openSheet("Meritum Premium", `<div class="pw">${paywallHTML()}</div>`);
+  if(!PW.products && window.Premium && Premium.available() && !Premium.purchased()){
+    Premium.products().then(p=>{ PW.products = p; if(!p[PW.sel]) PW.sel = p.annual?"annual":p.monthly?"monthly":"lifetime"; paywallDraw(); })
+      .catch(()=>{ PW.err = "Prices couldn't load. Check your connection and try again."; paywallDraw(); });
+  }
+}
+document.addEventListener("click", async e=>{
+  const pt = e.target.closest("[data-premium]");
+  if(pt){ e.preventDefault(); openPaywall(pt.dataset.premium); return; }
+  const t = e.target.closest("[data-pw]"); if(!t) return;
+  const a = t.dataset.pw;
+  if(a==="sel"){ PW.sel = t.dataset.k; paywallDraw(); return; }
+  if(a==="retry"){ PW.err = ""; paywallDraw(); openPaywall("retry"); return; }
+  if(a==="manage"){ Premium.manage(); return; }
+  if(a==="restore"){
+    t.disabled = true;
+    try{ const ok = await Premium.restore(); setStatus(ok ? "Premium restored" : hasPremium() ? "Premium is already on" : "No purchases found for this Apple ID"); }
+    catch(err){ setStatus("Couldn't reach the App Store. Try again in a moment."); }
+    paywallDraw(); render(); return;
+  }
+  if(a==="buy"){
+    if(PW.busy) return; PW.busy = true; paywallDraw();
+    try{
+      const r = await Premium.buy(PW.sel);
+      if(r==="bought"){ closeBuilder(); render(); setStatus("Welcome to Premium"); }
+      else if(r==="pending") setStatus("Your purchase is waiting for approval. Premium turns on as soon as it goes through.");
+    }catch(err){ setStatus("The purchase didn't go through. You weren't charged."); }
+    PW.busy = false; paywallDraw(); return;
+  }
+});
+if(window.Premium) Premium.onChange(()=>{ render(); paywallDraw(); });
+
 function openMenu(){
   const u = Cloud.user;
   openSheet("Your Meritum", `<div class="sheetbrand"><svg class="mark" aria-hidden="true"><use href="#adonis-mark"/></svg><span class="wordmark">MERITUM</span></div><div class="menu-list">
+    <button class="menu-item" data-premium="menu"><span>Meritum Premium<small>${esc(premiumStatus())}</small></span></button>
     ${u ? `<button class="menu-item" data-menu="account"><span class="avatar" aria-hidden="true">${esc(initial(u))}</span><span>${esc(u.displayName || "Your account")}<small>${esc(u.email || "")}</small></span></button>` : ""}
     ${u ? `<button class="menu-item" data-coach="mine"><span>Your coach<small>${COACH.mine ? `Linked to ${esc(COACH.mine.name)}` : "Have a trainer? Enter their invite code"}</small></span></button>
     <button class="menu-item" data-coach="coach"><span>Coach mode<small>${coachOn() ? "Your clients and invite code" : "For trainers with an activation code"}</small></span></button>` : ""}
