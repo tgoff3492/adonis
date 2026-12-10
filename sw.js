@@ -1,5 +1,5 @@
 // Meritum offline cache. Bump VERSION whenever you upload a new index.html.
-const VERSION = "adonis-v54";
+const VERSION = "adonis-v55";
 const CORE = ["./", "index.html", "engine.js", "life.js", "nutrition.js", "meals.js", "foods.js", "coach.js", "premium.js", "videos.js", "demos.js", "firebase-config.js", "vendor/firebase.js", "cloud.js", "vendor/zxing.min.js", "manifest.webmanifest", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => {
   // cache: "reload" skips the browser's own HTTP cache, so a new version never gets filled with yesterday's files
