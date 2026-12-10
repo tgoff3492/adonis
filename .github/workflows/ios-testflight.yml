@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-26-intel   # Intel Macs: shorter queues than macos-15 arm64, and Xcode 26 is the base
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
