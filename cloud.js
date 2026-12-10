@@ -1,4 +1,4 @@
-/* Adonis accounts and sync (Firebase Auth + Firestore).
+/* Meritum accounts and sync (Firebase Auth + Firestore).
  *
  * The phone stays the fast, offline copy (localStorage "adonis-v1"). When someone is signed in, every save
  * also goes up to their account a couple of seconds later, and opening the app pulls down anything changed
@@ -33,13 +33,17 @@
   function freshMeta(uid) { return { uid, lastPull: 0, mainT: 0, main: "", days: {}, wipe: 0, synced: 0 }; }
   function hash(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + "." + s.length; }
   // the app makes an empty entry for any day you open; those aren't logs and never need uploading
+  // a day only opened, never logged: the Train tab fills in empty set rows ({w:"", r:"", done:false})
+  // when it shows a workout, so look inside lists and objects rather than counting them as logged
+  function emptyVal(v) {
+    if (v == null || v === "" || v === false || v === 0) return true;
+    if (Array.isArray(v)) return v.every(emptyVal);
+    if (typeof v === "object") return Object.values(v).every(emptyVal);
+    return false;
+  }
   function blankDay(D) {
     if (!D || typeof D !== "object") return true;
-    return Object.keys(D).every(k => {
-      if (k === "date") return true;
-      const v = D[k];
-      return v == null || v === "" || v === false || v === 0 || (Array.isArray(v) ? !v.length : typeof v === "object" && !Object.keys(v).length);
-    });
+    return Object.keys(D).every(k => k === "date" || emptyVal(D[k]));
   }
   function tms(t) { return t && typeof t.toMillis === "function" ? t.toMillis() : +t || 0; }
   function setState(s) { state = s; A && A.onStatus && A.onStatus(s); }
@@ -61,7 +65,7 @@
     if (/network-request-failed|unavailable|deadline-exceeded/.test(c) || !navigator.onLine) return "Can't reach the internet. Check your connection and try again.";
     if (/requires-recent-login/.test(c)) return "For your security, sign out and back in, then try again.";
     if (/permission-denied/.test(c)) return "Your account couldn't be reached (permission denied). Send feedback from the menu so it can be fixed.";
-    if (/operation-not-allowed/.test(c)) return "Email sign-in isn't turned on for Adonis yet.";
+    if (/operation-not-allowed/.test(c)) return "Email sign-in isn't turned on for Meritum yet.";
     return "Something went wrong. Try again.";
   }
 
@@ -137,7 +141,7 @@
         meta.synced = Date.now(); saveMeta(); setState("synced");
       } catch (e) {
         saveMeta(); setState(navigator.onLine === false || /network|unavailable/.test((e && e.code) || "") ? "offline" : "error");
-        if (window.console) console.warn("Adonis sync:", e);
+        if (window.console) console.warn("Meritum sync:", e);
       } finally {
         busy = null;
         if (again) { again = false; schedule(1500); }
@@ -424,7 +428,7 @@
       try {
         if (name) await FB.updateProfile(cred.user, { displayName: name });
         await FB.setDoc(FB.doc(db, "users", cred.user.uid), { name: name || "", email, app: "adonis", created: FB.serverTimestamp(), updated: FB.serverTimestamp() }, { merge: true });
-      } catch (e) { if (window.console) console.warn("Adonis profile:", e); }
+      } catch (e) { if (window.console) console.warn("Meritum profile:", e); }
     },
     signIn(email, password) { return FB.signInWithEmailAndPassword(auth, email, password); },
     resetPassword(email) { return FB.sendPasswordResetEmail(auth, email); },
@@ -456,13 +460,18 @@
       // coaching: unlink from a coach and from any clients, retire the invite code, clear coach-set data
       try {
         const asClient = await linksWhere("client"), asCoach = await linksWhere("coach");
-        asCoach.forEach(l => refs.push(CR.coaching(l.client)));   // before the links, so the rules still allow it
+        // clear what this coach set for each client first, while the links still exist. On its own and per client:
+        // if coach access was switched off, the rules refuse it, and that mustn't stop the account being deleted
+        for (const l of asCoach) {
+          try { await deleteAll([CR.coaching(l.client)]); }
+          catch (e) { if (window.console) console.warn("Meritum: couldn't clear what you set for a client:", e); }
+        }
         [...asClient, ...asCoach].forEach(l => refs.push(CR.link(l.id)));
         const cs = await FB.getDocs(FB.collection(db, "users", user.uid, "coach"));
         cs.forEach(s => refs.push(FB.doc(db, "users", user.uid, "coach", s.id)));
         const p = await Coach.profile();
         if (p) { if (p.code) refs.push(CR.invite(p.code)); refs.push(CR.coach()); }
-      } catch (e) { if (window.console) console.warn("Adonis coach cleanup:", e); }
+      } catch (e) { if (window.console) console.warn("Meritum coach cleanup:", e); }
       await deleteAll(refs);
       await FB.deleteUser(user);
       meta = {}; try { localStorage.removeItem(META_KEY); } catch (e) {}

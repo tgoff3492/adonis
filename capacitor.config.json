@@ -1,0 +1,12 @@
+{
+  "appId": "com.getmeritum.app",
+  "appName": "Meritum",
+  "webDir": "www",
+  "backgroundColor": "#6E1F24",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#6E1F24",
+    "scheme": "Meritum",
+    "allowsLinkPreview": false
+  }
+}

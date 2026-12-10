@@ -1,4 +1,4 @@
-/* Adonis nutrition engine: daily targets from body data, activity, training plan and goal.
+/* Meritum nutrition engine: daily targets from body data, activity, training plan and goal.
    Runs entirely on the phone. Shared by index.html and lab.html. */
 (function (root) {
 "use strict";

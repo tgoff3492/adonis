@@ -3,24 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Adonis</title>
-<meta name="theme-color" content="#263A56" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1828" media="(prefers-color-scheme: dark)">
+<title>Meritum</title>
+<meta name="theme-color" content="#6E1F24" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#3E1014" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Adonis">
+<meta name="apple-mobile-web-app-title" content="Meritum">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="description" content="A workout, food and body tracker. Plans that progress for you, a rest timer, macros and calorie targets, and your weight trend and records in one place.">
+<link rel="canonical" href="https://tgoff3492.github.io/adonis/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meritum">
+<meta property="og:title" content="Meritum: Health Well Earned">
+<meta property="og:description" content="A workout, food and body tracker. Plans that progress for you, a rest timer, macros and calorie targets, and your weight trend and records in one place.">
+<meta property="og:url" content="https://tgoff3492.github.io/adonis/">
+<meta property="og:image" content="https://tgoff3492.github.io/adonis/share/meritum-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Meritum on iPhone: today's workout, logging a set, and a body weight trend, with sample data">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meritum: Health Well Earned">
+<meta name="twitter:description" content="A workout, food and body tracker. Plans that progress for you, a rest timer, macros and calorie targets, and your weight trend and records in one place.">
+<meta name="twitter:image" content="https://tgoff3492.github.io/adonis/share/meritum-share.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Meritum","applicationCategory":"HealthApplication","operatingSystem":"iOS, Web","description":"A workout, food and body tracker. Plans that progress for you, a rest timer, macros and calorie targets, and your weight trend and records in one place.","url":"https://tgoff3492.github.io/adonis/","image":"https://tgoff3492.github.io/adonis/share/meritum-share.jpg"}</script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
 :root{
-  --bg:#EEF0EC; --surface:#FFFFFF; --ink:#1D2C42; --muted:#5E6A78; --line:#E0E4DE; --field:#F3F5F2;
+  --bg:#F4EFE6; --surface:#FFFFFF; --ink:#1E1E22; --muted:#625B55; --line:#E4DCCF; --field:#F8F4EC;
   --protein:#C23B2E; --carbs:#2766B0; --fat:#C99414; --cal:#2E8B57; --focus:#2766B0;
-  --hero:#263A56; --hero-muted:#B9C4D3; --soft:#E2E8EF; --warnbg:#FBE7E4;
+  --hero:#6E1F24; --hero-muted:#E3CFC9; --soft:#EFE6DA; --warnbg:#FBE7E4; --gold:#E6C98E; --gold-btn:#D9B56E; --brand:#6E1F24;
   --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
   box-sizing:border-box;
@@ -30,15 +46,15 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#142033; --surface:#1E2D44; --ink:#E7EAE4; --muted:#A3AEBA; --line:#2E405A; --field:#263852;
+    --bg:#141214; --surface:#1F1B1D; --ink:#EDE7DD; --muted:#ABA298; --line:#352D2F; --field:#2A2427;
     --protein:#E0604F; --carbs:#7CAAE2; --fat:#E2B43A; --cal:#4DB07A; --focus:#7FB0EC;
-    --hero:#0E1828; --hero-muted:#9AA8BA; --soft:#2A3C56; --warnbg:#3A2526;
+    --hero:#3E1014; --hero-muted:#D3BBB5; --soft:#2E2628; --warnbg:#3A2526; --brand:#E6C98E;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#142033; --surface:#1E2D44; --ink:#E7EAE4; --muted:#A3AEBA; --line:#2E405A; --field:#263852;
+  --bg:#141214; --surface:#1F1B1D; --ink:#EDE7DD; --muted:#ABA298; --line:#352D2F; --field:#2A2427;
   --protein:#E0604F; --carbs:#7CAAE2; --fat:#E2B43A; --cal:#4DB07A; --focus:#7FB0EC;
-  --hero:#0E1828; --hero-muted:#9AA8BA; --soft:#2A3C56; --warnbg:#3A2526;
+  --hero:#3E1014; --hero-muted:#D3BBB5; --soft:#2E2628; --warnbg:#3A2526; --brand:#E6C98E;
 }
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -129,7 +145,7 @@ details.notes ul{margin:6px 0 0;padding-left:18px}
 #builder .in{max-width:560px;margin:0 auto;padding:16px 16px 120px}
 #builder .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 #builder .bar{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
-#builder .bar i{display:block;height:100%;background:var(--protein);transition:width .25s}
+#builder .bar i{display:block;height:100%;background:var(--gold-btn);transition:width .25s}
 #builder h2{font:700 28px/1.1 var(--display);margin:18px 0 6px}
 #auth{position:fixed;inset:0;z-index:45;background:var(--bg);overflow-y:auto;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 #auth .in{max-width:440px;margin:0 auto;padding:28px 18px 60px}
@@ -374,6 +390,9 @@ details.cue .fdemo{margin:8px 0 6px}
 #focus .fprog{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
 #focus .fprog i{display:block;height:100%;background:var(--cal);transition:width .3s}
 #focus .fcount{font:600 15px var(--display);color:var(--muted);white-space:nowrap}
+#focus .ftime{font:700 15px var(--display);font-variant-numeric:tabular-nums;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:3px 8px;white-space:nowrap}
+.wclock{text-align:center;color:var(--muted);font-size:14px;margin:14px 0 -6px}
+.wclock b{color:var(--ink);font-variant-numeric:tabular-nums}
 #focus .fkick{font:700 14px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--protein);margin:18px 0 2px}
 #focus .fname{font:800 38px/1 var(--display);font-style:italic;text-transform:uppercase;letter-spacing:.01em;margin:0 0 10px;overflow-wrap:anywhere}
 #focus .frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -397,7 +416,7 @@ details.cue .fdemo{margin:8px 0 6px}
 #focus .fnum input:focus{outline:none}
 #focus .fnum label:focus-within{outline:2px solid var(--focus);outline-offset:2px}
 #focus .fnum .u{font-size:14px;color:var(--muted);min-width:30px}
-#focus .flog{margin-top:12px;width:100%;height:62px;border:0;border-radius:14px;background:var(--cal);color:#fff;font:800 24px var(--display);font-style:italic;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;touch-action:manipulation}
+#focus .flog{margin-top:12px;width:100%;height:62px;border:0;border-radius:14px;background:var(--gold-btn);color:#1E1E22;font:800 24px var(--display);font-style:italic;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;touch-action:manipulation}
 #focus .fdone{margin-top:16px;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--cal);font-size:15px}
 #focus .fdone b{font:800 22px var(--display);font-style:italic;text-transform:uppercase;color:var(--cal);display:block}
 #focus .fnext{margin-top:18px;font-size:14px;color:var(--muted)}
@@ -407,7 +426,7 @@ details.cue .fdemo{margin:8px 0 6px}
 #focus .fnav button{height:50px;border-radius:12px;border:1px solid var(--line);background:var(--field);font:700 18px var(--display);cursor:pointer;color:var(--ink)}
 #focus .fnav button:disabled{opacity:.4;cursor:default}
 #focus .fnav button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#focus .fnav button.fin2{background:var(--protein);border-color:var(--protein);color:#fff}
+#focus .fnav button.fin2{background:var(--gold-btn);border-color:var(--gold-btn);color:#1E1E22}
 body.focusing{overflow:hidden}
 body.focusing #rest{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 #rest{position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:30;max-width:536px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 12px 12px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
@@ -420,9 +439,16 @@ body.focusing #rest{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 #rest.go{background:var(--cal);color:#fff;animation:restgo .5s ease-in-out 4 alternate}
 @keyframes restgo{from{transform:scale(1)}to{transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){#rest.go{animation:none}}
+/* Finish workout: gold with an oxblood outline and a slow shimmer; once finished, solid oxblood */
+.primary.shine,#focus .fnav button.shine{position:relative;overflow:hidden;background:var(--gold-btn);color:#1E1E22;border:2px solid #6E1F24;animation:oxglow 1.6s ease-in-out infinite alternate}
+.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);transform:translateX(-130%);animation:sweep 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+@keyframes oxglow{from{box-shadow:0 0 0 0 rgba(110,31,36,0)}to{box-shadow:0 0 0 4px rgba(110,31,36,.3),0 0 14px rgba(217,181,110,.45)}}
+.primary.earned,#focus .fnav button.earned{background:#6E1F24;border:1px solid #6E1F24;color:#E6C98E}
+@media (prefers-reduced-motion:reduce){.shine,.shine::after{animation:none}.shine::after{display:none}}
 #toast.win{background:var(--cal);color:#fff;font-size:17px;padding:12px 18px}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:69}
-#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:70;background:var(--fat);color:#263A56;font-weight:700;border-radius:24px;padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.25);width:max-content;max-width:min(92vw,420px);text-align:center}
+#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:70;background:var(--fat);color:#1E1E22;font-weight:700;border-radius:24px;padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.25);width:max-content;max-width:min(92vw,420px);text-align:center}
 .set .done{font-weight:700}
 
 .recap{background:var(--ink);color:var(--bg);border-radius:12px;padding:14px 16px;margin:14px 0 6px}
@@ -449,12 +475,12 @@ body.resting .wrap{padding-bottom:200px}
 .moves li{margin:4px 0}
 
 .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
-.wordmark{font:800 17px/1 var(--display);letter-spacing:.24em;color:var(--ink)}
+.wordmark{font:700 17px/1 "Cinzel",Georgia,serif;letter-spacing:.14em;color:var(--ink)}
 .brand{display:inline-flex;align-items:center;gap:9px}
 .brand .mark{width:34px;height:27px;color:var(--ink);flex:none}
 .mark-sm{width:26px;height:21px;color:var(--ink);flex:none;display:block}
 .sheetbrand{display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0 18px}
-.sheetbrand .mark{width:64px;height:51px;color:var(--ink)}
+.sheetbrand .mark{width:64px;height:51px;color:var(--brand)}
 .sheetbrand .wordmark{font-size:22px}
 #builder .top:has(+ .sheetbrand) .mark-sm{display:none}
 .iconbtn.person{width:38px;height:38px}
@@ -556,55 +582,50 @@ body.resting .wrap{padding-bottom:200px}
 .xbtn{border:0;background:none;color:var(--muted);font-size:16px;cursor:pointer;padding:4px 6px}
 .field select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);font:inherit}
 /* ---------- startup splash ---------- */
-#home{position:fixed;inset:0;z-index:50;background:#263A56;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:sp-out .4s 4.3s ease forwards}
+/* intro: a burin engraves the M, the laurel rises pair by pair, the crown, then the name. Full on the first open of the day, short after that. */
+#home{position:fixed;inset:0;z-index:50;background:#6E1F24;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:sp-out .45s 4.9s ease forwards}
+#home.short{animation-delay:1.6s}
 #home[hidden]{display:none}
 #home.leaving{animation:sp-out .3s ease forwards;pointer-events:none}
-/* intro: the bar falls off the logo, the camera follows it down, it cracks the screen. Iron sharpening iron. */
-#home .in-cam{position:absolute;left:0;top:0;width:100%;height:200vh;animation:in-cam 2.6s both linear}
-#home .in-logo{position:absolute;left:50%;top:calc(40vh - 95px);width:240px;height:190px;margin-left:-120px;animation:in-pop .55s .1s both cubic-bezier(.2,1.4,.4,1)}
-#home .in-logo svg{position:absolute;left:0;top:0;width:240px;height:190px}
-#home .in-bar{animation:in-bar 2.6s both linear;transform-origin:50% 59%}
-#home .in-quote{position:absolute;left:0;right:0;top:calc(170vh - 410px);height:240px;margin:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
-#home .in-quote i{display:flex;flex-direction:column;align-items:center;transform:rotate(-15deg);color:#ECEEEA;font:italic 800 clamp(40px,14.5vw,62px)/.9 var(--display);text-transform:uppercase;letter-spacing:.01em}
-#home .in-quote span{display:block;animation:in-word .35s 2.4s both}
-#home .in-quote span:nth-of-type(2){color:#E0604F;animation-delay:2.6s}
-#home .in-quote span:nth-of-type(3){animation-delay:2.8s}
-#home .in-crack{position:absolute;left:50%;top:calc(170vh - 590px);width:390px;height:844px;margin-left:-195px;overflow:visible;pointer-events:none}
-#home .in-crack path{stroke-dasharray:1;stroke-dashoffset:1;animation:in-crack .35s 2.13s both ease-out}
-#home .in-flash{position:absolute;left:0;top:100vh;width:100%;height:100vh;background:#fff;pointer-events:none;animation:in-flash .4s 2.13s both}
-@keyframes in-pop{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
-@keyframes in-cam{
-  0%,42%{transform:translateY(0);animation-timing-function:cubic-bezier(.55,0,1,.45)}
-  82%{transform:translateY(-100vh)}
-  84%{transform:translate(5px,calc(6px - 100vh))}
-  86%{transform:translate(-5px,calc(-5px - 100vh))}
-  88%{transform:translate(3px,calc(3px - 100vh))}
-  90%{transform:translate(-2px,calc(-2px - 100vh))}
-  93%,100%{transform:translateY(-100vh)}
-}
-@keyframes in-bar{
-  0%,30%{transform:none}
-  35%{transform:translateY(-3px) rotate(-1.5deg)}
-  39%{transform:translateY(-1px) rotate(1.5deg)}
-  42%{transform:translateY(0) rotate(0) scale(1);animation-timing-function:cubic-bezier(.55,0,1,.45)}
-  82%{transform:translateY(calc(130vh - 65px)) scale(1.4);animation-timing-function:ease-out}
-  87%{transform:translateY(calc(130vh - 78px)) scale(1.4)}
-  92%,100%{transform:translateY(calc(130vh - 65px)) scale(1.4)}
-}
-@keyframes in-crack{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes in-flash{0%{opacity:0}10%{opacity:.25}100%{opacity:0}}
-@keyframes in-word{0%{opacity:0;transform:scale(1.35)}60%{opacity:1;transform:scale(.97)}100%{opacity:1;transform:scale(1)}}
-@keyframes sp-fade{to{opacity:1}}
+#home .mi-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:40px}
+#home .mi-emb{position:relative;width:240px;height:200px;margin-bottom:24px}
+#home.short .mi-emb{width:196px;height:163px;margin-bottom:22px}
+#home .mi-emb svg,#home .mi-wipe{position:absolute;left:0;top:0;width:100%;height:100%}
+/* the wipe slides a clipping frame and counter-slides the M inside it: transforms run off the main thread, so the reveal stays smooth while the app starts up */
+#home .mi-wipe{overflow:hidden;animation:mi-wipe .8s .15s linear both}
+#home .mi-wipe>svg{animation:mi-wipe-in .8s .15s linear both}
+#home.short .mi-wipe,#home.short .mi-wipe>svg{animation-duration:.45s;animation-delay:.05s}
+#home .mi-wipe svg{filter:drop-shadow(0 1px 0 rgba(0,0,0,.35))}
+#home .mi-burin{position:absolute;top:10%;left:0;width:100%;height:54%;opacity:0;animation:mi-burin .8s .15s linear both}
+#home .mi-burin::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1.5px;background:#E6C98E;box-shadow:0 0 6px #E9C77E}
+#home.short .mi-burin{animation-duration:.45s;animation-delay:.05s}
+#home .mi-leaf{opacity:0;animation:mi-in .3s ease-out both}
+#home .mi-gl{opacity:0;animation:mi-glow .7s ease-out both}
+#home .mi-word{margin:0;font:700 32px/1 "Cinzel",Georgia,serif;letter-spacing:.22em;padding-left:.22em;color:#F4EFE6;white-space:nowrap}
+#home.short .mi-word{font-size:26px}
+#home .mi-word span{display:inline-block;opacity:0;animation:mi-rise .4s ease-out both}
+#home .mi-rule{display:block;width:96px;height:1px;background:#E6C98E;margin:14px 0;transform:scaleX(0);animation:mi-rule .45s 2.85s ease-out both}
+#home .mi-tag{margin:0;font:italic 500 23px/1.2 "Cormorant Garamond",Georgia,serif;color:#E6C98E;opacity:0;animation:mi-rise .45s 3.1s ease-out both}
+#home.short .mi-rule,#home.short .mi-tag{display:none}
+#home .mi-stage .mi-a{animation-delay:var(--d)}
+#home.short .mi-stage .mi-a{animation-delay:var(--s)}
+@keyframes mi-wipe{from{transform:translateX(-79%)}to{transform:none}}
+@keyframes mi-wipe-in{from{transform:translateX(79%)}to{transform:none}}
+@keyframes mi-burin{0%{transform:translateX(21%);opacity:1}82%{opacity:1}100%{transform:translateX(79%);opacity:0}}
+@keyframes mi-in{from{opacity:0}to{opacity:1}}
+@keyframes mi-glow{0%{opacity:0}25%{opacity:.9}100%{opacity:0}}
+@keyframes mi-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes mi-rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes sp-out{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){
-  #home{animation:sp-out .4s 2.4s ease forwards}
-  #home .in-cam{animation:none;transform:translateY(-100vh)}
-  #home .in-logo{animation:none}
-  #home .in-bar{animation:none;transform:translateY(calc(130vh - 65px)) scale(1.4)}
-  #home .in-crack path{animation:none;stroke-dashoffset:0}
-  #home .in-flash{display:none}
-  #home .in-quote span,#home .in-quote span:nth-of-type(n){opacity:0;animation:sp-fade .4s .2s both}
+  #home,#home.short{animation:sp-out .4s 1.8s ease forwards}
+  #home .mi-wipe,#home .mi-leaf,#home .mi-word span,#home .mi-tag{animation:none;opacity:1;clip-path:none;transform:none}
+  #home .mi-rule{animation:none;transform:none}
+  #home .mi-wipe>svg{animation:none;transform:none}
+  #home .mi-burin,#home .mi-gl{display:none}
 }
+/* held on its first frame until the app has finished starting up and the intro's fonts are in (see the end of the main script) */
+#home.wait,#home.wait *,#home.wait *::before{animation-play-state:paused!important}
 body.on-home{overflow:hidden}
 
 /* ---------- Coach look: navy header with a per-tab hero, rounded content sheet, soft cards, floating tab bar ---------- */
@@ -612,8 +633,8 @@ html{background:var(--hero)}
 body{min-height:100vh}
 .wrap{padding-bottom:124px}
 header{position:relative;top:auto;margin:0 -16px;padding:14px 16px 40px;background:var(--hero);color:#fff;border:0;box-shadow:0 0 0 100vmax var(--hero);clip-path:inset(0 -100vmax)}
-header .brand .mark{color:#ECEEEA}
-header .wordmark{color:#fff}
+header .brand .mark{color:var(--gold)}
+header .wordmark{color:var(--gold)}
 header .iconbtn,header .todaybtn{background:rgba(255,255,255,.12);border:0;color:#fff}
 header .datebar h1{font:700 22px/1 var(--display);color:#fff}
 header .datebar h1 small{color:var(--hero-muted);font-size:14px}
@@ -694,35 +715,60 @@ h2{font:700 22px/1.1 var(--display)}
 .mtile .mb{height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin-top:10px}
 .mtile .mb i{display:block;height:100%;border-radius:3px}
 .primary.start,.hero2 .primary.start{font:700 17px/1.2 var(--body);font-style:normal;text-transform:none;letter-spacing:0}
-.primary.start,.hero2 .primary.start,.linkbtn.go{background:#C23B2E;color:#fff}
+.primary.start,.hero2 .primary.start,.linkbtn.go{background:var(--gold-btn);border-color:var(--gold-btn);color:#1E1E22}
+/* ---------- supersets: one framed group, with the order spelled out between the two cards ---------- */
+.ssgroup{position:relative;margin:0 0 12px;padding:12px 10px 10px;border-radius:22px;background:var(--soft);border:2px solid var(--gold-btn)}
+.ssgroup .ex{margin:0}
+.ssgroup.is-done{border-color:var(--cal)}
+.sshead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 6px}
+.sskick{font:800 13px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.sskick::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--gold-btn)}
+.ssgroup.is-done .sskick::before{background:var(--cal)}
+.ssround{font:700 13px/1 var(--body);padding:6px 10px;border-radius:999px;background:var(--surface);color:var(--ink);font-variant-numeric:tabular-nums}
+.ssgroup.is-done .ssround{background:var(--cal);color:#fff}
+.sshow{margin:6px 6px 10px;font-size:13px;color:var(--muted)}
+.sslink{display:flex;align-items:center;gap:8px;margin:6px 0;padding:0 14px;font:600 12px/1 var(--body);color:var(--muted)}
+.sslink::before{content:"↓";display:grid;place-items:center;width:22px;height:22px;border-radius:11px;background:var(--gold-btn);color:#1E1E22;font:800 13px/1 var(--body)}
+.sslink.back{margin:8px 0 0}
+.sslink.back::before{content:"↻";background:var(--surface);color:var(--ink)}
+.ssgroup .ex.ss-a .exnum,.ssgroup .ex.ss-b .exnum{color:var(--ink)}
+.ssli::marker{color:var(--gold-btn)}
+.ssli.ss-a{margin-top:4px}
+.ssli.ss-b{margin-bottom:4px}
+.ssmark{display:inline-block;margin-left:4px;padding:2px 7px;border-radius:6px;background:var(--gold-btn);color:#1E1E22;font:700 11px/1.3 var(--body);letter-spacing:.04em;text-transform:uppercase;vertical-align:1px}
+/* Meritum Premium */
+.pw-lead{text-align:center;font-size:16px;margin:0 0 14px;color:var(--muted)}
+.pw-feats{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:10px}
+.pw-feats li{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.pw-feats b{font-size:16px}.pw-feats span{font-size:14px;color:var(--muted)}
+.pw-opt small{display:block;font-size:14px;color:var(--muted);font-weight:500;margin-top:2px}
+.pw-badge{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--protein);border-radius:20px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.pw-buy[disabled]{opacity:.6}
+.pw-terms{margin-top:10px;line-height:1.45}
+.pw-promise{border-color:var(--gold, var(--line))}
+.pw-links{text-align:center;margin:14px 0 24px}.pw-links a{color:inherit}
+.premium-card .k::after{content:" · Premium";color:var(--protein)}
 </style>
 </head>
 <body class="on-home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-  <symbol id="adonis-mark" viewBox="150 330 724 572">
-    <clipPath id="am-clip"><rect x="0" y="0" width="1024" height="852"/></clipPath>
-    <path clip-path="url(#am-clip)" d="M300 912 L512 352 L724 912" fill="none" stroke="currentColor" stroke-width="128" stroke-linejoin="miter" stroke-miterlimit="10"/>
-    <rect x="200" y="650" width="624" height="34" rx="6" fill="currentColor"/>
-    <rect x="214" y="562" width="52" height="210" rx="10" fill="#C23B2E"/>
-    <rect x="166" y="597" width="40" height="140" rx="9" fill="#C23B2E"/>
-    <rect x="758" y="562" width="52" height="210" rx="10" fill="#C23B2E"/>
-    <rect x="818" y="597" width="40" height="140" rx="9" fill="#C23B2E"/>
-  </symbol></defs></svg>
-<section id="home" aria-label="Iron sharpening iron. Tap to skip.">
-  <div class="in-cam">
-    <div class="in-logo">
-      <svg viewBox="150 330 724 572" aria-hidden="true"><clipPath id="in-clip"><rect x="0" y="0" width="1024" height="852"/></clipPath><path clip-path="url(#in-clip)" d="M300 912 L512 352 L724 912" fill="none" stroke="#ECEEEA" stroke-width="128" stroke-miterlimit="10"/></svg>
-      <svg class="in-bar" viewBox="150 330 724 572" aria-hidden="true"><rect x="200" y="650" width="624" height="34" rx="6" fill="#ECEEEA"/><rect x="214" y="562" width="52" height="210" rx="10" fill="#C23B2E"/><rect x="166" y="597" width="40" height="140" rx="9" fill="#C23B2E"/><rect x="758" y="562" width="52" height="210" rx="10" fill="#C23B2E"/><rect x="818" y="597" width="40" height="140" rx="9" fill="#C23B2E"/></svg>
+  <symbol id="adonis-mark" viewBox="22 38 156 130"><g fill="currentColor"><ellipse cx="66" cy="147.9" rx="3.5" ry="13" transform="rotate(120 66 147.9)"/><ellipse cx="41.1" cy="123" rx="3.5" ry="13" transform="rotate(150 41.1 123)"/><ellipse cx="32" cy="89" rx="3.5" ry="13" transform="rotate(180 32 89)"/><ellipse cx="41.1" cy="55" rx="3.5" ry="13" transform="rotate(210 41.1 55)"/><ellipse cx="134" cy="147.9" rx="3.5" ry="13" transform="rotate(60 134 147.9)"/><ellipse cx="158.9" cy="123" rx="3.5" ry="13" transform="rotate(30 158.9 123)"/><ellipse cx="168" cy="89" rx="3.5" ry="13" transform="rotate(0 168 89)"/><ellipse cx="158.9" cy="55" rx="3.5" ry="13" transform="rotate(-30 158.9 55)"/><path d="M87 163L88.5 149L94.5 156L100 145L105.5 156L111.5 149L113 163Z"/><circle cx="88.5" cy="147.5" r="2"/><circle cx="100" cy="143.5" r="2.2"/><circle cx="111.5" cy="147.5" r="2"/><path d="M127.9 52.3 128.6 62.3 101.3 109.7Q101.3 109.7 100.4 111.3Q99.5 112.9 98.7 115.2Q97.8 117.6 97.7 119.8H96.9L93.2 111.8ZM65.5 111.3V118H55.3V117.1Q55.4 117.1 56.1 117.1Q56.8 117.1 56.8 117.1Q59.3 117.1 61.2 115.6Q63.1 114 63.5 111.3ZM69.6 112.8Q69.6 112.8 69.6 112.9Q69.6 113 69.6 113.2Q69.6 114.7 70.6 115.9Q71.7 117.2 73.2 117.2H74.6V118H68.9V112.8ZM71.1 52.3H72L75.2 61.5L69 118H62.6ZM72 52.3 102.1 101.7 96.9 119.8 69.6 74.1ZM128.7 52.3 137.5 118H122.7L118 75.7L127.9 52.3ZM134.6 111.3H136.6Q137.1 114 139 115.6Q140.9 117.1 143.3 117.1Q143.3 117.1 144 117.1Q144.7 117.1 144.8 117.1V118H134.6ZM122.1 112.8H122.8V118H117.1V117.2H118.6Q120.1 117.2 121.1 115.9Q122.1 114.7 122.1 113.2Q122.1 113 122.1 112.9Q122.1 112.8 122.1 112.8Z"/></g></symbol></defs></svg>
+<section id="home" class="wait" aria-label="Meritum. Health Well Earned. Tap to skip.">
+  <div class="mi-stage" aria-hidden="true">
+    <div class="mi-emb">
+      <svg viewBox="22 38 156 130"><defs><filter id="mi-blur" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="2.4"/></filter></defs><g fill="#E6C98E"><ellipse class="mi-gl mi-a" style="--d:1.05s;--s:0.35s" filter="url(#mi-blur)" cx="66" cy="147.9" rx="3.5" ry="13" transform="rotate(120 66 147.9)"/><ellipse class="mi-gl mi-a" style="--d:1.05s;--s:0.35s" filter="url(#mi-blur)" cx="134" cy="147.9" rx="3.5" ry="13" transform="rotate(60 134 147.9)"/><ellipse class="mi-gl mi-a" style="--d:1.21s;--s:0.42s" filter="url(#mi-blur)" cx="41.1" cy="123" rx="3.5" ry="13" transform="rotate(150 41.1 123)"/><ellipse class="mi-gl mi-a" style="--d:1.21s;--s:0.42s" filter="url(#mi-blur)" cx="158.9" cy="123" rx="3.5" ry="13" transform="rotate(30 158.9 123)"/><ellipse class="mi-gl mi-a" style="--d:1.37s;--s:0.49s" filter="url(#mi-blur)" cx="32" cy="89" rx="3.5" ry="13" transform="rotate(180 32 89)"/><ellipse class="mi-gl mi-a" style="--d:1.37s;--s:0.49s" filter="url(#mi-blur)" cx="168" cy="89" rx="3.5" ry="13" transform="rotate(0 168 89)"/><ellipse class="mi-gl mi-a" style="--d:1.53s;--s:0.56s" filter="url(#mi-blur)" cx="41.1" cy="55" rx="3.5" ry="13" transform="rotate(210 41.1 55)"/><ellipse class="mi-gl mi-a" style="--d:1.53s;--s:0.56s" filter="url(#mi-blur)" cx="158.9" cy="55" rx="3.5" ry="13" transform="rotate(-30 158.9 55)"/><g class="mi-gl mi-a" style="--d:1.85s;--s:.7s" filter="url(#mi-blur)"><path d="M87 163L88.5 149L94.5 156L100 145L105.5 156L111.5 149L113 163Z"/><circle cx="88.5" cy="147.5" r="2"/><circle cx="100" cy="143.5" r="2.2"/><circle cx="111.5" cy="147.5" r="2"/></g><ellipse class="mi-leaf mi-a" style="--d:1.05s;--s:0.35s" cx="66" cy="147.9" rx="3.5" ry="13" transform="rotate(120 66 147.9)"/><ellipse class="mi-leaf mi-a" style="--d:1.05s;--s:0.35s" cx="134" cy="147.9" rx="3.5" ry="13" transform="rotate(60 134 147.9)"/><ellipse class="mi-leaf mi-a" style="--d:1.21s;--s:0.42s" cx="41.1" cy="123" rx="3.5" ry="13" transform="rotate(150 41.1 123)"/><ellipse class="mi-leaf mi-a" style="--d:1.21s;--s:0.42s" cx="158.9" cy="123" rx="3.5" ry="13" transform="rotate(30 158.9 123)"/><ellipse class="mi-leaf mi-a" style="--d:1.37s;--s:0.49s" cx="32" cy="89" rx="3.5" ry="13" transform="rotate(180 32 89)"/><ellipse class="mi-leaf mi-a" style="--d:1.37s;--s:0.49s" cx="168" cy="89" rx="3.5" ry="13" transform="rotate(0 168 89)"/><ellipse class="mi-leaf mi-a" style="--d:1.53s;--s:0.56s" cx="41.1" cy="55" rx="3.5" ry="13" transform="rotate(210 41.1 55)"/><ellipse class="mi-leaf mi-a" style="--d:1.53s;--s:0.56s" cx="158.9" cy="55" rx="3.5" ry="13" transform="rotate(-30 158.9 55)"/><g class="mi-leaf mi-a" style="--d:1.85s;--s:.7s"><path d="M87 163L88.5 149L94.5 156L100 145L105.5 156L111.5 149L113 163Z"/><circle cx="88.5" cy="147.5" r="2"/><circle cx="100" cy="143.5" r="2.2"/><circle cx="111.5" cy="147.5" r="2"/></g></g></svg>
+      <div class="mi-wipe"><svg viewBox="22 38 156 130"><path d="M127.9 52.3 128.6 62.3 101.3 109.7Q101.3 109.7 100.4 111.3Q99.5 112.9 98.7 115.2Q97.8 117.6 97.7 119.8H96.9L93.2 111.8ZM65.5 111.3V118H55.3V117.1Q55.4 117.1 56.1 117.1Q56.8 117.1 56.8 117.1Q59.3 117.1 61.2 115.6Q63.1 114 63.5 111.3ZM69.6 112.8Q69.6 112.8 69.6 112.9Q69.6 113 69.6 113.2Q69.6 114.7 70.6 115.9Q71.7 117.2 73.2 117.2H74.6V118H68.9V112.8ZM71.1 52.3H72L75.2 61.5L69 118H62.6ZM72 52.3 102.1 101.7 96.9 119.8 69.6 74.1ZM128.7 52.3 137.5 118H122.7L118 75.7L127.9 52.3ZM134.6 111.3H136.6Q137.1 114 139 115.6Q140.9 117.1 143.3 117.1Q143.3 117.1 144 117.1Q144.7 117.1 144.8 117.1V118H134.6ZM122.1 112.8H122.8V118H117.1V117.2H118.6Q120.1 117.2 121.1 115.9Q122.1 114.7 122.1 113.2Q122.1 113 122.1 112.9Q122.1 112.8 122.1 112.8Z" fill="#F4EFE6"/></svg></div>
+      <i class="mi-burin"></i>
     </div>
-    <p class="in-quote" aria-hidden="true"><i><span>Iron</span><span>sharpening</span><span>iron</span></i></p>
-    <svg class="in-crack" viewBox="0 0 390 844" aria-hidden="true"><g fill="none" stroke="#DCE3EC" stroke-opacity=".8" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path pathLength="1" d="M69 590 L44 552 L14 518 L-5 504"/><path pathLength="1" d="M69 590 L92 548 L118 502 L150 430"/><path pathLength="1" d="M69 590 L22 600 L-5 596"/><path pathLength="1" d="M69 590 L52 650 L32 720 L12 850"/><path pathLength="1" d="M69 590 L98 660 L128 760 L150 850"/><path pathLength="1" d="M69 590 L120 600 L195 588"/><path pathLength="1" d="M14 518 Q 2 560 22 600"/><path pathLength="1" d="M118 502 Q 140 552 120 600"/><path pathLength="1" d="M32 720 Q 64 742 98 660"/><path pathLength="1" d="M44 552 L70 530"/><path pathLength="1" d="M 321 590 L 346 552 L 376 518 L 395 504"/><path pathLength="1" d="M 321 590 L 298 548 L 272 502 L 240 430"/><path pathLength="1" d="M 321 590 L 368 600 L 395 596"/><path pathLength="1" d="M 321 590 L 338 650 L 358 720 L 378 850"/><path pathLength="1" d="M 321 590 L 292 660 L 262 760 L 240 850"/><path pathLength="1" d="M 321 590 L 270 600 L 195 588"/><path pathLength="1" d="M 376 518 Q 388 560 368 600"/><path pathLength="1" d="M 272 502 Q 250 552 270 600"/><path pathLength="1" d="M 358 720 Q 326 742 292 660"/><path pathLength="1" d="M 346 552 L 320 530"/></g><path pathLength="1" d="M52 572 L74 566 L90 580 L84 606 L62 610 L48 594 Z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/><path pathLength="1" d="M 338 572 L 316 566 L 300 580 L 306 606 L 328 610 L 342 594 Z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/></svg>
-    <div class="in-flash"></div>
+    <p class="mi-word"><span class="mi-a" style="--d:2.35s;--s:0.60s">M</span><span class="mi-a" style="--d:2.41s;--s:0.64s">E</span><span class="mi-a" style="--d:2.47s;--s:0.68s">R</span><span class="mi-a" style="--d:2.53s;--s:0.72s">I</span><span class="mi-a" style="--d:2.59s;--s:0.76s">T</span><span class="mi-a" style="--d:2.65s;--s:0.80s">U</span><span class="mi-a" style="--d:2.71s;--s:0.84s">M</span></p>
+    <i class="mi-rule"></i>
+    <p class="mi-tag">Health Well Earned</p>
   </div>
 </section>
-<script>/* the intro plays once a day */try{const k="adonis-intro-day",d=new Date(),t=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();if(localStorage.getItem(k)===t){document.getElementById("home").hidden=true;document.body.classList.remove("on-home");}else localStorage.setItem(k,t);}catch(e){}</script>
+<script>/* full intro on the first open of the day, short after that; none at all when the page just reloaded itself for an update */(()=>{const h=document.getElementById("home");try{if(sessionStorage.getItem("meritum-skip-intro")){sessionStorage.removeItem("meritum-skip-intro");h.hidden=true;document.body.classList.remove("on-home");return;}}catch(e){}try{const k="adonis-intro-day",d=new Date(),t=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();if(localStorage.getItem(k)===t)h.classList.add("short");else localStorage.setItem(k,t);}catch(e){}/* safety net: never leave the intro frozen if startup fails */setTimeout(()=>h.classList.remove("wait"),3000);})()</script>
 <div class="wrap">
   <header>
-    <div class="topbar"><span class="brand" aria-label="Adonis"><svg class="mark" aria-hidden="true"><use href="#adonis-mark"/></svg><span class="wordmark">ADONIS</span></span><div class="modesw" id="modesw" role="group" aria-label="Mode" hidden><button data-mode="me" aria-pressed="true">My training</button><button data-mode="coach" aria-pressed="false">Coach</button></div><button class="iconbtn person" id="menu" aria-label="Your account and settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20.5c1.6-3.6 4.6-5.5 8-5.5s6.4 1.9 8 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+    <div class="topbar"><span class="brand" aria-label="Meritum"><svg class="mark" aria-hidden="true"><use href="#adonis-mark"/></svg><span class="wordmark">MERITUM</span></span><div class="modesw" id="modesw" role="group" aria-label="Mode" hidden><button data-mode="me" aria-pressed="true">My training</button><button data-mode="coach" aria-pressed="false">Coach</button></div><button class="iconbtn person" id="menu" aria-label="Your account and settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20.5c1.6-3.6 4.6-5.5 8-5.5s6.4 1.9 8 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
     <div class="datebar">
       <button class="iconbtn" id="prev" aria-label="Previous day">‹</button>
       <h1 id="dtitle">Today<small id="dsub"></small></h1>
@@ -735,13 +781,13 @@ h2{font:700 22px/1.1 var(--display)}
   <main id="main"></main>
 </div>
 <section id="builder" hidden aria-label="Build my plan"></section>
-<section id="auth" hidden aria-label="Sign in to Adonis"></section>
+<section id="auth" hidden aria-label="Sign in to Meritum"></section>
 <section id="scanner" hidden aria-label="Barcode scanner">
   <video id="scanvid" playsinline muted autoplay></video>
   <div class="scanframe" aria-hidden="true"></div>
   <div class="scantop"><button class="iconbtn" id="scanclose" aria-label="Close scanner">✕</button><span id="scanmsg" role="status">Point your camera at the barcode</span></div>
   <form class="scanbottom" id="scantype"><label for="scancode">Or type the number under the barcode</label><div class="row2"><input id="scancode" inputmode="numeric" autocomplete="off" placeholder="e.g. 049000028911"><button class="linkbtn go" type="submit">Look up</button></div>
-  <p class="tip" style="color:#c9d1db">Looks up the number in Open Food Facts, a free public food database. Nothing else leaves your phone.</p></form>
+  <p class="tip" style="color:#E3CFC9">Looks up the number in Open Food Facts, a free public food database. Nothing else leaves your phone.</p></form>
 </section>
 <section id="focus" hidden aria-label="Workout mode"></section>
 <div id="rest" hidden role="timer" aria-live="off"></div>
@@ -763,6 +809,7 @@ h2{font:700 22px/1.1 var(--display)}
 <script src="meals.js"></script>
 <script src="foods.js"></script>
 <script src="coach.js"></script>
+<script src="premium.js"></script>
 <script src="videos.js"></script>
 <script src="demos.js"></script>
 <script>
@@ -770,7 +817,7 @@ const DEFAULTS = {start:todayStr(), cal:2400, protein:175, carbs:265, fat:70, go
 const RECOVERY = ["Walking","Yoga","Stretching","Mobility","Hiking","Foam rolling","Biking"];
 
 /* ---------- state ---------- */
-let S = {settings:{...DEFAULTS}, days:{}, plan:null, profile:{}, nutri:null, blockSeen:{}, mealplan:null, foods:{}, recapSeen:{}, sgoals:[], trips:[]};
+let S = {settings:{...DEFAULTS}, days:{}, plan:null, profile:{}, nutri:null, blockSeen:{}, mealplan:null, foods:{}, recapSeen:{}, sgoals:[], trips:[], legacyFree:false};
 const Cloud = window.AdonisCloud;
 const MP = window.AdonisMeals;
 const N = window.AdonisNutrition;
@@ -823,11 +870,46 @@ function weekNote(w){ return S.plan ? S.plan.weekNotes[w-1] : ""; }
 // d: the day it's for, so sick days and the first sessions back get fewer sets
 function rx(e, w, d){ const r = e.wk ? e.wk[w-1] : {s:3, r:"10"}; if(!d) return r; const f = setFactorOn(d); return f > 0 && f < 1 ? {...r, s: LF.scaleSets(r.s, f)} : r; }
 function shown(e, D){ if(D.swap && D.swap[e.n]) return D.swap[e.n]; const t = D.date ? travelFor(D.date) : null; return (t && t[e.n]) || e.n; }
+/* superset partner: "a" pairs with the "b" right after it (or tags like 3a/3b). null if the partner was removed */
+function ssPartner(list, e){
+  const i = list.indexOf(e); if(i<0) return null;
+  if(e.pair==="a") return list[i+1] && list[i+1].pair==="b" ? list[i+1] : null;
+  if(e.pair==="b") return list[i-1] && list[i-1].pair==="a" ? list[i-1] : null;
+  const m = e.tag && /^(.*?)([ab])$/.exec(e.tag);
+  if(m) return list.find(x=>x!==e && x.tag===m[1]+(m[2]==="a"?"b":"a")) || null;
+  return null;
+}
+const ssRole = (list, e) => ssPartner(list, e) ? (e.pair || e.tag.slice(-1)) : "";
+/* workout screen: each superset pair sits in one frame, with the order to do them in and a round counter */
+function groupSupersets(P, cardList, D, week){
+  let h = "";
+  for(let i=0;i<P.ex.length;i++){
+    const a = P.ex[i], b = P.ex[i+1];
+    if(!(b && ssRole(P.ex, a)==="a" && ssPartner(P.ex, a)===b)){ h += cardList[i]; continue; }
+    const na = shown(a, D), nb = shown(b, D), sa = rx(a, week, cur).s, sb = rx(b, week, cur).s;
+    const doneOf = (nm, k) => (D.lifts[nm] || []).slice(0, k).filter(x=>x.done).length;
+    const da = doneOf(na, sa), db = doneOf(nb, sb), total = Math.max(sa, sb);
+    const finished = da >= sa && db >= sb, round = Math.min(total, Math.min(da, db) + 1);
+    let restTxt = "Rest";
+    if(CO && CO.restFor){ const goal = S.plan && S.plan.answers ? S.plan.answers.goal : "muscle", mode = S.plan ? S.plan.mode : "normal";
+      const sec = Math.max(CO.restFor(na, goal, mode), CO.restFor(nb, goal, mode)); if(sec>0) restTxt = `Rest ${sec>=60 ? (sec%60 ? `${Math.floor(sec/60)}:${String(sec%60).padStart(2,"0")}` : `${sec/60} min`) : `${sec} s`}`; }
+    h += `<div class="ssgroup${finished?" is-done":""}" role="group" aria-label="Superset: ${esc(na)} and ${esc(nb)}">
+      <div class="sshead"><span class="sskick">Superset</span><span class="ssround">${finished ? "Done ✓" : `Round ${round} of ${total}`}</span></div>
+      <p class="sshow">One set of each, back to back. Rest after the second, then repeat.</p>
+      ${cardList[i]}
+      <div class="sslink" aria-hidden="true"><span>No rest · straight to the next</span></div>
+      ${cardList[i+1]}
+      <div class="sslink back" aria-hidden="true"><span>${esc(restTxt)}, then back to the top</span></div>
+    </div>`;
+    i++;
+  }
+  return h;
+}
 function isBW(name, e){ const x = E && E.BY_NAME[name]; return x ? (x.eq.length===0 && x.p!=="cond") : !!e.bw; }
 
 /* ---------- storage ---------- */
 function cacheLocal(){try{localStorage.setItem("adonis-v1", JSON.stringify(S))}catch(e){} Cloud.touch()}
-function fromObj(o){o=o||{};return {settings:{...DEFAULTS,...o.settings},days:o.days||{},plan:o.plan||null,profile:o.profile||{},nutri:o.nutri||null,blockSeen:o.blockSeen||{},mealplan:o.mealplan||null,foods:o.foods||{},recapSeen:o.recapSeen||{},sgoals:o.sgoals||[],trips:o.trips||[]}}
+function fromObj(o){o=o||{};return {settings:{...DEFAULTS,...o.settings},days:o.days||{},plan:o.plan||null,profile:o.profile||{},nutri:o.nutri||null,blockSeen:o.blockSeen||{},mealplan:o.mealplan||null,foods:o.foods||{},recapSeen:o.recapSeen||{},sgoals:o.sgoals||[],trips:o.trips||[],legacyFree:!!o.legacyFree}}
 function loadLocal(){try{const r=localStorage.getItem("adonis-v1");if(r)S=fromObj(JSON.parse(r))}catch(e){}}
 function setStatus(t){$("#status").textContent=t}
 const timers = {};
@@ -854,12 +936,17 @@ function backupBanner(){
   return `<div class="msg adj"><p>${days===null ? "You haven't backed up yet." : `It's been ${days} days since your last backup.`} Your logs live only on this phone, so a backup keeps them safe.</p><div class="acts"><button class="linkbtn go" id="export">Save backup</button><button class="linkbtn" data-act="backup-later">Later</button></div></div>`;
 }
 async function exportData(){
-  const name = `adonis-backup-${todayStr()}.json`;
+  const name = `meritum-backup-${todayStr()}.json`;
   const blob = new Blob([JSON.stringify({app:"adonis",version:1,exported:new Date().toISOString(),...S},null,1)],{type:"application/json"});
+  if(window.MeritumNative && MeritumNative.on){
+    try{ if(await MeritumNative.saveFile(blob, name, "Meritum backup")){ markBackup(); setStatus("Backup saved"); } }
+    catch(e){ setStatus("Couldn't save the backup"); }
+    return;
+  }
   try{
     const file = new File([blob], name, {type:"application/json"});
     if(navigator.canShare && navigator.canShare({files:[file]})){
-      await navigator.share({files:[file], title:"Adonis backup"});
+      await navigator.share({files:[file], title:"Meritum backup"});
       markBackup(); setStatus("Backup saved"); return;
     }
   }catch(e){ if(e && e.name==="AbortError") return; }
@@ -884,7 +971,7 @@ async function importData(file){
     if(o.foods) S.foods = {...(S.foods||{}), ...o.foods};
     if(Array.isArray(o.sgoals)) S.sgoals = o.sgoals;
     cacheLocal(); render(); setStatus("Backup restored");
-  }catch(e){ setStatus("That file isn't an Adonis backup.") }
+  }catch(e){ setStatus("That file isn't a Meritum backup.") }
 }
 
 /* ---------- header ---------- */
@@ -973,7 +1060,7 @@ function latestBody(){
 }
 function nutriInputs(){
   const a = {...S.nutri.a, ...S.profile};
-  return a;
+  return premiumCarbs(a);
 }
 function nutriNow(onDate){
   if(!S.nutri || !N) return null;
@@ -987,7 +1074,7 @@ function isTrainingDay(d){
   const dd = dayDef(p.dn); return dd && !dd.rest;
 }
 function todayTargets(){ return targetsOn(cur); }
-// own = Adonis's own numbers, ignoring anything a coach has set
+// own = Meritum's own numbers, ignoring anything a coach has set
 function targetsOn(d, own){
   const r = nutriNow(d), ct = own ? null : coachTargets();
   if(ct) return {cal:ct.cal, protein:ct.protein, carbs:ct.carbs, fat:ct.fat, r, coach:true};
@@ -1022,9 +1109,9 @@ function planNotes(){
   return h;
 }
 function renderTrain(){
-  if(!S.plan) return `<h2>Let's build your plan</h2><p class="sub">Answer a few quick questions and Adonis builds a 4-week plan around your goal, schedule, equipment and anything you need to work around.</p>
-    <button class="primary" id="build" style="background:var(--protein);color:#fff">Build my plan</button>
-    <p class="sub" style="margin-top:14px">Moving from another phone? Tap the person icon at the top and choose Restore from backup.</p>`;
+  if(!S.plan) return `<h2>Let's build your plan</h2><p class="sub">Answer a few quick questions and Meritum builds a 4-week plan around your goal, schedule, equipment and anything you need to work around.</p>
+    <button class="primary" id="build" style="background:var(--gold-btn);color:#1E1E22">Build my plan</button>
+    ${Cloud.user?"":`<p class="sub" style="margin-top:14px">Moving from another phone? Tap the person icon at the top and choose Restore from backup.</p>`}`;
   const p = progInfo(cur), D = day(cur);
   if(p.before) return planCard()+`<h2>Not started yet</h2><p class="sub">Your program starts ${esc(parse(S.settings.start).toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"}))}. Change the start date on the Body tab.</p>`;
   const P = dayDef(p.dn);
@@ -1034,10 +1121,11 @@ function renderTrain(){
       <div class="chips" id="recov">${RECOVERY.map(r=>`<button class="chip" data-rec="${esc(r)}" aria-pressed="${D.recovery.includes(r)}">${esc(r)}</button>`).join("")}</div>`+tripsCard()+sickLink();
   }
   let n = 0;
-  const cards = P.ex.map((e,ei)=>{
+  const cardList = P.ex.map((e,ei)=>{
     if(e.type==="cardio" || e.type==="circuit"){ n++; return specialCard(e, ei, D, p.week, n); }
-    if(e.pair!=="b" && !(e.tag && e.tag.endsWith("b"))) n++;
-    const num_ = e.tag || (String(n) + (e.pair||""));
+    const role = ssRole(P.ex, e);
+    if(role!=="b") n++;
+    const num_ = e.tag || (String(n) + role);
     const name = shown(e, D);
     const R = rx(e, p.week, cur);
     const sets = D.lifts[name] || [];
@@ -1050,7 +1138,7 @@ function renderTrain(){
     const cue = CO ? CO.cues(name) : "";
     const swapped = name !== e.n, travel = isTravelSwap(e, D);
     const noFit = travel && !travelFor(cur)[e.n] ? "Nothing on this trip's equipment list matches. Add a set to another exercise, or skip this one" : "";
-    const noteTxt = noFit || (swapped ? ((E && E.PF_NOTES[name]) || "") : (e.note || ""));
+    const noteTxt = noFit || (swapped ? ((E && E.PF_NOTES[name]) || "") : (e.note || "").split(". ").filter(t=>!/^Superset with /.test(t)).join(". "));
     const note = [esc(noteTxt), hint].filter(Boolean).join(". ");
     const bw = isBW(name, e);
     const lib = E && E.BY_NAME[name];
@@ -1081,18 +1169,20 @@ function renderTrain(){
       else if(swapped) bits.push(`<button data-swap="${esc(e.n)}" data-to="${esc(e.n)}">Undo</button><span class="was">Swapped from ${esc(e.n)}</span>`);
       if(bits.length) sw = `<div class="swaps">${bits.join("")}</div>`;
     }
-    return `<section class="ex${(e.tag||e.pair)?" linked":""}">
+    return `<section class="ex${role?" linked ss-"+role:""}">
       <div class="exhead"><span class="exnum">${esc(num_)}</span><span class="exname">${esc(name)}</span>${simple?"":`<span class="tagpill">${R.s} × ${esc(e.amrap&&!swapped?"max":R.r)}</span>`}</div>
       ${note?`<div class="exnote">${note}</div>`:""}
       ${cue||hasDemo(name)?`<details class="cue"><summary>How to do it</summary><div class="fdemo" data-demo="${esc(name)}" hidden></div>${cue?`<ul>${cue.split(" · ").map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}</details>`:""}
       <div class="sets">${rows}</div>${sw}</section>`;
-  }).join("");
+  });
+  const cards = groupSupersets(P, cardList, D, p.week);
   const restTxt = S.plan && S.plan.mode==="recovery" ? "Go slowly and rest whenever you need." : "Dark grey numbers are filled in for you: tap ✓ to log them as-is, or type what you actually did.";
   const liftCount = P.ex.filter(x=>x.type!=="cardio" && x.type!=="circuit").length;
   const anyDone = Object.values(D.lifts).some(ss=>ss.some(x=>x.done));
   return `${recapCard()}${planLine(p)}${trainCrossCards(p)}${planNotes()}${lifeBanner(cur)}<p class="sub">${esc(weekNote(p.week).replace(/([^.!?])$/,"$1."))} ${restTxt}</p>
     <div id="lifts">${cards}</div>
-    <button class="primary${D.complete?" ok":""}" id="complete">${D.complete?"Workout finished ✓":"Finish workout"}</button>${tripsCard()}${sickLink()}`;
+    ${D.startedAt && !D.complete ? `<p class="wclock">Workout time <b data-wclock>${wclockTxt(D)}</b></p>` : ""}
+    <button class="primary ${D.complete?"earned":"shine"}" id="complete">${D.complete?`Workout finished ✓${D.dur!=null?` · ${wclockTxt(D)}`:""}`:"Finish workout"}</button>${tripsCard()}${sickLink()}`;
 }
 
 /* ---------- eat ---------- */
@@ -1171,7 +1261,10 @@ function eatMessages(r){
     const startedAgo = n.started ? N.daysBetween(todayStr(), n.started) : 99;
     if(!snoozed && startedAgo >= 14){
       const sug = N.trendCheck(weights(), r.goal, r.pace, todayStr(), r.weight);
-      if(sug){
+      if(sug && !hasPremium()){
+        if(!seen["premium-checkin"]) out.push(`<div class="msg"><p>${esc(sug.why)}: ${sug.change>0?"+":""}${sug.change} lb this week. With Premium, your calories adjust each week from your weigh-ins so you stay on pace.</p><div class="acts"><button class="linkbtn go" data-premium="checkin">See Premium</button><button class="linkbtn" data-seen="premium-checkin">Not now</button></div></div>`);
+      }
+      else if(sug){
         out.push(`<div class="msg adj"><p>${esc(sug.why)}: ${sug.change>0?"+":""}${sug.change} lb this week${r.goal!=="maintain"?` against a goal of ${sug.target>0?"+":""}${sug.target} lb`:""}. ${sug.adj<0?"Lower":"Raise"} your daily calories by ${Math.abs(sug.adj)}?</p><div class="acts"><button class="linkbtn go" data-act="adj-yes" data-adj="${sug.adj}">Yes, update</button><button class="linkbtn" data-act="adj-no">Not now</button></div></div>`);
       }
     }
@@ -1200,13 +1293,13 @@ function renderEat(){
       <div class="k" style="margin-top:6px">Protein ${T.protein} g · Carbs ${T.carbs} g · Fat ${T.fat} g</div>
       ${coachActs?`<div class="acts">${coachActs}</div>`:""}</div>`;
   } else if(!S.nutri){
-    top = `<h2>Let's set up your nutrition</h2><p class="sub">A few quick questions and Adonis sets your daily calories, protein, carbs and fat. It updates itself as your weight and training change.</p>
-      <button class="primary" data-act="nutri-edit" style="background:var(--protein);color:#fff">Set up my nutrition</button>${ct?`<div class="nsum">${coachRow}<div class="acts">${coachActs}</div></div>`:""}`;
+    top = `<h2>Let's set up your nutrition</h2><p class="sub">A few quick questions and Meritum sets your daily calories, protein, carbs and fat. It updates itself as your weight and training change.</p>
+      <button class="primary" data-act="nutri-edit" style="background:var(--gold-btn);color:#1E1E22">Set up my nutrition</button>${ct?`<div class="nsum">${coachRow}<div class="acts">${coachActs}</div></div>`:""}`;
   } else {
     const canCut = r.status!=="pregnant" && !(r.cut && !r.cut.done);
     top = `${eatMessages(r)}<div class="nsum">${coachRow}
       <div class="acts" style="margin-top:0">${canCut?`<button class="linkbtn" data-act="start-cut">${r.goal==="cut"?"Set how long to cut":"Start a cut"}</button>`:""}${r.cut && !r.cut.done?`<button class="linkbtn" data-act="cut-end">End cut early</button>`:""}${r.status==="breastfeeding"?`<button class="linkbtn" data-act="bf-stop">Stopped breastfeeding</button>`:""}${coachActs}<button class="linkbtn" data-act="nutri-edit">Edit my answers</button><button class="linkbtn" data-act="nutri-why">How this is calculated</button></div>
-      ${T.coach?`<p class="tip" style="margin:10px 0 0">Adonis's own estimate today: ${(()=>{ const o = targetsOn(cur, true); return `${o.cal.toLocaleString()} cal · ${o.protein} g protein`; })()}. Your coach's numbers are what count toward your goals.</p>`:""}
+      ${T.coach?`<p class="tip" style="margin:10px 0 0">Meritum's own estimate today: ${(()=>{ const o = targetsOn(cur, true); return `${o.cal.toLocaleString()} cal · ${o.protein} g protein`; })()}. Your coach's numbers are what count toward your goals.</p>`:""}
       <div id="why" hidden>${whyBlock(r)}</div></div>`;
   }
   const list = D.food.length ? D.food.map((f,i)=>`
@@ -1354,9 +1447,9 @@ function bfResult(D){
   const sex = bfSex();
   if(how==="tape"){
     const need = [!num(D.waist)&&"waist", !(num(D.neck)||lastField("neck",cur))&&"neck", sex==="female"&&!(num(D.hips)||lastField("hips",cur))&&"hips"].filter(Boolean);
-    return `<span class="tip">${need.length ? `Enter your ${need.join(" and ")} and Adonis works out your body fat.` : "Those numbers don't add up. Double-check your waist and neck."}</span>`;
+    return `<span class="tip">${need.length ? `Enter your ${need.join(" and ")} and Meritum works out your body fat.` : "Those numbers don't add up. Double-check your waist and neck."}</span>`;
   }
-  return `<span class="tip">Enter all three skinfolds in millimeters and Adonis works out your body fat.</span>`;
+  return `<span class="tip">Enter all three skinfolds in millimeters and Meritum works out your body fat.</span>`;
 }
 function bodyFatCard(D){
   const how = bfMethod(), sex = bfSex(), t = todayStr();
@@ -1600,7 +1693,7 @@ function progressView(){
   }
   // strength goals
   const goals = S.sgoals || [];
-  h += `<h2>Strength goals</h2>${goals.length?"":`<p class="sub">Pick a benchmark to chase, like a 225 lb bench, 15 pull-ups or a sub-8 mile. Adonis tracks how close you are and when you'll get there.</p>`}
+  h += `<h2>Strength goals</h2>${goals.length?"":`<p class="sub">Pick a benchmark to chase, like a 225 lb bench, 15 pull-ups or a sub-8 mile. Meritum tracks how close you are and when you'll get there.</p>`}
     ${goals.map(goalCard).join("")}
     <button class="primary" data-sg="add" style="margin-top:4px">Add a strength goal</button>`;
   // goal + program settings
@@ -1618,6 +1711,7 @@ function progressView(){
 }
 // lean mass vs fat mass: body fat % times the weight around that day. Shows whether weight change is muscle or fat.
 function leanMassSection(bf){
+  if(!hasPremium()) return `<h2>Muscle vs fat</h2>${premiumCard("lean", "", "See how much of your weight change is muscle and how much is fat, from your body fat check-ins. Part of Meritum Premium.")}`;
   const ws = weights();
   const pts = bf.map(p=>{ const w = avg7(ws, p.d) ?? (ws.filter(x=>Math.abs(diff(x.d,p.d))<=3).sort((a,b)=>Math.abs(diff(a.d,p.d))-Math.abs(diff(b.d,p.d)))[0]||{}).w;
     return w ? {d:p.d, lean:w*(1-p.v/100), fat:w*p.v/100} : null; }).filter(Boolean);
@@ -1735,13 +1829,88 @@ function testForm(g){
   const f = kind === "run"
     ? `<div class="field wide"><label for="sgt-t">Your time</label><input id="sgt-t" inputmode="text" placeholder="${esc(fmtTime(g.sec))}"><p class="tip">Time yourself over the full ${esc(sgLabel(g))}. A watch or phone app works.</p></div>`
     : kind === "lift"
-    ? `<div class="field" style="grid-column:span 2"><label for="sgt-w">Weight lb</label><input id="sgt-w" inputmode="decimal"></div><div class="field" style="grid-column:span 2"><label for="sgt-r">Reps</label><input id="sgt-r" inputmode="numeric" value="1"></div><p class="tip" style="grid-column:1/-1;margin:0">Your best set. Adonis works out your estimated max from it.</p>`
+    ? `<div class="field" style="grid-column:span 2"><label for="sgt-w">Weight lb</label><input id="sgt-w" inputmode="decimal"></div><div class="field" style="grid-column:span 2"><label for="sgt-r">Reps</label><input id="sgt-r" inputmode="numeric" value="1"></div><p class="tip" style="grid-column:1/-1;margin:0">Your best set. Meritum works out your estimated max from it.</p>`
     : `<div class="field wide"><label for="sgt-r">Reps in one set</label><input id="sgt-r" inputmode="numeric"><p class="tip">One all-out set, full range of motion.</p></div>`;
   const shown = t => kind === "run" ? fmtTime(t.sec) : kind === "lift" ? `${t.w} lb × ${t.r}` : `${t.r} reps`;
   return `<p class="sub">${esc(goalTitle(g))}</p><div class="card"><div class="row">
       <div class="field wide"><label for="sgt-d">Date</label><input id="sgt-d" type="date" value="${esc(todayStr())}" max="${esc(todayStr())}"></div>${f}
     </div><div class="err" id="sgerr" role="alert"></div><button class="primary" data-sg="savetest" data-id="${esc(g.id)}">Save test</button></div>
     ${list.length ? `<h3 class="ch" style="margin-top:18px">Past tests</h3><div class="card"><ul class="log">${list.map(t=>`<li><span>${esc(sd(t.d))}</span><span>${esc(shown(t))} <button class="xbtn" data-sgtdel="${esc(g.id)}|${esc(t.id)}" aria-label="Remove test from ${esc(sd(t.d))}">✕</button></span></li>`).join("")}</ul></div>` : ""}`;
+}
+
+/* ----- records ----- */
+function liftRecords(from){
+  const out = {};
+  Object.keys(S.days).sort().forEach(k=>{
+    if(from && k < from) return;
+    Object.entries(S.days[k].lifts||{}).forEach(([n,sets])=>sets.forEach(s=>{
+      const w = num(s.w), r = Math.floor(num(s.r)); if(r <= 0) return;
+      const R = out[n] = out[n] || {n, e:0, reps:{}, maxReps:0, dates:[]};
+      if(w > 0){
+        const e = CO.e1rm(w, r); if(e > R.e){ R.e = e; R.eSet = {w, r, d:k}; R.dates.push(k); }
+        [1,3,5,8,10].forEach(N=>{ if(r >= N && (!R.reps[N] || w > R.reps[N].w)){ R.reps[N] = {w, d:k}; R.dates.push(k); } });
+      } else if(r > R.maxReps){ R.maxReps = r; R.mrD = k; R.dates.push(k); }
+    }));
+  });
+  return Object.values(out).map(R=>({...R, d: R.dates.sort().pop()})).sort((a,b)=>b.d.localeCompare(a.d) || b.e - a.e);
+}
+function paceFmt(minPer){ const m = Math.floor(minPer), s = Math.round((minPer-m)*60); return s===60 ? `${m+1}:00` : `${m}:${pad(s)}`; }
+const PACE = {mi:{div:1, lbl:"per mile"}, m:{div:500, lbl:"per 500 m"}, yd:{div:100, lbl:"per 100 yd"}};
+function cardioRecords(from){
+  const mods = {}, circ = {};
+  Object.keys(S.days).sort().forEach(k=>{
+    if(from && k < from) return;
+    Object.entries(S.days[k].cardio||{}).forEach(([key,c])=>{
+      if(!c.done) return;
+      const m = cardioMeta(k, key, c);
+      if(m.type==="circuit"){
+        const sc = num(c.score); if(!sc || !m.fmt || !(m.score==="time" || m.score==="rounds")) return;
+        const cur_ = circ[m.fmt]; if(!cur_ || (m.score==="time" ? sc < cur_.v : sc > cur_.v)) circ[m.fmt] = {v:sc, d:k, st:m.score};
+        return;
+      }
+      const id = m.mod || m.name, R = mods[id] = mods[id] || {label: MOD_LABEL[m.mod] || m.name, unit:m.unit};
+      const min = num(c.min), dist = num(c.dist);
+      if(min > 0 && (!R.long || min > R.long.v)) R.long = {v:min, d:k};
+      if(dist > 0 && (!R.far || dist > R.far.v)) R.far = {v:dist, d:k};
+      if(min > 0 && dist > 0 && PACE[m.unit]){ const p = min / (dist / PACE[m.unit].div); if(!R.fast || p < R.fast.v) R.fast = {v:p, d:k}; }
+    });
+  });
+  return {mods: Object.values(mods), circ: Object.entries(circ).map(([f,v])=>({f, ...v}))};
+}
+function recordsView(){
+  const t = todayStr(), preg = isPregnant(), pf = S.profile || {};
+  const babyOk = pf.babyFrom && diff(t, pf.babyFrom) < 730;
+  if(!babyOk) recScope = "all"; else if(!recScope) recScope = "baby";
+  const from = recScope==="baby" ? pf.babyFrom : "";
+  let h = "";
+  if(preg) h += `<div class="msg"><p>New-record alerts are paused while you're pregnant. Lifting strong and steady is the goal right now, not new highs. Your past records are saved below.</p></div>`;
+  if(babyOk) h += `<div class="chips" style="margin:14px 0 4px"><button class="chip" data-recscope="baby" aria-pressed="${recScope==="baby"}">Since baby</button><button class="chip" data-recscope="all" aria-pressed="${recScope==="all"}">All time</button></div>
+    ${recScope==="baby"?`<p class="tip">Records since ${esc(sd(pf.babyFrom))}. Your body has done something huge. These are your new starting points.</p>`:""}`;
+  const lifts = liftRecords(from), cr = cardioRecords(from);
+  if(!preg && recScope!=="baby"){
+    const recent = prsBetween(addDays(t,-30), t);
+    if(recent.length) h += `<h2>New in the last 30 days</h2><div class="card"><ul class="prs">${recent.slice(0,5).map(x=>`<li><span>${esc(x.name)}</span><span>${esc(x.w)} lb × ${esc(x.r)}</span><span class="d">${esc(sd(x.d))}</span></li>`).join("")}</ul>${recent.length>5?`<p class="tip" style="margin:6px 0 0">Plus ${recent.length-5} more this month.</p>`:""}</div>`;
+  }
+  if(!lifts.length && !cr.mods.length && !cr.circ.length)
+    return h + `<div class="card" style="margin-top:14px"><p class="empty">${recScope==="baby"?"No records since baby yet. Your first workouts set the bar.":"Your records fill in automatically as you log workouts on the Train tab."}</p></div>`;
+  if(lifts.length){
+    h += `<h2>Lifts</h2><p class="sub">Estimated max for each lift. Tap one to see your rep records: the heaviest weight you've lifted for at least that many reps.</p>`;
+    h += `<div class="card reclist">` + lifts.map(R=> R.e > 0 ? `<details class="rec"><summary><span class="rn">${esc(R.n)}</span><span class="rv">${Math.round(R.e)} lb</span></summary>
+        <div class="rbig">Est. max from ${esc(R.eSet.w)} × ${esc(R.eSet.r)} on ${esc(sd(R.eSet.d))}</div>
+        <div class="rreps">${[1,3,5,8,10].map(N=>`<span><small>${N} rep${N>1?"s":""}</small><b>${R.reps[N]?esc(R.reps[N].w):"—"}</b></span>`).join("")}</div>
+        ${R.maxReps?`<p class="tip" style="margin:8px 0 0">Bodyweight: ${R.maxReps} reps in one set</p>`:""}</details>`
+      : `<details class="rec"><summary><span class="rn">${esc(R.n)}</span><span class="rv">${R.maxReps} reps</span></summary><div class="rbig">Most reps in one set, on ${esc(sd(R.mrD))}</div></details>`).join("") + `</div>`;
+  }
+  if(cr.mods.length){
+    h += `<h2>Cardio</h2>` + cr.mods.map(R=>`<div class="card rec"><div class="rh"><b>${esc(R.label)}</b></div><ul class="log">
+      ${R.far?`<li><span>Longest distance</span><span>${esc(r1(R.far.v))} ${esc(UNIT_NAME[R.unit]||"")} · ${esc(sd(R.far.d))}</span></li>`:""}
+      ${R.long?`<li><span>Longest session</span><span>${esc(r1(R.long.v))} min · ${esc(sd(R.long.d))}</span></li>`:""}
+      ${R.fast?`<li><span>Fastest pace</span><span>${esc(paceFmt(R.fast.v))} ${esc(PACE[R.unit].lbl)} · ${esc(sd(R.fast.d))}</span></li>`:""}</ul></div>`).join("");
+  }
+  if(cr.circ.length){
+    h += `<h2>Conditioning</h2><div class="card"><ul class="log">${cr.circ.map(c=>`<li><span>${esc(c.f)}</span><span>${c.st==="time"?`${esc(c.v)} min`:`${esc(c.v)} rounds`} · ${esc(sd(c.d))}</span></li>`).join("")}</ul></div>`;
+  }
+  return h;
 }
 
 /* ----- body tab events ----- */
@@ -1802,15 +1971,26 @@ function toggleSet(D, name, orig, i, sw){
     const mine = CO.e1rm(num(s.w), num(s.r));
     if(!isPregnant() && prev > 0 && mine > prev && mine > today){ D.lifts[name].forEach(x=>delete x.pr); s.pr = true; celebrate(`New record: ${name}, ${s.w} lb × ${s.r}`, true); }
     const lib = E && E.BY_NAME[name];
-    if(!(lib && lib.p==="pfwarm")) startRest(CO.restFor(name, S.plan && S.plan.answers ? S.plan.answers.goal : "muscle", S.plan ? S.plan.mode : "normal"));
+    const goal = S.plan && S.plan.answers ? S.plan.answers.goal : "muscle", mode = S.plan ? S.plan.mode : "normal";
+    // superset: no rest between the two exercises, then one rest (the longer of the two) after the second
+    const mate = ex && ssPartner(P.ex, ex), mateName = mate && shown(mate, D);
+    const mateSets = mate ? (D.lifts[mateName] || []).slice(0, rx(mate, pi.week, cur).s) : [];
+    const mineDone = mate ? D.lifts[name].slice(0, rx(ex, pi.week, cur).s).filter(x=>x.done).length : 0;
+    if(mate && ssRole(P.ex, ex)==="a" && mateSets.some(x=>!x.done) && mineDone > mateSets.filter(x=>x.done).length){ REST = null; drawRest(); showToast(`Superset: straight to ${mateName}`); }
+    else if(mate) startRest(Math.max(CO.restFor(name, goal, mode), CO.restFor(mateName, goal, mode)));
+    else if(!(lib && lib.p==="pfwarm")) startRest(CO.restFor(name, goal, mode));
   } else { delete s.pr; }
 }
 function toggleComplete(D){
-  D.complete=!D.complete; saveDay(cur); render();
+  D.complete=!D.complete;
+  if(D.complete && D.startedAt && D.dur==null) D.dur = Date.now() - D.startedAt;   // freeze the workout clock
+  if(!D.complete) delete D.dur;                                                   // un-finished: clock picks back up
+  saveDay(cur); render();
   if(D.complete && cur===todayStr() && firstTime(cur,"workout")){ const st = weekStats(weekStartOf(cur)); celebrate(`Workout done. That's ${st.done}${st.planned?` of ${st.planned}`:""} this week.`, true); }
 }
 function render(){
   TRAVEL = {};
+  checkLegacy();
   renderHeader();
   document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected", b.dataset.tab===tab));
   $("#main").innerHTML = backupBanner() + (tab==="today" ? renderToday() : tab==="train" ? renderTrain() : tab==="eat" ? renderEat() : renderBody());
@@ -1887,7 +2067,7 @@ const TQ = [
     : [["muscle","Build muscle"],["fatloss","Lose fat and keep muscle"],["strength","Get stronger"],["general","General fitness"]]},
   {k:"experience", t:a=> a.track==="cardio" ? "How fit are you right now?" : a.track==="functional" ? "How experienced are you with training?" : "How long have you been lifting consistently?",
     opts:a=> a.track==="cardio" ? [["1","Just getting started"],["2","I work out a few times a week"],["3","I train hard most weeks"]] : [["1","Under 6 months"],["2","6 months to 2 years"],["3","2+ years"]]},
-  {k:"cardio", multi:true, only:a=>a.track==="cardio" || a.track==="hybrid", t:"What cardio do you like?", sub:"Pick everything you'd do. Adonis mixes them up.",
+  {k:"cardio", multi:true, only:a=>a.track==="cardio" || a.track==="hybrid", t:"What cardio do you like?", sub:"Pick everything you'd do. Meritum mixes them up.",
     opts:[["run","Running"],["bike","Cycling or spin bike"],["row","Rowing"],["swim","Swimming"],["walk","Walking or hiking"],["elliptical","Elliptical or stair climber"]]},
   {k:"days", t:"How many days a week can you train?", opts:[["2","2 days"],["3","3 days"],["4","4 days"],["5","5 days"],["6","6 days"]]},
   {k:"time", t:"How long is each workout?", opts:[["30","30 minutes"],["45","45 minutes"],["60","60 minutes"],["75","75+ minutes"]]},
@@ -1896,7 +2076,7 @@ const TQ = [
     opts:[["bb","Barbell and rack"],["db_light","Dumbbells (light set)"],["db_full","Dumbbells (full set)"],["bench","Bench"],["cab","Cables or machines"],["pu","Pull-up bar"],["band","Resistance bands"],["mb","Medicine ball or slam ball"],["kb","Kettlebells"],["none","None (bodyweight only)"]]},
   {k:"around", multi:true, t:"Anything we should plan around?", sub:"Check all that apply.", none:"none", excl:[["pregnant","postpartum"]],
     opts:[["shoulders","Shoulders"],["lowback","Lower back"],["knees","Knees"],["wrists","Elbows or wrists"],["pelvic","Pelvic floor or bladder leaks","Adds a pelvic floor warm-up and skips jumping"],["pregnant","Pregnant"],["postpartum","Postpartum"],["none","None"]]},
-  {k:"dueDate", type:"fields", only:a=>(a.around||[]).includes("pregnant"), t:"When is your due date?", sub:"Adonis uses it to keep your workouts and nutrition right for each stage, automatically.",
+  {k:"dueDate", type:"fields", only:a=>(a.around||[]).includes("pregnant"), t:"When is your due date?", sub:"Meritum uses it to keep your workouts and nutrition right for each stage, automatically.",
     fields:[{k:"dueDate", label:"Due date", type:"date", wide:true}],
     check:a=>{ if(!a.dueDate) return "Enter your due date."; const d=N.daysBetween(a.dueDate, todayStr()); if(d<-21||d>290) return "That date doesn't look right. Check the year."; return ""; }},
   {k:"prePreg", only:a=>(a.around||[]).includes("pregnant"), t:"Before pregnancy, how hard were you training?", sub:"Your plan matches the intensity you're used to. Every exercise has an Easier option.", opts:[["1","Not much"],["2","A few times a week, moderate"],["3","Hard, most days"]]},
@@ -1912,7 +2092,7 @@ const NQ = [
     check:a=>{ if(!(+a.age>=14 && +a.age<=90)) return "Enter an age between 14 and 90.";
       if(!(+a.weight>=70 && +a.weight<=600)) return "Enter your weight in pounds.";
       const h=(+a.hFt||0)*12+(+a.hIn||0); if(!(h>=48 && h<=90)) return "Enter your height in feet and inches."; return ""; }},
-  {k:"status", only:a=>a.sex==="female", t:"Are you pregnant or breastfeeding?", sub:"Adonis adjusts your calories automatically for either one.", opts:[["none","Neither"],["pregnant","Pregnant"],["breastfeeding","Breastfeeding"]]},
+  {k:"status", only:a=>a.sex==="female", t:"Are you pregnant or breastfeeding?", sub:"Meritum adjusts your calories automatically for either one.", opts:[["none","Neither"],["pregnant","Pregnant"],["breastfeeding","Breastfeeding"]]},
   {k:"dueDate", type:"fields", only:a=>a.sex==="female" && a.status==="pregnant", t:"When is your due date?", fields:[{k:"dueDate", label:"Due date", type:"date", wide:true}],
     check:a=>{ if(!a.dueDate) return "Enter your due date."; const d=N.daysBetween(a.dueDate, todayStr()); if(d<-21||d>290) return "That date doesn't look right. Check the year."; return ""; }},
   {k:"babyMonths", only:a=>a.sex==="female" && a.status==="breastfeeding", t:"How old is your baby?", opts:[["2","Under 6 months"],["8","6 months or older"]]},
@@ -1933,7 +2113,7 @@ const NQ = [
     sub:"",
     subf:a=> a.goal==="cut" ? "Faster isn't always better. A steady pace keeps more muscle and energy." : "Muscle can only grow so fast. Gaining faster than that mostly adds fat, so slower is leaner.",
     opts:a=> a.goal==="cut" ? cutPaceOpts(+a.weight, a.sex==="female" && a.status==="breastfeeding") : bulkPaceOpts(+a.weight)},
-  {k:"carbs", only:()=>!!S.plan, t:"Carbs every day, or more on training days?", opts:[["same","Same every day"],["cycle","More on training days","Less on rest days, same weekly total"]]},
+  {k:"carbs", only:()=>!!S.plan, t:"Carbs every day, or more on training days?", opts:()=>[["same","Same every day"],["cycle", hasPremium()?"More on training days":"More on training days · Premium", hasPremium()?"Less on rest days, same weekly total":"Less on rest days, same weekly total. Turns on when you have Premium"]]},
 ];
 function lbWk(w, pct){ const v = w ? Math.round(w*pct*4)/4 : 0; return v ? `About ${v} lb a week` : `About ${pct*100}% of your body weight a week`; }
 function cutPaceOpts(w, bf){
@@ -1954,7 +2134,7 @@ let F = null, bi = 0, bview = "q";
 function visibleQ(){ return F.qs.filter(q=>!q.only || q.only(F.a)); }
 const optsOf = q => typeof q.opts === "function" ? q.opts(F.a) : q.opts;
 const fieldsOf = q => typeof q.fields === "function" ? q.fields(F.a) : q.fields;
-function leaveHome(skip){const h=$("#home");if(!h||h.hidden)return;if(skip)h.classList.add("leaving");document.body.classList.remove("on-home");setTimeout(()=>h.hidden=true,skip?300:50)}
+function leaveHome(skip){const h=$("#home");if(!h||h.hidden)return;h.classList.remove("wait");if(skip)h.classList.add("leaving");document.body.classList.remove("on-home");setTimeout(()=>h.hidden=true,skip?300:50)}
 $("#home").addEventListener("click",()=>leaveHome(true));
 $("#home").addEventListener("animationend",e=>{if(e.target.id==="home"&&e.animationName==="sp-out")leaveHome(false)});
 setTimeout(()=>leaveHome(false),6000); // safety net if animations don't run
@@ -2040,7 +2220,7 @@ function openBuilder(prefill){
 }
 function planSummary(el){
   const plan = E.generate({...F.a, start:todayStr()});
-  const days = plan.days.map((d,i)=>`<div class="pday"><b>Day ${i+1}: ${esc(d.name)}</b>${d.rest?`<div class="rest">${d.name==="Rest"?"Rest":"Walk, stretch or easy cardio"}</div>`:`<ol>${d.ex.map(e=>`<li>${esc(e.n)} <span class="sub">${e.type==="cardio"||e.type==="circuit" ? esc(e.wk[0].r) : `${e.wk[0].s} × ${esc(e.wk[0].r)}`}</span></li>`).join("")}</ol>`}</div>`).join("");
+  const days = plan.days.map((d,i)=>`<div class="pday"><b>Day ${i+1}: ${esc(d.name)}</b>${d.rest?`<div class="rest">${d.name==="Rest"?"Rest":"Walk, stretch or easy cardio"}</div>`:`<ol>${d.ex.map(e=>`<li${ssRole(d.ex,e)?` class="ssli ss-${ssRole(d.ex,e)}"`:""}>${esc(e.n)}${ssRole(d.ex,e)==="a"?` <span class="ssmark">Superset</span>`:""} <span class="sub">${e.type==="cardio"||e.type==="circuit" ? esc(e.wk[0].r) : `${e.wk[0].s} × ${esc(e.wk[0].r)}`}</span></li>`).join("")}</ol>`}</div>`).join("");
   sumShell(el, plan.title, "4 weeks. Week 1 is shown; the app adjusts sets, reps and weight each week.",
     `${plan.warning?`<div class="warn"><b>Stop and call your provider</b> ${esc(plan.warning.replace(/^Stop and call your OB or midwife if you notice /,"if you notice "))}</div>`:""}
     ${plan.notes.length?`<div class="card"><ul style="margin:0;padding-left:18px">${plan.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`:""}${days}`, "Start today");
@@ -2071,7 +2251,7 @@ const OV_CELL = {"Easy cardio + strength":"Easy + lift", "Tempo + strength":"Tem
 const OV_SHORT = n => OV_CELL[n] || n.replace(/^Full body /, "Full ").replace(/ recovery$/i, "");
 function ovSplitLine(title){
   const t = String(title).replace(/,\s*\d+ days?$/i, "").replace(/^Full body/i, "full body"), lc = t.charAt(0).toLowerCase() + t.slice(1);
-  return `Adonis built ${/^[aeiou]/i.test(lc) ? "an" : "a"} ${lc} plan around that`;
+  return `Meritum built ${/^[aeiou]/i.test(lc) ? "an" : "a"} ${lc} plan around that`;
 }
 function ovList(arr){ return arr.length < 2 ? arr.join("") : arr.slice(0,-1).join(", ") + " and " + arr[arr.length-1]; }
 function ovWeekTag(note, w){
@@ -2138,14 +2318,14 @@ function overviewHTML(fresh){
   const seen = new Set();
   const dayCards = train.filter(d=>{ if(seen.has(d.name)) return false; seen.add(d.name); return true; }).map(d=>{
     const ex = (d.ex||[]).filter(e=>e.n!=="Pelvic Floor Warm-Up");
-    return `<details class="card ov-day"><summary><b>${esc(d.name)}</b><span>${ex.length} exercise${ex.length===1?"":"s"}</span></summary><ol>${(d.ex||[]).map(e=>`<li>${esc(e.n)} <span class="sub">${e.type==="cardio"||e.type==="circuit" ? esc(e.wk[0].r) : `${e.wk[0].s} × ${esc(e.wk[0].r)}`}</span></li>`).join("")}</ol></details>`;
+    return `<details class="card ov-day"><summary><b>${esc(d.name)}</b><span>${ex.length} exercise${ex.length===1?"":"s"}</span></summary><ol>${(d.ex||[]).map(e=>`<li${ssRole(d.ex,e)?` class="ssli ss-${ssRole(d.ex,e)}"`:""}>${esc(e.n)}${ssRole(d.ex,e)==="a"?` <span class="ssmark">Superset</span>`:""} <span class="sub">${e.type==="cardio"||e.type==="circuit" ? esc(e.wk[0].r) : `${e.wk[0].s} × ${esc(e.wk[0].r)}`}</span></li>`).join("")}</ol></details>`;
   }).join("");
 
   const workouts = nTrain * 4;
   return `<div class="ov-hero"><div class="k">${fresh ? "Built for you" : "Your current block"}</div><h3>${esc(P.title)}</h3><div class="when">${esc(fmt(start,{month:"long",day:"numeric"}))} to ${esc(fmt(end,{month:"long",day:"numeric"}))}</div>
       <div class="ov-nums"><div><b>${nTrain}</b><span>days a week</span></div><div><b>${mins||"—"}</b><span>minutes each</span></div><div><b>${workouts}</b><span>workouts total</span></div></div></div>
     ${P.warning?`<div class="warn"><b>Stop and call your provider</b> ${esc(P.warning.replace(/^Stop and call your OB or midwife if you notice /,"if you notice "))}</div>`:""}
-    <h2>What Adonis built</h2><div class="card ov-write">${paras.map(x=>`<p>${esc(x)}</p>`).join("")}</div>
+    <h2>What Meritum built</h2><div class="card ov-write">${paras.map(x=>`<p>${esc(x)}</p>`).join("")}</div>
     ${P.notes && P.notes.length?`<div class="card"><ul style="margin:0;padding-left:18px">${P.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`:""}
     <h2>Your 4 weeks</h2><p class="sub">Tap any day to jump to it.</p>
     <div class="ov-cal" role="group" aria-label="4-week calendar"><div></div>${heads}${rows}</div>
@@ -2197,7 +2377,7 @@ function nutriAnswersToInputs(a){
     babyMonths: +a.babyMonths||0, goal: female && a.status==="pregnant" ? "maintain" : a.goal};
 }
 function nutriSummary(el){
-  const p = nutriAnswersToInputs(F.a);
+  const p = premiumCarbs(nutriAnswersToInputs(F.a));
   const b = latestBody();
   const r = N.compute(p, {today:todayStr(), trainingDays: S.plan ? trainingDaysPerWeek() : (+F.a.workDays||0), bf:p.bfMode==="tape"?null:b.bf, adj:0});
   const carbs = r.cycle ? `${r.carbsTrain} g training days · ${r.carbsRest} g rest days` : `${r.carbs} g`;
@@ -2238,7 +2418,7 @@ function cutSummary(el){
   const end = parse(addDays(todayStr(), cut.weeks*7)).toLocaleDateString(undefined,{month:"long",day:"numeric"});
   sumShell(el, `${r.cal.toLocaleString()} calories a day`, `${cut.weeks}-week cut, ending ${end}`,
     `<div class="card"><dl class="kv"><dt>Protein</dt><dd>${r.protein} g</dd><dt>Carbs</dt><dd>${r.carbs} g</dd><dt>Fat</dt><dd>${r.fat} g</dd><dt>Planned loss</dt><dd>about ${Math.abs(Math.round(r.delta/500*10)/10)} lb a week</dd></dl></div>
-    <p class="sub">Keep lifting heavy during the cut. It tells your body to hold on to muscle. Adonis checks your weekly trend and suggests changes if you're losing too fast or too slow.</p>
+    <p class="sub">Keep lifting heavy during the cut. It tells your body to hold on to muscle. Meritum checks your weekly trend and suggests changes if you're losing too fast or too slow.</p>
     ${r.notes.length?`<div class="card"><ul style="margin:0;padding-left:18px">${r.notes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}`, "Start my cut");
 }
 function startCut(){
@@ -2300,6 +2480,9 @@ function ensureWeek(){
 function weekDayIndex(d){ const mp = S.mealplan; if(!mp || !mp.week) return -1; const i = diff(d, mp.week.start); return i>=0 && i<7 ? i : -1; }
 function mealSection(D, T){
   if(!S.nutri) return "";
+  if(!hasPremium()) return premiumCard("meals", S.mealplan ? "Your meal plan is saved" : "Meal plan", S.mealplan
+    ? "Premium brings back your week of meals, the grocery list and prep days, right where you left them."
+    : "Get a week of real meals sized to your targets, with a grocery list and prep days. Part of Meritum Premium.");
   if(!S.mealplan) return `<div class="nsum" style="margin-top:6px"><div class="k">Meal plan</div><p style="margin:6px 0 0">Get a week of real meals sized to your targets, with a grocery list.</p><div class="acts"><button class="linkbtn go" data-act="meals-setup">Build my meal plan</button></div></div>`;
   ensureWeek();
   const di = weekDayIndex(cur);
@@ -2401,6 +2584,7 @@ function startMeals(){
 document.addEventListener("click", e=>{
   const t = e.target.closest("button"); if(!t) return;
   const act = t.dataset.act; if(!act || !act.startsWith("meal")) return;
+  if(!hasPremium() && act!=="meal-premium"){ openPaywall("meals"); return; }
   if(act==="meals-setup"){ openMealSetup(); return; }
   if(act==="meals-new"){ S.mealplan.week = MP.planWeek({...mealPrefs(), targets: targetsOn(todayStr())}, todayStr()); S.mealplan.got = {}; cacheLocal(); cur = todayStr(); render(); setStatus("Fresh week of meals"); return; }
   if(act==="meals-grocery"){ openSheet("Grocery list", groceryHTML()); return; }
@@ -2466,13 +2650,13 @@ function tripsCard(){
   const t = todayStr(), list = (S.trips||[]).filter(x=>x.to >= t).sort((a,b)=>a.from<b.from?-1:1);
   return `<div class="tcard trips"><div class="th"><b>Trips</b></div>
     ${list.length ? `<ul class="log">${list.map(x=>`<li><span><b>${esc(x.place||"Trip")}</b> · ${esc(sd(x.from))}${x.to!==x.from?` – ${esc(sd(x.to))}`:""}<br><small>${esc(tripGear(x))}</small></span><button class="linkbtn" data-trip="edit" data-id="${esc(x.id)}">Edit</button></li>`).join("")}</ul>`
-      : `<p>Traveling soon? Add your trip and Adonis swaps exercises to fit the equipment you'll have there.</p>`}
+      : `<p>Traveling soon? Add your trip and Meritum swaps exercises to fit the equipment you'll have there.</p>`}
     <button class="linkbtn go" data-trip="add">Add a trip</button></div>`;
 }
 function tripForm(t){
   t = t || {picks:[]};
   const saved = LF.places(S.trips).filter(p=>!t.id || p.place.toLowerCase() !== String(t.place||"").trim().toLowerCase());
-  return `<p class="sub">Adonis swaps any exercise that needs equipment you won't have for the closest one you can do.</p>
+  return `<p class="sub">Meritum swaps any exercise that needs equipment you won't have for the closest one you can do.</p>
     <div class="card"><div class="row">
       <div class="field wide"><label for="trip-place">Where</label><input id="trip-place" maxlength="60" placeholder="e.g. Denver, the in-laws' house" value="${esc(t.place||"")}"></div>
       <div class="field" style="grid-column:span 2"><label for="trip-from">From</label><input id="trip-from" type="date" value="${esc(t.from||"")}"></div>
@@ -2640,7 +2824,7 @@ function heroToday(){
   const dn = parse(cur).toLocaleDateString(undefined,{weekday:"long", month:"short", day:"numeric"});
   const head = !S.plan ? "Let's get rolling" : p.before ? "Almost go time" : sickOn(cur)==="rest" ? "Sick day" : P.rest ? (P.name==="Rest" ? "Rest day" : "Recovery day") : `${P.name} day`;
   const tag = sickOn(cur)==="rest" ? "Rest is part of the plan." : TAGLINES[(diff(cur, "2026-01-01") % TAGLINES.length + TAGLINES.length) % TAGLINES.length];
-  const kick = !S.plan ? "Welcome to Adonis" : p.before ? "Starting soon" : `Week ${p.week} of 4${isToday?"":` · ${dn}`}`;
+  const kick = !S.plan ? "Welcome to Meritum" : p.before ? "Starting soon" : `Week ${p.week} of 4${isToday?"":` · ${dn}`}`;
   return `<span class="hk">${esc(kick)}</span><div class="hh">${esc(head)}</div><p class="hs">${esc(tag)}</p>`;
 }
 function heroTrain(){
@@ -2653,7 +2837,7 @@ function heroTrain(){
   const lifts = P.ex.filter(x=>x.type!=="cardio" && x.type!=="circuit");
   const sets = lifts.reduce((a,e)=>a+rx(e,p.week,cur).s,0);
   const done = Object.values(D.lifts||{}).reduce((a,ss)=>a+ss.filter(x=>x.done).length,0);
-  const btn = D.complete ? `<p class="hs">Workout finished ✓</p>` : lifts.length ? `<button class="primary start" id="focusgo">${done?"Resume workout":"Start workout"}</button>` : "";
+  const btn = D.complete ? `<p class="hs">Workout finished ✓${D.dur!=null?` in ${wclockTxt(D)}`:""}</p>` : lifts.length ? `<button class="primary start" id="focusgo">${done?"Resume workout":"Start workout"}</button>` : "";
   return `<span class="hk">${esc(kick)}</span><div class="hh">${esc(P.name)}</div>
     <div class="hstats"><div><b>${P.ex.length}</b><span>exercises</span></div><div><b>${sets}</b><span>sets</span></div><div><b>${done}</b><span>sets done</span></div></div>${btn}`;
 }
@@ -2696,7 +2880,7 @@ function renderToday(){
   if(COACHING && COACHING.note && COACHING.note.text) h += `<div class="tcard coachnote"><div class="th"><b>From ${esc(COACHING.coachName)}</b>${COACHING.note.t?`<span>${esc(ago(COACHING.note.t))}</span>`:""}</div><p>${esc(COACHING.note.text)}</p></div>`;
 
   // workout
-  if(!S.plan) h += `<div class="tcard"><div class="th"><b>Your training plan</b></div><p>Answer a few quick questions and Adonis builds a 4-week plan around your goal, schedule and equipment.</p><button class="primary" id="build" style="background:var(--protein);color:#fff">Build my plan</button></div>`;
+  if(!S.plan) h += `<div class="tcard"><div class="th"><b>Your training plan</b></div><p>Answer a few quick questions and Meritum builds a 4-week plan around your goal, schedule and equipment.</p><button class="primary" id="build" style="background:var(--gold-btn);color:#1E1E22">Build my plan</button></div>`;
   else if(p.before) h += `<div class="tcard"><div class="th"><b>Training</b></div><p>Your program starts ${esc(parse(S.settings.start).toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"}))}.</p></div>`;
   else if(sickOn(cur)==="rest") h += sickCard(cur);
   else if(P.rest){
@@ -2705,7 +2889,7 @@ function renderToday(){
   } else {
     const L = focusList(), total = L.reduce((a,x)=>a+x.R.s,0), done = L.reduce((a,x)=>a+D.lifts[x.name].slice(0,x.R.s).filter(s=>s.done).length,0);
     const others = P.ex.length - L.length, prs = Object.values(D.lifts).reduce((a,ss)=>a+ss.filter(s=>s.pr).length,0);
-    const status = D.complete ? `Finished ✓${prs?` · ${prs} new record${prs>1?"s":""}`:""}` : done ? `${done} of ${total} sets done` : `${L.length} exercises · ${total} sets${others?` + ${others} more`:""}`;
+    const status = D.complete ? `Finished ✓${D.dur!=null?` · ${wclockTxt(D)}`:""}${prs?` · ${prs} new record${prs>1?"s":""}`:""}` : done ? `${done} of ${total} sets done` : `${L.length} exercises · ${total} sets${others?` + ${others} more`:""}`;
     const trip = tripOn(cur), lite = lifeNote(cur);
     h += `<div class="tcard"><div class="th"><b>Workout</b><span>${esc(status)}</span></div>
       <p>${esc(L.slice(0,4).map(x=>x.name).join(", "))}${L.length>4?", and more":""}.</p>
@@ -2768,6 +2952,7 @@ function openFocus(){
   const L = focusList(); if(!L.length) return;
   const D = day(cur), i = L.findIndex(x=>D.lifts[x.name].slice(0,x.R.s).some(s=>!s.done));
   FOCUS = {i: i<0 ? L.length-1 : i};
+  if(!D.complete && !D.startedAt && cur===todayStr()){ D.startedAt = Date.now(); saveDay(cur); }   // workout clock starts on "Start workout"
   $("#focus").hidden = false; document.body.classList.add("focusing"); renderFocus();
 }
 function closeFocus(){ FOCUS = null; $("#focus").hidden = true; document.body.classList.remove("focusing"); render(); }
@@ -2818,19 +3003,21 @@ function renderFocus(){
   el.innerHTML = `<div class="fwrap"><div class="fin">
       <div class="ftop"><button class="iconbtn" data-fclose aria-label="Back to the list">✕</button><svg class="mark-sm" aria-hidden="true"><use href="#adonis-mark"/></svg>
         <div class="fprog" role="progressbar" aria-label="Sets done" aria-valuenow="${done}" aria-valuemin="0" aria-valuemax="${total}"><i style="width:${total?Math.round(done/total*100):0}%"></i></div>
-        <span class="fcount">${FOCUS.i+1} of ${L.length}</span></div>
-      <div class="fkick">${esc(dayDef(progInfo(cur).dn).name)}${e.pair||(e.tag&&/[ab]$/.test(e.tag))?" · Superset":""}</div>
+        ${D.startedAt ? `<span class="ftime" role="timer" aria-label="Workout time">${wclockTxt(D)}</span>` : ""}<span class="fcount">${FOCUS.i+1} of ${L.length}</span></div>
+      <div class="fkick">${esc(dayDef(progInfo(cur).dn).name)}${ssRole(dayDef(progInfo(cur).dn).ex, e)?" · Superset":""}</div>
       <h2 class="fname">${esc(name)}</h2>
       <div class="frow"><span class="tagpill">${R.s} sets × ${esc(amrap?"max":R.r)}</span>${note?`<span class="tip" style="margin:0">${esc(note)}</span>`:""}</div>
       ${sug ? `<p class="fsug">${esc(sug.text)}</p>` : ""}
       <div class="fdemo" data-demo="${esc(name)}" hidden></div>
       ${cue ? `<details class="cue"><summary>Form tips</summary><ul>${cue.split(" · ").map(c=>`<li>${esc(c)}</li>`).join("")}</ul></details>` : ""}
       <div class="fsets">${rows}</div>${doneBox}
-      ${next && !finished ? `<p class="fnext">Next up: <b>${esc(next.name)}</b> · ${next.R.s} × ${esc(next.R.r)}</p>` : ""}
+      ${(()=>{ const P_ = dayDef(progInfo(cur).dn), mate = ssPartner(P_.ex, e), m = mate && L.find(x=>x.e===mate);
+        if(m && !finished) return `<p class="fnext">Superset with <b>${esc(m.name)}</b> · ${ssRole(P_.ex, e)==="a" ? "go straight there after each set" : "rest after each set, then go back"}</p>`;
+        return next && !finished ? `<p class="fnext">Next up: <b>${esc(next.name)}</b> · ${next.R.s} × ${esc(next.R.r)}</p>` : ""; })()}
     </div></div>
     <div class="fnav"><div class="in2">
       <button data-fnav="-1"${FOCUS.i===0?" disabled":""}>‹ Previous</button>
-      ${isLast ? `<button class="${D.complete?"go":"fin2"}" data-ffinish>${D.complete?"Back to the list":"Finish workout"}</button>`
+      ${isLast ? `<button class="${D.complete?"earned":"shine"}" data-ffinish>${D.complete?"Back to the list":"Finish workout"}</button>`
                : `<button class="${finished?"go":""}" data-fnav="1">Next exercise ›</button>`}
     </div></div>`;
   if(typeof fillDemos === "function") fillDemos(el);
@@ -2865,17 +3052,41 @@ $("#focus").addEventListener("click", e=>{
     }
     toggleSet(D, it.name, it.e.n, i, sug && sug.w);
     saveDay(cur);
+    // superset: bounce between the two exercises until both are done
+    const P_ = dayDef(progInfo(cur).dn), mate = t.dataset.flog!==undefined && ssPartner(P_.ex, it.e);
+    const mi = mate ? L.findIndex(x=>x.e===mate) : -1;
+    const left = x => D.lifts[x.name].slice(0,x.R.s).filter(s=>!s.done).length, did = x => D.lifts[x.name].slice(0,x.R.s).filter(s=>s.done).length;
+    if(mi>=0 && left(L[mi]) > 0 && (ssRole(P_.ex, it.e)==="b" || did(it) > did(L[mi]))){
+      FOCUS.i = mi; showToast(ssRole(P_.ex, it.e)==="a" ? `Superset: straight to ${L[mi].name}` : `Rest, then back to ${L[mi].name}`);
+      requestAnimationFrame(()=>{ const w = $("#focus .fwrap"); if(w) w.scrollTop = 0; });
+      render(); return;
+    }
     // last set of this exercise: move to the next one while you rest
     if(t.dataset.flog!==undefined && sets.slice(0,it.R.s).every(s=>s.done) && FOCUS.i < L.length-1){
-      FOCUS.i++; showToast(`Up next: ${L[FOCUS.i].name}`);
+      // skip anything already finished (like the second half of a superset with fewer sets)
+      let j = FOCUS.i + 1; while(j < L.length-1 && !left(L[j])) j++;
+      FOCUS.i = j; showToast(`Up next: ${L[FOCUS.i].name}`);
       requestAnimationFrame(()=>{ const w = $("#focus .fwrap"); if(w) w.scrollTop = 0; });
     }
     render(); return;
   }
 });
 
+/* ---------- workout clock: total time since "Start workout" ---------- */
+function wclockTxt(D){
+  const ms = D.dur!=null ? D.dur : D.startedAt ? Date.now() - D.startedAt : 0;
+  const t = Math.max(0, Math.floor(ms/1000)), h = Math.floor(t/3600), m = Math.floor(t/60)%60, sec = String(t%60).padStart(2,"0");
+  return h ? `${h}:${String(m).padStart(2,"0")}:${sec}` : `${m}:${sec}`;
+}
+setInterval(()=>{
+  const D = S.days && S.days[cur]; if(!D || !D.startedAt || D.complete) return;
+  const txt = wclockTxt(D);
+  document.querySelectorAll("#focus .ftime, [data-wclock]").forEach(el=>{ if(el.textContent!==txt) el.textContent = txt; });
+}, 1000);
+
 /* ---------- rest timer + toasts ---------- */
 let REST = null, restTick = null, audioCtx = null, wakeLock = null;
+const NATIVE = !!(window.MeritumNative && MeritumNative.on);
 function audio(){
   try{
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
@@ -2890,6 +3101,7 @@ function beep(){
       const t0 = ctx.currentTime + off; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.5, t0+0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0+0.22); o.start(t0); o.stop(t0+0.25); });
   }catch(e){}
   try{ navigator.vibrate && navigator.vibrate([200,100,200]); }catch(e){}   // Android only; iPhone browsers can't vibrate
+  if(NATIVE) MeritumNative.buzz();   // the iPhone app can: felt even with the phone on silent, which mutes the beep
 }
 /* keep the screen on while resting, so the phone doesn't lock and silence the timer */
 async function holdScreen(on){
@@ -2902,6 +3114,7 @@ function startRest(sec){
   const ctx = audio();   // unlock sound on this tap (iPhone): play a silent blip inside the tap
   try{ const b = ctx.createBuffer(1, 1, 22050), src = ctx.createBufferSource(); src.buffer = b; src.connect(ctx.destination); src.start(0); }catch(e){}
   holdScreen(true);
+  if(NATIVE) MeritumNative.restPermission();   // first rest only: lets the iPhone app alert you when it's locked or in the background
   REST = {end: Date.now() + sec*1000, total: sec*1000, done:false};
   clearInterval(restTick); restTick = setInterval(drawRest, 250); drawRest();
 }
@@ -2909,14 +3122,18 @@ function drawRest(){
   const el = $("#rest");
   if(!REST){ el.hidden = true; clearInterval(restTick); document.body.classList.remove("resting"); holdScreen(false); return; }
   const left = Math.max(0, REST.end - Date.now());
-  if(left === 0 && !REST.done){ REST.done = true; beep(); setTimeout(()=>{ if(REST && REST.done){ REST = null; drawRest(); } }, 4000); }
+  if(left === 0 && !REST.done){ REST.done = true; if(Date.now() - REST.end < 3000) beep(); setTimeout(()=>{ if(REST && REST.done){ REST = null; drawRest(); } }, 4000); }
   const mm = Math.floor(Math.ceil(left/1000)/60), ss = String(Math.ceil(left/1000)%60).padStart(2,"0");
   el.hidden = false; el.classList.toggle("go", REST.done); document.body.classList.add("resting");
   el.innerHTML = REST.done
     ? `<div class="rrow"><div class="rt">Go! Next set</div><button data-rest="close">Done</button></div>`
     : `<div class="rrow"><div class="rt"><small>Rest</small>${mm}:${ss}</div><button data-rest="add">+15s</button><button data-rest="skip">Skip</button></div><div class="rbar"><i style="width:${100 - left/REST.total*100}%"></i></div>`;
 }
-document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && REST){ if(!REST.done) holdScreen(true); drawRest(); } });
+document.addEventListener("visibilitychange", ()=>{
+  // iPhone app: the page stops running in the background, so hand the end of the rest to a notification, and take it back on return
+  if(NATIVE){ if(document.hidden && REST && !REST.done) MeritumNative.restAlert(REST.end); else if(!document.hidden) MeritumNative.restAlertCancel(); }
+  if(!document.hidden && REST){ if(!REST.done) holdScreen(true); drawRest(); }
+});
 $("#rest").addEventListener("click", e=>{
   const b = e.target.closest("[data-rest]"); if(!b || !REST) return;
   if(b.dataset.rest==="add"){ REST.end += 15000; REST.total += 15000; drawRest(); }
@@ -2997,10 +3214,130 @@ function checkBodyWins(d, what){
 
 /* ---------- account menu: reset plans, send feedback ---------- */
 const FEEDBACK_EMAIL = "feedback.adonisapp@gmail.com";   // set to the feedback inbox, e.g. "adonis.feedback@gmail.com"
-const APP_VERSION = "2026.11.20.4";   // bump with the cache VERSION in sw.js on every release
+const APP_VERSION = "2026.12.10.2";   // bump with the cache VERSION in sw.js on every release
+/* ---------- Meritum Premium ----------
+   Everything needed to get results is free. Premium adds things that save time or go deeper:
+   meal plans (grocery and prep lists), weekly calorie check-ins, carb cycling and the muscle vs fat chart.
+   The Meritum Promise: anyone already using those before Premium existed keeps them free, for good.
+   That's anyone with logged days or plans dated before PREMIUM_FROM; the flag then lives in their profile. */
+const PREMIUM_FROM = "2026-12-12";
+const TERMS_URL = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
+const PRIVACY_URL = "https://tgoff3492.github.io/adonis/privacy.html";
+function firstDataDate(){
+  const ds = Object.keys(S.days||{}).filter(d=>{ const D = S.days[d]; return D && ((D.food&&D.food.length) || Object.keys(D.lifts||{}).length || D.weight || D.complete); });
+  if(S.plan && S.settings.start) ds.push(S.settings.start);
+  if(S.nutri && S.nutri.started) ds.push(S.nutri.started);
+  if(S.mealplan && S.mealplan.week) ds.push(S.mealplan.week.start);
+  return ds.sort()[0] || "";
+}
+function checkLegacy(){
+  if(S.legacyFree) return;
+  const first = firstDataDate();
+  if(first && first < PREMIUM_FROM){ S.legacyFree = true; cacheLocal(); }
+}
+function hasPremium(){ return !!(S.legacyFree || (window.Premium && Premium.purchased())); }
+function premiumCarbs(a){ return a && a.carbs==="cycle" && !hasPremium() ? {...a, carbs:"same"} : a; }
+function premiumStatus(){
+  const k = window.Premium && Premium.kind();
+  if(k) return {lifetime:"Lifetime. Thank you for supporting Meritum", annual:"Yearly subscription", monthly:"Monthly subscription"}[k];
+  if(S.legacyFree) return "Free for you, because you were here first";
+  return "Meal plans, weekly check-ins and more";
+}
+function premiumCard(why, title, text){
+  return `<div class="nsum premium-card" style="margin-top:6px">${title?`<div class="k">${esc(title)}</div>`:""}<p style="margin:6px 0 0">${esc(text)}</p><div class="acts"><button class="linkbtn go" data-premium="${esc(why)}">See Premium</button></div></div>`;
+}
+let PW = {sel:"annual", busy:false, products:null, err:""};
+function pwPeriod(per){
+  if(!per) return "";
+  const n = +per.numberOfUnits||0, u = +per.unit;
+  if(u===0 && n%7===0) return `${n/7}-week`;
+  return `${n}-${["day","week","month","year"][u]||"day"}`;
+}
+function pwTrial(p){
+  const i = p && p.introductoryPrice;
+  return i && +i.paymentMode===0 && +p.introEligibility===2 ? pwPeriod(i.subscriptionPeriod) : "";
+}
+function pwMoney(p, v){ try{ return new Intl.NumberFormat(undefined,{style:"currency",currency:p.currencyCode}).format(v); }catch(e){ return ""; } }
+function paywallHTML(){
+  const P = PW.products, k = window.Premium && Premium.kind();
+  const feats = [
+    ["Meal plans", "A week of real meals sized to your targets, with a grocery list and prep days"],
+    ["Weekly check-ins", "Your calories adjust from your weigh-ins so you stay on pace"],
+    ["Carb cycling", "More carbs on training days, less on rest days, same weekly total"],
+    ["Muscle vs fat", "See how much of your weight change is muscle and how much is fat"],
+  ];
+  if(P && P.annual && P.annual.isFamilyShareable) feats.push(["Family Sharing", "One yearly or lifetime purchase covers your household"]);
+  let h = `<div class="sheetbrand"><svg class="mark" aria-hidden="true"><use href="#adonis-mark"/></svg><span class="wordmark">MERITUM PREMIUM</span></div>
+    <p class="pw-lead">Everything you need to get results is free. Premium saves you time and goes deeper.</p>
+    <ul class="pw-feats">${feats.map(([t,d])=>`<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join("")}</ul>`;
+  if(k){
+    h += `<div class="nsum"><div class="k">You have Premium</div><p style="margin:6px 0 0">${esc(premiumStatus())}.</p>${k!=="lifetime"?`<div class="acts"><button class="linkbtn" data-pw="manage">Manage subscription</button></div>`:""}</div>`;
+  } else if(S.legacyFree){
+    h += `<div class="nsum"><div class="k">Premium is free for you</div><p style="margin:6px 0 0">You were using these features before Premium existed, so they stay free for you. That's the Meritum Promise. If you'd like to support Meritum anyway, the plans are below.</p></div>`;
+  }
+  if(!k){
+    if(!(window.Premium && Premium.available())) h += `<p class="tip">Premium is available in the Meritum app for iPhone.</p>`;
+    else if(PW.err) h += `<div class="nsum"><p style="margin:0">${esc(PW.err)}</p><div class="acts"><button class="linkbtn" data-pw="retry">Try again</button></div></div>`;
+    else if(!P) h += `<p class="tip">Loading prices…</p>`;
+    else {
+      const opt = (key, name, price, sub, badge) => P[key] ? `<button class="opt single pw-opt" data-pw="sel" data-k="${key}" role="radio" aria-checked="${PW.sel===key}" aria-pressed="${PW.sel===key}"><span class="box">${PW.sel===key?"✓":""}</span><span><b>${esc(name)}</b>${badge?` <em class="pw-badge">${esc(badge)}</em>`:""}<small>${esc(price)}${sub?` · ${esc(sub)}`:""}</small></span></button>` : "";
+      const a = P.annual, m = P.monthly, l = P.lifetime, trial = pwTrial(a);
+      h += `<div class="opts" role="radiogroup" aria-label="Choose a plan">
+        ${a?opt("annual","Yearly",`${a.priceString} a year`,`${pwMoney(a, a.price/12)} a month`, trial?`${trial} free trial`:"Best value"):""}
+        ${m?opt("monthly","Monthly",`${m.priceString} a month`,""):""}
+        ${l?opt("lifetime","Lifetime",`${l.priceString} once`,"No subscription, keep it for good"):""}
+      </div>`;
+      const sp = P[PW.sel] || a || m || l, isSub = PW.sel!=="lifetime", t = PW.sel==="annual" ? trial : "";
+      const per = PW.sel==="annual" ? "year" : "month";
+      h += `<button class="primary pw-buy" data-pw="buy" ${PW.busy?"disabled":""}>${PW.busy ? "One moment…" : t ? "Start my free trial" : PW.sel==="lifetime" ? "Buy Lifetime" : "Subscribe"}</button>
+        <p class="tip pw-terms">${isSub
+          ? `${t ? `Free for ${t.replace("-"," ")}, then ${esc(sp.priceString)} a ${per}. ` : `${esc(sp.priceString)} a ${per}. `}Payment is charged to your Apple ID. The subscription renews automatically unless you cancel at least 24 hours before the end of the current period. Manage or cancel it any time in your iPhone's Settings, under your name, then Subscriptions.`
+          : `One payment of ${esc(sp.priceString)}, charged to your Apple ID. No subscription and nothing renews.`}</p>`;
+    }
+  }
+  h += `<div class="nsum pw-promise"><div class="k">The Meritum Promise</div><p style="margin:6px 0 0">A feature that's free today never moves behind the paywall. No ads, and we never sell your data.</p></div>
+    <p class="tip pw-links">${window.Premium && Premium.available() ? `<button class="linkbtn sm" data-pw="restore">Restore purchases</button> ` : ""}<a href="${TERMS_URL}" target="_blank" rel="noopener">Terms of Use</a> · <a href="${PRIVACY_URL}" target="_blank" rel="noopener">Privacy Policy</a></p>`;
+  return h;
+}
+function paywallDraw(){ const el = $("#builder .pw"); if(el) el.innerHTML = paywallHTML(); }
+function openPaywall(why){
+  PW = {sel: PW.sel || "annual", busy:false, products:PW.products, err:""};
+  openSheet("Meritum Premium", `<div class="pw">${paywallHTML()}</div>`);
+  if(!PW.products && window.Premium && Premium.available() && !Premium.purchased()){
+    Premium.products().then(p=>{ PW.products = p; if(!p[PW.sel]) PW.sel = p.annual?"annual":p.monthly?"monthly":"lifetime"; paywallDraw(); })
+      .catch(()=>{ PW.err = "Prices couldn't load. Check your connection and try again."; paywallDraw(); });
+  }
+}
+document.addEventListener("click", async e=>{
+  const pt = e.target.closest("[data-premium]");
+  if(pt){ e.preventDefault(); openPaywall(pt.dataset.premium); return; }
+  const t = e.target.closest("[data-pw]"); if(!t) return;
+  const a = t.dataset.pw;
+  if(a==="sel"){ PW.sel = t.dataset.k; paywallDraw(); return; }
+  if(a==="retry"){ PW.err = ""; paywallDraw(); openPaywall("retry"); return; }
+  if(a==="manage"){ Premium.manage(); return; }
+  if(a==="restore"){
+    t.disabled = true;
+    try{ const ok = await Premium.restore(); setStatus(ok ? "Premium restored" : hasPremium() ? "Premium is already on" : "No purchases found for this Apple ID"); }
+    catch(err){ setStatus("Couldn't reach the App Store. Try again in a moment."); }
+    paywallDraw(); render(); return;
+  }
+  if(a==="buy"){
+    if(PW.busy) return; PW.busy = true; paywallDraw();
+    try{
+      const r = await Premium.buy(PW.sel);
+      if(r==="bought"){ closeBuilder(); render(); setStatus("Welcome to Premium"); }
+      else if(r==="pending") setStatus("Your purchase is waiting for approval. Premium turns on as soon as it goes through.");
+    }catch(err){ setStatus("The purchase didn't go through. You weren't charged."); }
+    PW.busy = false; paywallDraw(); return;
+  }
+});
+if(window.Premium) Premium.onChange(()=>{ render(); paywallDraw(); });
+
 function openMenu(){
   const u = Cloud.user;
-  openSheet("Your Adonis", `<div class="sheetbrand"><svg class="mark" aria-hidden="true"><use href="#adonis-mark"/></svg><span class="wordmark">ADONIS</span></div><div class="menu-list">
+  openSheet("Your Meritum", `<div class="sheetbrand"><svg class="mark" aria-hidden="true"><use href="#adonis-mark"/></svg><span class="wordmark">MERITUM</span></div><div class="menu-list">
+    <button class="menu-item" data-premium="menu"><span>Meritum Premium<small>${esc(premiumStatus())}</small></span></button>
     ${u ? `<button class="menu-item" data-menu="account"><span class="avatar" aria-hidden="true">${esc(initial(u))}</span><span>${esc(u.displayName || "Your account")}<small>${esc(u.email || "")}</small></span></button>` : ""}
     ${u ? `<button class="menu-item" data-coach="mine"><span>Your coach<small>${COACH.mine ? `Linked to ${esc(COACH.mine.name)}` : "Have a trainer? Enter their invite code"}</small></span></button>
     <button class="menu-item" data-coach="coach"><span>Coach mode<small>${coachOn() ? "Your clients and invite code" : "For trainers with an activation code"}</small></span></button>` : ""}
@@ -3008,7 +3345,7 @@ function openMenu(){
     <button class="menu-item" data-menu="backup"><span>Save a backup<small>${u ? "Optional, since your account saves everything" : S.settings.lastBackup?`Last backup: ${esc(parse(S.settings.lastBackup).toLocaleDateString(undefined,{month:"short",day:"numeric"}))}`:"No backup yet"}</small></span></button>
     <button class="menu-item" data-menu="restore"><span>Restore from backup<small>Load a backup file, like when you get a new phone</small></span></button>
     <button class="menu-item danger" data-menu="reset"><span>Reset all plans<small>Start fresh with new workout, nutrition and meal plans</small></span></button>
-  </div><p class="tip" style="margin-top:16px">Adonis version ${APP_VERSION}</p>`);
+  </div><p class="tip" style="margin-top:16px">Meritum version ${APP_VERSION}</p>`);
 }
 function resetHTML(){
   const has = [S.plan?"your workout plan":"", S.nutri?"your nutrition targets":"", S.mealplan?"your meal plan":""].filter(Boolean);
@@ -3027,7 +3364,7 @@ function feedbackHTML(){
 }
 function feedbackBody(text){
   const plan = S.plan ? `${S.plan.title}${S.plan.answers && S.plan.answers.track ? ` (${S.plan.answers.track})` : ""}` : "none";
-  return `${text}\n\n---\nAdonis ${APP_VERSION}\nPlan: ${plan}\nNutrition set up: ${S.nutri?"yes":"no"}, meal plan: ${S.mealplan?"yes":"no"}\nInstalled: ${window.matchMedia("(display-mode: standalone)").matches || navigator.standalone ? "home screen" : "browser"}\nDevice: ${navigator.userAgent}`;
+  return `${text}\n\n---\nMeritum ${APP_VERSION}\nPlan: ${plan}\nNutrition set up: ${S.nutri?"yes":"no"}, meal plan: ${S.mealplan?"yes":"no"}\nInstalled: ${window.MeritumNative && MeritumNative.on ? "iPhone app" : window.matchMedia("(display-mode: standalone)").matches || navigator.standalone ? "home screen" : "browser"}\nDevice: ${navigator.userAgent}`;
 }
 $("#menu").addEventListener("click", openMenu);
 document.addEventListener("click", async e=>{
@@ -3049,7 +3386,7 @@ document.addEventListener("click", async e=>{
     const text = ($("#fbtext").value || "").trim();
     if(!text){ $("#fberr").textContent = "Write a quick note first."; return; }
     const body = feedbackBody(text);
-    if(FEEDBACK_EMAIL){ location.href = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent("Adonis feedback")}&body=${encodeURIComponent(body)}`; return; }
+    if(FEEDBACK_EMAIL){ location.href = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent("Meritum feedback")}&body=${encodeURIComponent(body)}`; return; }
     try{ await navigator.clipboard.writeText(body); showToast("Copied. Paste it into a text or email."); }catch(err){ $("#fberr").textContent = "Couldn't copy. Select the text and copy it yourself."; }
   }
 });
@@ -3248,7 +3585,7 @@ function manualFood(code, offline, prefill){
   const f = prefill || {};
   FOODCTX = {code, manual:true, prefill:prefill||null};
   openSheet(prefill ? "Fix this food" : "Add this food", `
-    <p class="sub">${prefill ? "Update the numbers from the label. Adonis remembers your version for this barcode." : offline ? "You're offline, so this barcode can't be looked up right now. Enter it from the label and Adonis will remember it." : "This barcode isn't in the food database yet. Enter it once from the nutrition label and Adonis will remember it next time."}</p>
+    <p class="sub">${prefill ? "Update the numbers from the label. Meritum remembers your version for this barcode." : offline ? "You're offline, so this barcode can't be looked up right now. Enter it from the label and Meritum will remember it." : "This barcode isn't in the food database yet. Enter it once from the nutrition label and Meritum will remember it next time."}</p>
     <div class="card"><div class="row">
       <div class="field wide"><label for="mf-name">Food name</label><input id="mf-name" value="${esc(f.name||"")}" placeholder="e.g. H-E-B Protein Bar"></div>
       <div class="field wide"><label for="mf-label">Serving size on the label</label><input id="mf-label" value="${esc(f.label||"")}" placeholder="e.g. 1 bar (60 g)"></div>
@@ -3288,7 +3625,7 @@ document.addEventListener("input", e=>{
 
 /* ---------- accounts: sign-in screen, account page, sync hooks (cloud.js does the Firebase work) ---------- */
 function initial(u){ return (((u && (u.displayName || u.email)) || "?").trim().charAt(0) || "?").toUpperCase(); }
-const AUTHBRAND = `<div class="sheetbrand"><svg class="mark" aria-hidden="true"><use href="#adonis-mark"/></svg><span class="wordmark">ADONIS</span></div>`;
+const AUTHBRAND = `<div class="sheetbrand"><svg class="mark" aria-hidden="true"><use href="#adonis-mark"/></svg><span class="wordmark">MERITUM</span></div>`;
 const GHOST = `style="background:var(--field);color:var(--ink);border:1px solid var(--line)"`;
 let AUTH = {mode:"signup", email:"", msg:"", ok:""}, mergeResolve = null;
 function showAuth(mode, extra){ AUTH = {...AUTH, msg:"", ok:"", ...(extra||{}), mode}; const el = $("#auth"); el.hidden = false; renderAuth(); el.scrollTop = 0; }
@@ -3328,7 +3665,7 @@ function renderAuth(){
       <div class="err" role="alert">${esc(a.msg)}</div>
       <button class="primary start" type="submit">Sign in</button></form>
     <button class="alt" data-auth-go="reset">Forgot your password?</button>
-    <button class="alt" style="margin-top:0" data-auth-go="signup">New to Adonis? Create an account</button>${keepNote}`;
+    <button class="alt" style="margin-top:0" data-auth-go="signup">New to Meritum? Create an account</button>${keepNote}`;
   $("#auth").innerHTML = `<div class="in">${AUTHBRAND}${h}</div>`;
 }
 document.addEventListener("submit", async e=>{
@@ -3375,7 +3712,7 @@ document.addEventListener("click", async e=>{
     closeBuilder(); showAuth("signin"); return;
   }
   if(g==="delete"){
-    openSheet("Delete account", `<p class="sub">This permanently erases your Adonis account and everything saved to it: plans, logs, weigh-ins, records and saved foods. It can't be undone.</p>
+    openSheet("Delete account", `<p class="sub">This permanently erases your Meritum account and everything saved to it: plans, logs, weigh-ins, records and saved foods. It can't be undone.</p>
       <form class="card acct" data-acct="delete"><input type="email" autocomplete="username" value="${esc(Cloud.user.email||"")}" hidden>
       <div class="field"><label for="ac-delpw">Enter your password to confirm</label><input id="ac-delpw" type="password" autocomplete="current-password"></div>
       <label class="checkrow"><input type="checkbox" id="ac-delok"><span>I understand everything in my account will be erased.</span></label>
@@ -3427,7 +3764,7 @@ function openAccount(){
   const u = Cloud.user; if(!u){ closeBuilder(); return; }
   const since = u.metadata && u.metadata.creationTime ? new Date(u.metadata.creationTime).toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"}) : "";
   openSheet("Your account", `<div class="acct">
-    <div class="card acct-card"><span class="avatar" aria-hidden="true">${esc(initial(u))}</span><div><b>${esc(u.displayName || "Adonis athlete")}</b><small>${esc(u.email || "")}</small></div></div>
+    <div class="card acct-card"><span class="avatar" aria-hidden="true">${esc(initial(u))}</span><div><b>${esc(u.displayName || "Meritum athlete")}</b><small>${esc(u.email || "")}</small></div></div>
     <p class="tip" id="syncline" role="status">${syncLine()}</p>${since ? `<p class="tip">Member since ${esc(since)}</p>` : ""}
     <h3>Name</h3>
     <form class="card" data-acct="name" novalidate><div class="field"><label for="ac-name">First name</label><input id="ac-name" autocomplete="given-name" autocapitalize="words" value="${esc(u.displayName || "")}"></div>
@@ -3501,7 +3838,7 @@ function openMyCoach(){
       <p class="tip">Unlinking stops their access right away. Your data stays in your account.</p></div>`);
     return;
   }
-  openSheet("Your coach", `<div class="acct"><p class="sub">Working with a trainer or coach? Enter the invite code they gave you to link your Adonis account.</p>
+  openSheet("Your coach", `<div class="acct"><p class="sub">Working with a trainer or coach? Enter the invite code they gave you to link your Meritum account.</p>
     <form class="card" data-coachf="link" novalidate><div class="field"><label for="co-code">Invite code</label><input id="co-code" class="codein" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="12" placeholder="ABCD-2345"></div>
     <div class="err" role="alert"></div><button class="primary" type="submit">Link to my coach</button></form>
     <p class="tip">Your coach will see your plan, workouts, food and weigh-ins. They can't change your logs, and you can unlink anytime.</p></div>`);
@@ -3532,7 +3869,7 @@ function openCoach(){
   openSheet("Coach", `<div class="modesw" role="group" aria-label="Mode" style="margin:0 auto 16px;width:max-content"><button data-mode="me" aria-pressed="false">My training</button><button data-mode="coach" aria-pressed="true">Coach</button></div>
     <div class="acct"><div class="card codecard"><div class="sub" style="margin:0">Your invite code</div>
       <div class="code" aria-label="Invite code ${esc(p.code.split("").join(" "))}">${esc(prettyCode(p.code))}</div>
-      <p class="tip" style="margin:0">Clients enter it in Adonis under the menu, then Your coach.</p>
+      <p class="tip" style="margin:0">Clients enter it in Meritum under the menu, then Your coach.</p>
       <div class="btnrow"><button data-coach="copy">Copy</button>${navigator.share ? `<button data-coach="share">Share</button>` : ""}<button data-coach="newcode">New code</button></div></div>
     <h3>Your clients</h3><div class="card" id="roster" aria-live="polite"><p class="empty">Loading your clients…</p></div>
     ${COACH.admin ? keysHTML() : ""}
@@ -3550,7 +3887,7 @@ async function openClient(c){
   try{ const data = await Cloud.coach.clientData(c.client); CLIENT = {...c, data}; renderClient(); }
   catch(e){ openSheet(c.name, `<div class="acct"><p class="sub">Couldn't load ${esc(c.name)}'s account. ${esc(Cloud.coach.friendly(e))}</p><button class="primary" data-coach="coach" ${GHOST}>Back to your clients</button></div>`); }
 }
-// Adonis's own targets for the client, worked out from their saved answers and weigh-ins (null if they haven't set up nutrition)
+// Meritum's own targets for the client, worked out from their saved answers and weigh-ins (null if they haven't set up nutrition)
 function estimateFor(main, days){
   if(!main || !main.nutri || !N) return null;
   const mine = S; let r = null;
@@ -3581,14 +3918,14 @@ function renderClient(){
   openSheet(c.name, `<div class="acct"><button class="linkbtn" data-coach="coach">‹ All clients</button>
     <h3>Daily macro targets</h3>
     <form class="card" data-coachf="targets" novalidate>
-      <p class="tip" style="margin-top:0">${T ? `${first} sees these as “Set by your coach.”` : `Not set. ${first} is using Adonis's own targets.`}</p>
+      <p class="tip" style="margin-top:0">${T ? `${first} sees these as “Set by your coach.”` : `Not set. ${first} is using Meritum's own targets.`}</p>
       <div class="qarow">
         <label class="qm qp"><span>Protein</span><input id="ct-p" inputmode="numeric" value="${esc(start.protein)}" aria-label="Protein grams a day"><i>g</i></label>
         <label class="qm qc"><span>Carbs</span><input id="ct-c" inputmode="numeric" value="${esc(start.carbs)}" aria-label="Carb grams a day"><i>g</i></label>
         <label class="qm qf"><span>Fat</span><input id="ct-f" inputmode="numeric" value="${esc(start.fat)}" aria-label="Fat grams a day"><i>g</i></label>
       </div>
       <div class="kcal" aria-live="polite"><b id="ct-cal">${calOf(start).toLocaleString()}</b>calories a day, from the macros</div>
-      <p class="tip">${est ? `Adonis's estimate for ${first} today: ${est.cal.toLocaleString()} cal · ${est.protein} g protein · ${est.carbs} g carbs · ${est.fat} g fat.` : `${first} hasn't set up nutrition in Adonis, so there's no estimate to compare.`}</p>
+      <p class="tip">${est ? `Meritum's estimate for ${first} today: ${est.cal.toLocaleString()} cal · ${est.protein} g protein · ${est.carbs} g carbs · ${est.fat} g fat.` : `${first} hasn't set up nutrition in Meritum, so there's no estimate to compare.`}</p>
       <label class="chk"><input type="checkbox" id="ct-edit" ${co.letEdit ? "checked" : ""}><span>Let ${first} switch back to their own targets</span></label>
       <div class="err" role="alert"></div>
       <button class="primary" type="submit">${T ? "Save targets" : "Set targets"}</button>
@@ -3660,16 +3997,16 @@ document.addEventListener("click", async e=>{
     if(g==="retry"){ withCoach(COACHNEXT==="mine" ? openMyCoach : openCoach); return; }
     if(g==="back"){ (COACHNEXT==="mine" ? openMyCoach : COACHNEXT==="client" && CLIENT ? renderClient : openCoach)(); return; }
     if(g==="client"){ openClient({id:t.dataset.id, client:t.dataset.client, name:t.dataset.name}); return; }
-    if(g==="cleartargets"){ busy("Clearing…"); await saveClient({targets:null, letEdit:false}, `${CLIENT.name} is back on Adonis's own targets.`); return; }
+    if(g==="cleartargets"){ busy("Clearing…"); await saveClient({targets:null, letEdit:false}, `${CLIENT.name} is back on Meritum's own targets.`); return; }
     if(g==="clearnote"){ busy("Clearing…"); await saveClient({note:null}, "Note cleared."); return; }
     if(g==="own-on" || g==="own-off"){ try{ localStorage.setItem(OWN_KEY, g==="own-on" ? "1" : "0"); }catch(x){} render(); showToast(g==="own-on" ? "Using your own targets." : "Using your coach's targets."); return; }
     if(g==="start"){ busy("Turning on…"); COACH.profile = await C.activate(""); renderModeSwitch(); openCoach(); showToast("Coach mode is on. Share your invite code with clients.", true); return; }
-    if(g==="request"){ openSheet("Send feedback", feedbackHTML()); setTimeout(()=>{ const x = $("#fbtext"); if(x){ x.value = "I'd like coach access for Adonis.\nName:\nWhere I coach:\nAbout how many clients:"; x.focus(); } }, 50); return; }
+    if(g==="request"){ openSheet("Send feedback", feedbackHTML()); setTimeout(()=>{ const x = $("#fbtext"); if(x){ x.value = "I'd like coach access for Meritum.\nName:\nWhere I coach:\nAbout how many clients:"; x.focus(); } }, 50); return; }
     if(g==="copykey"){ try{ await navigator.clipboard.writeText(prettyKey(t.dataset.key)); showToast("Activation code copied."); }catch(x){ showToast("Couldn't copy. Press and hold the code to copy it."); } return; }
     if(g==="delkey"){ confirmSheet("Cancel activation code", `${esc(prettyKey(t.dataset.key))} will stop working. Nobody has used it yet.`, "Cancel this code", "delkey-go", `data-key="${esc(t.dataset.key)}"`); return; }
     if(g==="delkey-go"){ busy("Cancelling…"); await C.deleteKey(t.dataset.key); openCoach(); showToast("Code cancelled."); return; }
     if(g==="copy"){ try{ await navigator.clipboard.writeText(prettyCode(COACH.profile.code)); showToast("Code copied."); }catch(x){ showToast("Couldn't copy. Press and hold the code to copy it."); } return; }
-    if(g==="share"){ try{ await navigator.share({title:"Train with me on Adonis", text:`I'm coaching on Adonis. In the app, open the menu, tap Your coach and enter my invite code: ${prettyCode(COACH.profile.code)}`, url: location.origin + location.pathname}); }catch(x){} return; }
+    if(g==="share"){ try{ await navigator.share({title:"Train with me on Meritum", text:`I'm coaching on Meritum. In the app, open the menu, tap Your coach and enter my invite code: ${prettyCode(COACH.profile.code)}`, url: (window.MeritumNative && MeritumNative.on) ? MeritumNative.webUrl : location.origin + location.pathname}); }catch(x){} return; }
     if(g==="newcode"){ confirmSheet("New invite code", "Your current code stops working. Clients already linked to you stay linked.", "Make a new code", "newcode-go"); return; }
     if(g==="newcode-go"){ busy("Making a new code…"); const code = await C.newCode(); COACH.profile = {...COACH.profile, code}; openCoach(); showToast("New code ready.", true); return; }
     if(g==="remove"){ const n = t.dataset.name; confirmSheet("Remove client", `${esc(n)} will be unlinked and you'll lose access to their logs right away. Their data stays in their account.`, `Remove ${esc(n)}`, "remove-go", `data-id="${esc(t.dataset.id)}" data-name="${esc(n)}"`); return; }
@@ -3695,7 +4032,7 @@ document.addEventListener("submit", async e=>{
       const t = {protein:v("#ct-p"), carbs:v("#ct-c"), fat:v("#ct-f")};
       if(!(t.protein>=30 && t.protein<=400 && t.carbs>=0 && t.carbs<=800 && t.fat>=15 && t.fat<=300)) throw {coachMsg:"Check the numbers: protein 30–400 g, carbs 0–800 g, fat 15–300 g, whole numbers."};
       t.cal = calOf(t);
-      await saveClient({targets:t, letEdit:$("#ct-edit").checked}, `Targets saved. ${CLIENT.name} sees them next time they open Adonis.`);
+      await saveClient({targets:t, letEdit:$("#ct-edit").checked}, `Targets saved. ${CLIENT.name} sees them next time they open Meritum.`);
     }
     if(kind==="note"){
       const text = $("#ct-note").value.trim();
@@ -3737,10 +4074,18 @@ render();
 Cloud.start(CloudApp);
 // accounts are on and this phone isn't signed in yet: show the sign-up screen behind the splash
 if(Cloud.enabled && !Cloud.claimed) showAuth("signup");
-if("serviceWorker" in navigator){
+// start the intro now that the startup work is done, once its fonts are in (capped, so a slow network never holds it up)
+(() => {
+  const h = $("#home"); if(!h || h.hidden || !h.classList.contains("wait")) return;
+  let go = false;
+  const start = () => { if(go) return; go = true; requestAnimationFrame(() => requestAnimationFrame(() => h.classList.remove("wait"))); };
+  const fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 32px "Cinzel"'), document.fonts.load('italic 500 23px "Cormorant Garamond"')]) : Promise.resolve();
+  fonts.then(start, start); setTimeout(start, 900);
+})();
+if("serviceWorker" in navigator && !(window.MeritumNative && MeritumNative.on)){
   // when a new version takes over, reload once so the screen shows the new code (not on the very first install)
   const hadSW = !!navigator.serviceWorker.controller; let reloaded = false;
-  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadSW && !reloaded) { reloaded = true; location.reload(); } });
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadSW && !reloaded) { reloaded = true; try{ sessionStorage.setItem("meritum-skip-intro","1"); }catch(e){} location.reload(); } });
   navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => {
     // a home-screen app can sit in the background for days: check for an update whenever it comes back to the front
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") r.update().catch(()=>{}); });

@@ -1,4 +1,4 @@
-// Firebase web config for Adonis accounts (Firebase console > Project settings > Your apps > Web app).
+// Firebase web config for Meritum accounts (Firebase console > Project settings > Your apps > Web app).
 // It's safe to publish: access is controlled by firestore.rules, not by keeping this secret.
 // Set it to null and the app runs without accounts, keeping data on the phone only.
 window.ADONIS_FIREBASE = {

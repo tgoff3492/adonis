@@ -1,4 +1,4 @@
-/* Adonis meal plans: a library of real meals whose protein, carb and fat ingredients scale
+/* Meritum meal plans: a library of real meals whose protein, carb and fat ingredients scale
    separately so each meal hits its share of the day's targets. Each meal rotates through
    flavor profiles (a spice blend plus a simple sauce) and comes with step-by-step cooking.
    Runs on the phone, no AI. */
@@ -361,6 +361,14 @@ function flavorsFor(m, pr) {
   return (m.fl || []).filter(f => { const P = PROFILES[f]; return P && (!P.needsSauce || profileSauces(f, pr).length); });
 }
 
+/* "{f} peanut butter toast" with "Peanut butter banana" would read "Peanut butter banana peanut butter toast":
+   drop any flavor word the dish name already says, so it reads "Banana peanut butter toast" */
+function flavorName(nm, label) {
+  const rest = nm.replace("{f}", " ").toLowerCase().split(/[^a-z]+/).filter(Boolean);
+  const kept = label.split(" ").filter(w => !rest.includes(w.toLowerCase())).join(" ");
+  const out = nm.replace("{f}", kept || "").replace(/\s+/g, " ").trim();
+  return out.charAt(0).toUpperCase() + out.slice(1);
+}
 /* ---------- the meal with its flavor applied ---------- */
 function withFlavor(m, slot, pr) {
   const fls = flavorsFor(m, pr);
@@ -370,7 +378,7 @@ function withFlavor(m, slot, pr) {
   if (P) { const ss = profileSauces(fl, pr); if (ss.length) sauce = ss[(slot.v || 0) % ss.length]; }
   const items = m.items.slice();
   if (sauce) items.push({ ing: sauceIng(sauce), g: SAUCES[sauce].g, r: "x", sauce: 1 });
-  const name = P && m.nm ? m.nm.replace("{f}", P.label) : m.name;
+  const name = P && m.nm ? flavorName(m.nm, P.label) : m.name;
   // sides to fall back on when the main dish alone can't reach the targets without silly portions
   const b = blockedTags(pr), dis = dislikedIngs(pr), have = new Set(m.items.map(i => i.ing));
   const okIng = i => !have.has(i) && !dis.has(i) && !ING[i].tags.some(t => b.has(t));
