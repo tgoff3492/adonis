@@ -3214,7 +3214,7 @@ function checkBodyWins(d, what){
 
 /* ---------- account menu: reset plans, send feedback ---------- */
 const FEEDBACK_EMAIL = "feedback.adonisapp@gmail.com";   // set to the feedback inbox, e.g. "adonis.feedback@gmail.com"
-const APP_VERSION = "2026.12.10.2";   // bump with the cache VERSION in sw.js on every release
+const APP_VERSION = "2026.12.10.3";   // bump with the cache VERSION in sw.js on every release
 /* ---------- Meritum Premium ----------
    Everything needed to get results is free. Premium adds things that save time or go deeper:
    meal plans (grocery and prep lists), weekly calorie check-ins, carb cycling and the muscle vs fat chart.
@@ -3235,12 +3235,17 @@ function checkLegacy(){
   const first = firstDataDate();
   if(first && first < PREMIUM_FROM){ S.legacyFree = true; cacheLocal(); }
 }
-function hasPremium(){ return !!(S.legacyFree || (window.Premium && Premium.purchased())); }
+/* hidden tester switch: tap the version line in the menu 5 times. Device-only, never synced.
+   When on, the "you were here first" free Premium is ignored, so testers can try the paywall and buying. */
+const TESTER_KEY = "meritum-tester-new";
+function testerNew(){ try{ return localStorage.getItem(TESTER_KEY)==="1"; }catch(e){ return false; } }
+function legacy(){ return !!S.legacyFree && !testerNew(); }
+function hasPremium(){ return !!(legacy() || (window.Premium && Premium.purchased())); }
 function premiumCarbs(a){ return a && a.carbs==="cycle" && !hasPremium() ? {...a, carbs:"same"} : a; }
 function premiumStatus(){
   const k = window.Premium && Premium.kind();
   if(k) return {lifetime:"Lifetime. Thank you for supporting Meritum", annual:"Yearly subscription", monthly:"Monthly subscription"}[k];
-  if(S.legacyFree) return "Free for you, because you were here first";
+  if(legacy()) return "Free for you, because you were here first";
   return "Meal plans, weekly check-ins and more";
 }
 function premiumCard(why, title, text){
@@ -3272,7 +3277,7 @@ function paywallHTML(){
     <ul class="pw-feats">${feats.map(([t,d])=>`<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join("")}</ul>`;
   if(k){
     h += `<div class="nsum"><div class="k">You have Premium</div><p style="margin:6px 0 0">${esc(premiumStatus())}.</p>${k!=="lifetime"?`<div class="acts"><button class="linkbtn" data-pw="manage">Manage subscription</button></div>`:""}</div>`;
-  } else if(S.legacyFree){
+  } else if(legacy()){
     h += `<div class="nsum"><div class="k">Premium is free for you</div><p style="margin:6px 0 0">You were using these features before Premium existed, so they stay free for you. That's the Meritum Promise. If you'd like to support Meritum anyway, the plans are below.</p></div>`;
   }
   if(!k){
@@ -3333,6 +3338,17 @@ document.addEventListener("click", async e=>{
   }
 });
 if(window.Premium) Premium.onChange(()=>{ render(); paywallDraw(); });
+let verTaps = 0, verTimer = null;
+document.addEventListener("click", e=>{
+  if(!e.target.closest("#verline")) return;
+  verTaps++; clearTimeout(verTimer); verTimer = setTimeout(()=>{ verTaps = 0; }, 1500);
+  if(verTaps < 5) return;
+  verTaps = 0;
+  const on = !testerNew();
+  try{ on ? localStorage.setItem(TESTER_KEY, "1") : localStorage.removeItem(TESTER_KEY); }catch(err){}
+  showToast(on ? "Tester mode on: you'll see Premium as a new customer" : "Tester mode off");
+  openMenu(); render();
+});
 
 function openMenu(){
   const u = Cloud.user;
@@ -3345,7 +3361,7 @@ function openMenu(){
     <button class="menu-item" data-menu="backup"><span>Save a backup<small>${u ? "Optional, since your account saves everything" : S.settings.lastBackup?`Last backup: ${esc(parse(S.settings.lastBackup).toLocaleDateString(undefined,{month:"short",day:"numeric"}))}`:"No backup yet"}</small></span></button>
     <button class="menu-item" data-menu="restore"><span>Restore from backup<small>Load a backup file, like when you get a new phone</small></span></button>
     <button class="menu-item danger" data-menu="reset"><span>Reset all plans<small>Start fresh with new workout, nutrition and meal plans</small></span></button>
-  </div><p class="tip" style="margin-top:16px">Meritum version ${APP_VERSION}</p>`);
+  </div>${testerNew() ? `<p class="tip" style="margin-top:16px"><b>Tester mode:</b> you're seeing Meritum as a new customer would, without the early-user free Premium. Tap the version line 5 times to turn it off.</p>` : ""}<p class="tip" id="verline" style="margin-top:16px">Meritum version ${APP_VERSION}</p>`);
 }
 function resetHTML(){
   const has = [S.plan?"your workout plan":"", S.nutri?"your nutrition targets":"", S.mealplan?"your meal plan":""].filter(Boolean);
