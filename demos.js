@@ -720,9 +720,11 @@ T.pressdown = (o = {}) => ({
 T.ohext = (o = {}) => ({
   // upper arm stays fixed, pointing almost straight up beside the ear (elbow over the head, not in front of the face).
   // Only the elbow bends: the dumbbell lowers BEHIND the head to about neck height, then presses back up in line with the arm.
-  // fa runs 132 → 274 (not 132 → -86) so the forearm swings back behind the head instead of forward over the face.
-  A: { ...BASE(o), er: [3, -26.8], fa: 132, halo: 1 }, B: { ...BASE(o), er: [3, -26.8], fa: 274, halo: 1 },
-  props: [...seatProps(o), { k: "db", at: "hand", along: 1, front: true }],
+  // fa runs 126 → 274 (not 126 → -86) so the forearm swings back behind the head instead of forward over the face.
+  // Both hands cup the top plate, so the dumbbell HANGS from the hands: upright the whole rep, below the palms
+  // (it never tips with the forearm or points at the ceiling at lockout).
+  A: { ...BASE(o), er: [3, -26.8], fa: 126, halo: 1 }, B: { ...BASE(o), er: [3, -26.8], fa: 274, halo: 1 },
+  props: [...seatProps(o), { k: "db", at: "hand", v: 1, dy: 8, front: true }],
 });
 T.dips = (o = {}) => o.bench ? {
   // hands on the bench edge behind you, knees bent; lower until the upper arms are about level, elbows pointing back

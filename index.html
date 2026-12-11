@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Meritum</title>
 <meta name="theme-color" content="#6E1F24" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#3E1014" media="(prefers-color-scheme: dark)">
@@ -57,7 +57,7 @@
   --hero:#3E1014; --hero-muted:#D3BBB5; --soft:#2E2628; --warnbg:#3A2526; --brand:#E6C98E;
 }
 *,*::before,*::after{box-sizing:inherit}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body);-webkit-font-smoothing:antialiased}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
@@ -289,6 +289,9 @@ details.notes ul{margin:6px 0 0;padding-left:18px}
 .fsearch{display:flex;gap:8px;margin:0 0 10px}
 .fsearch input{flex:1;min-width:0;padding:13px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:17px}
 .fsearch .linkbtn{padding:0 18px;font-size:16px}
+.addtop{margin:4px 0 14px}
+.scanbig{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;margin:0 0 10px;border:0;border-radius:12px;background:var(--gold-btn);color:#1E1E22;font:800 19px var(--display);letter-spacing:.03em;text-transform:uppercase;cursor:pointer;touch-action:manipulation}
+.scanbig svg{width:24px;height:24px}
 .fres{padding:4px 14px;margin-bottom:12px}
 .left{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:0 0 10px;font-size:14px;color:var(--muted)}
 .left b{color:var(--ink);font-variant-numeric:tabular-nums}
@@ -1306,20 +1309,22 @@ function renderEat(){
     <div class="entry"><div class="nm"><b>${esc(f.name||"Food")}</b>
       <span class="mac">${Math.round(foodCal(f))} cal. P ${num(f.p)}, C ${num(f.c)}, F ${num(f.f)}</span></div>
       <button class="del" data-del="${i}" aria-label="Remove ${esc(f.name)}">×</button></div>`).join("")
-    : `<p class="empty">Nothing logged yet. Add your first meal below.</p>`;
+    : `<p class="empty">Nothing logged yet. Scan or search above, or quick add below.</p>`;
   const recent = recentFoods();
-  return `${top}<div class="mtiles">
+  return `${top}<div class="addtop">
+      <button class="scanbig" data-act="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M16 8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Scan a barcode</button>
+      <div class="fsearch"><input id="fq" type="search" placeholder="Or search: eggs, rice, Big Mac…" autocomplete="off" aria-label="Search foods"></div>
+      <div id="fres" class="card fres" hidden></div>
+    </div>
+    <div class="mtiles">
       ${macroTile(t.p, T.protein, "var(--protein)", "Protein")}
       ${macroTile(t.c, T.carbs, "var(--carbs)", "Carbs")}
       ${macroTile(t.f, T.fat, "var(--fat)", "Fat")}
     </div>
+    ${leftLine(t, T)}
     ${mealSection(D, T)}
     <h2>Logged</h2>
     <div class="card">${list}</div>
-    <h2>Add food</h2>
-    <div class="fsearch"><input id="fq" type="search" placeholder="Search foods: eggs, rice, Big Mac…" autocomplete="off" aria-label="Search foods"><button class="linkbtn go" data-act="scan" aria-label="Scan a barcode">Scan</button></div>
-    <div id="fres" class="card fres" hidden></div>
-    ${leftLine(t, T)}
     <div class="card qa">
       <div class="qah"><b>Quick add</b><span id="fcal" aria-live="polite">0 cal</span></div>
       <p class="tip" style="margin:0 0 10px">Know the macros? Type them in. The name is optional.</p>
@@ -1984,11 +1989,13 @@ function toggleSet(D, name, orig, i, sw){
 function toggleComplete(D){
   D.complete=!D.complete;
   if(D.complete && D.startedAt && D.dur==null) D.dur = Date.now() - D.startedAt;   // freeze the workout clock
+  if(D.complete && REST) stopRest();                                              // no rest timer after the last set
   if(!D.complete) delete D.dur;                                                   // un-finished: clock picks back up
   saveDay(cur); render();
   if(D.complete && cur===todayStr() && firstTime(cur,"workout")){ const st = weekStats(weekStartOf(cur)); celebrate(`Workout done. That's ${st.done}${st.planned?` of ${st.planned}`:""} this week.`, true); }
 }
 function render(){
+  const keepY = window.scrollY;
   TRAVEL = {};
   checkLegacy();
   renderHeader();
@@ -1997,6 +2004,7 @@ function render(){
   try{ $("#hero").innerHTML = heroHTML(); }catch(e){ $("#hero").innerHTML = ""; }
   if(tab==="eat") initCarousel();
   if(FOCUS) renderFocus();
+  if(keepY && Math.abs(window.scrollY - keepY) > 1) window.scrollTo(0, keepY);   // a shorter page mid-render can pull you up; tabs still scroll to the top themselves
 }
 function updateFoodCal(){
   const c = Math.round(num($("#fp")?.value)*4 + num($("#fc")?.value)*4 + num($("#ff")?.value)*9);
@@ -2967,6 +2975,7 @@ function focusPre(it, sets, i, sug){
 function renderFocus(){
   const el = $("#focus");
   if(!FOCUS) return;
+  const keepY = (el.querySelector(".fwrap") || {}).scrollTop || 0;   // re-rendering replaces the scroller: put you back where you were
   const L = focusList();
   if(!L.length){ closeFocus(); return; }
   FOCUS.i = Math.max(0, Math.min(FOCUS.i, L.length-1));
@@ -3021,6 +3030,7 @@ function renderFocus(){
                : `<button class="${finished?"go":""}" data-fnav="1">Next exercise ›</button>`}
     </div></div>`;
   if(typeof fillDemos === "function") fillDemos(el);
+  const w = el.querySelector(".fwrap"); if(w && keepY) w.scrollTop = keepY;
 }
 $("#focus").addEventListener("click", e=>{
   const t = e.target.closest("button"); if(!t || !FOCUS) return;
@@ -3085,23 +3095,38 @@ setInterval(()=>{
 }, 1000);
 
 /* ---------- rest timer + toasts ---------- */
-let REST = null, restTick = null, audioCtx = null, wakeLock = null;
+let REST = null, restTick = null, restEndT = null, audioCtx = null, chimeBuf = null, wakeLock = null;
 const NATIVE = !!(window.MeritumNative && MeritumNative.on);
 function audio(){
   try{
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    if(audioCtx.state !== "running") audioCtx.resume();   // iPhone pauses ("interrupted") after calls, other apps, or locking
+    if(audioCtx.state !== "running") audioCtx.resume().catch(()=>{});   // iPhone pauses ("interrupted") after calls, other apps, or locking
   }catch(e){}
   return audioCtx;
 }
-function beep(){
-  const ctx = audio();
-  try{
-    [0, 0.3, 0.6].forEach(off=>{ const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "square"; o.frequency.value = 1000; o.connect(g); g.connect(ctx.destination);
-      const t0 = ctx.currentTime + off; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.5, t0+0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0+0.22); o.start(t0); o.stop(t0+0.25); });
-  }catch(e){}
+/* the soft three-note chime (rest-chime.wav, the same sound the iPhone app's lock-screen alert plays) */
+async function loadChime(){
+  if(chimeBuf || !audioCtx) return;
+  try{ const r = await fetch("rest-chime.wav"); const ab = await r.arrayBuffer(); chimeBuf = await new Promise((ok, no)=>audioCtx.decodeAudioData(ab, ok, no)); }catch(e){}
+}
+function chime(){
+  const ctx = audio(); if(!ctx) return;
+  const play = ()=>{
+    try{
+      if(chimeBuf){ const src = ctx.createBufferSource(), g = ctx.createGain(); g.gain.value = 0.9; src.buffer = chimeBuf; src.connect(g); g.connect(ctx.destination); src.start(); return; }
+      // not loaded (offline, first rest): the same three notes, drawn live
+      [[784, 0, .3], [1046.5, .16, .27], [1318.5, .32, .24]].forEach(([f, off, v])=>{
+        const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine"; o.frequency.value = f; o.connect(g); g.connect(ctx.destination);
+        const t0 = ctx.currentTime + off; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(v, t0+0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0+1.2); o.start(t0); o.stop(t0+1.25); });
+    }catch(e){}
+  };
+  // a paused context keeps its clock stopped, so notes scheduled now would never play: wait until it's running
+  if(ctx.state === "running") play(); else ctx.resume().then(play, ()=>{});
+}
+function restDone(r){
+  if(!(r && r.sys)) chime();   // iPhone app with alerts on: iOS plays the chime itself, right on time, locked or not
   try{ navigator.vibrate && navigator.vibrate([200,100,200]); }catch(e){}   // Android only; iPhone browsers can't vibrate
-  if(NATIVE) MeritumNative.buzz();   // the iPhone app can: felt even with the phone on silent, which mutes the beep
+  if(NATIVE) MeritumNative.buzz();   // the iPhone app can: felt even with the phone on silent, which mutes the chime
 }
 /* keep the screen on while resting, so the phone doesn't lock and silence the timer */
 async function holdScreen(on){
@@ -3113,16 +3138,28 @@ async function holdScreen(on){
 function startRest(sec){
   const ctx = audio();   // unlock sound on this tap (iPhone): play a silent blip inside the tap
   try{ const b = ctx.createBuffer(1, 1, 22050), src = ctx.createBufferSource(); src.buffer = b; src.connect(ctx.destination); src.start(0); }catch(e){}
+  loadChime();
   holdScreen(true);
-  if(NATIVE) MeritumNative.restPermission();   // first rest only: lets the iPhone app alert you when it's locked or in the background
-  REST = {end: Date.now() + sec*1000, total: sec*1000, done:false};
+  REST = {end: Date.now() + sec*1000, total: sec*1000, done:false, sys:false};
+  armRest();
   clearInterval(restTick); restTick = setInterval(drawRest, 250); drawRest();
+}
+/* a timer for the exact end (the 250 ms redraw can be held back), plus the iPhone's own alert */
+function armRest(){
+  clearTimeout(restEndT); if(!REST) return;
+  restEndT = setTimeout(drawRest, Math.max(0, REST.end - Date.now()) + 15);
+  if(NATIVE){ const r = REST; r.sys = false; MeritumNative.restAlert(r.end).then(ok=>{ r.sys = !!ok; }); }
+}
+function stopRest(){
+  REST = null; clearTimeout(restEndT);
+  if(NATIVE) MeritumNative.restAlertCancel();
+  drawRest();
 }
 function drawRest(){
   const el = $("#rest");
-  if(!REST){ el.hidden = true; clearInterval(restTick); document.body.classList.remove("resting"); holdScreen(false); return; }
+  if(!REST){ el.hidden = true; clearInterval(restTick); clearTimeout(restEndT); document.body.classList.remove("resting"); holdScreen(false); return; }
   const left = Math.max(0, REST.end - Date.now());
-  if(left === 0 && !REST.done){ REST.done = true; if(Date.now() - REST.end < 3000) beep(); setTimeout(()=>{ if(REST && REST.done){ REST = null; drawRest(); } }, 4000); }
+  if(left === 0 && !REST.done){ const r = REST; r.done = true; if(Date.now() - r.end < 3000 && !document.hidden) restDone(r); setTimeout(()=>{ if(REST === r){ REST = null; drawRest(); } }, 4000); }
   const mm = Math.floor(Math.ceil(left/1000)/60), ss = String(Math.ceil(left/1000)%60).padStart(2,"0");
   el.hidden = false; el.classList.toggle("go", REST.done); document.body.classList.add("resting");
   el.innerHTML = REST.done
@@ -3130,14 +3167,18 @@ function drawRest(){
     : `<div class="rrow"><div class="rt"><small>Rest</small>${mm}:${ss}</div><button data-rest="add">+15s</button><button data-rest="skip">Skip</button></div><div class="rbar"><i style="width:${100 - left/REST.total*100}%"></i></div>`;
 }
 document.addEventListener("visibilitychange", ()=>{
-  // iPhone app: the page stops running in the background, so hand the end of the rest to a notification, and take it back on return
-  if(NATIVE){ if(document.hidden && REST && !REST.done) MeritumNative.restAlert(REST.end); else if(!document.hidden) MeritumNative.restAlertCancel(); }
-  if(!document.hidden && REST){ if(!REST.done) holdScreen(true); drawRest(); }
+  if(document.hidden){
+    // iPhone app: the alert was scheduled when the rest started; if that didn't take, try once more on the way out
+    if(NATIVE && REST && !REST.done && !REST.sys) armRest();
+    return;
+  }
+  if(NATIVE && (!REST || REST.done)) MeritumNative.restAlertCancel();   // back in the app after the rest: clear the lock-screen banner
+  if(REST){ if(!REST.done) holdScreen(true); drawRest(); }
 });
 $("#rest").addEventListener("click", e=>{
   const b = e.target.closest("[data-rest]"); if(!b || !REST) return;
-  if(b.dataset.rest==="add"){ REST.end += 15000; REST.total += 15000; drawRest(); }
-  else { REST = null; drawRest(); }
+  if(b.dataset.rest==="add"){ REST.end += 15000; REST.total += 15000; armRest(); drawRest(); }
+  else stopRest();
 });
 let toastT = null;
 function showToast(msg, win){ const t = $("#toast"); t.textContent = msg; t.classList.toggle("win", !!win); t.hidden = false; clearTimeout(toastT); toastT = setTimeout(()=>t.hidden = true, win ? 4200 : 3200); }
@@ -3376,7 +3417,7 @@ function feedbackHTML(){
     <div class="card"><div class="field"><label for="fbtext">Your feedback</label><textarea id="fbtext" rows="6" style="width:100%;border:1px solid var(--line);border-radius:8px;background:var(--field);padding:10px;font:inherit" placeholder="Example: The meal swap button is hard to find."></textarea></div>
     <div class="err" id="fberr" role="alert"></div>
     <button class="primary" data-menu="send">${FEEDBACK_EMAIL?"Send":"Copy my feedback"}</button>
-    <p class="tip">${FEEDBACK_EMAIL?"Opens your email app with your note and your phone and app details filled in.":"Feedback email isn't set up yet, so this copies your note to paste into a text or email."}</p></div>`;
+    <p class="tip">${FEEDBACK_EMAIL?`Opens your email app, addressed to ${FEEDBACK_EMAIL}, with your note and your phone and app details filled in. If nothing opens, your note is also copied: paste it into an email to that address.`:"Feedback email isn't set up yet, so this copies your note to paste into a text or email."}</p></div>`;
 }
 function feedbackBody(text){
   const plan = S.plan ? `${S.plan.title}${S.plan.answers && S.plan.answers.track ? ` (${S.plan.answers.track})` : ""}` : "none";
@@ -3402,7 +3443,12 @@ document.addEventListener("click", async e=>{
     const text = ($("#fbtext").value || "").trim();
     if(!text){ $("#fberr").textContent = "Write a quick note first."; return; }
     const body = feedbackBody(text);
-    if(FEEDBACK_EMAIL){ location.href = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent("Meritum feedback")}&body=${encodeURIComponent(body)}`; return; }
+    if(FEEDBACK_EMAIL){
+      // copy it too: on a phone with no Mail account set up, the mailto link opens nothing
+      try{ await navigator.clipboard.writeText(body); }catch(err){}
+      showToast(`Opening your email to ${FEEDBACK_EMAIL}…`);
+      location.href = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent("Meritum feedback")}&body=${encodeURIComponent(body)}`; return;
+    }
     try{ await navigator.clipboard.writeText(body); showToast("Copied. Paste it into a text or email."); }catch(err){ $("#fberr").textContent = "Couldn't copy. Select the text and copy it yourself."; }
   }
 });

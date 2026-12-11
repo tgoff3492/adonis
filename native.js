@@ -7,9 +7,10 @@
      saveFile(blob, name)   hands a file (a backup) to the iPhone's share sheet,
                             where "Save to Files", Messages and Mail live
      buzz()                 a haptic tap, felt even with the ring/silent switch on silent
-     restPermission()       asks once (the first rest timer) to show notifications
-     restAlert(endMs)       a notification when the rest ends, for when the app is in the background or the phone is locked
-     restAlertCancel()      takes that notification back (the app is open again, so the timer shows itself)
+     restPermission()       asks once (the first rest timer) to show notifications; resolves true when allowed
+     restAlert(endMs)       schedules the end-of-rest chime and banner with iOS, so it sounds even when the
+                            phone is locked; resolves true when iOS will play it (the page then stays quiet)
+     restAlertCancel()      takes that alert back (Skip, Done, Finish workout) and clears it from the lock screen
      store                  Apple in-app purchases for Meritum Premium (StoreKit 2, through @capgo/native-purchases):
        store.products(subIds, oneTimeIds)  localized prices and trial details from the App Store
        store.buy(id, isSub)                runs Apple's purchase sheet; resolves "bought" | "cancelled" | "pending"
@@ -56,23 +57,37 @@
   function buzz() {
     try { Haptics.notification({ type: 'SUCCESS' }).then(() => setTimeout(() => Haptics.vibrate().catch(() => {}), 350)).catch(() => {}); } catch (e) {}
   }
-  let asked = false;
+  // Rest timer alerts. The rest's end is handed to iOS as a notification the moment the rest starts,
+  // with Meritum's own soft chime (rest-chime.wav, in the app's web folder). iOS plays it on time
+  // whether the app is open, in the background or the phone is locked, so the page never has to
+  // be awake to make the sound. While the app is open it shows as a banner too.
+  let perm = null;   // null: not asked yet, then true/false
   async function restPermission() {
-    if (asked) return; asked = true;
+    if (perm !== null) return perm;
     try {
-      const p = await Notes.checkPermissions();
-      if (p.display === 'prompt' || p.display === 'prompt-with-rationale') await Notes.requestPermissions();
-    } catch (e) {}
+      let p = await Notes.checkPermissions();
+      if (p.display === 'prompt' || p.display === 'prompt-with-rationale') p = await Notes.requestPermissions();
+      perm = p.display === 'granted';
+    } catch (e) { perm = false; }
+    return perm;
   }
+  // resolves true when iOS will sound the end of the rest itself, false when the page has to
   async function restAlert(endMs) {
     try {
-      if (!(endMs > Date.now() + 1000)) return;
+      if (!(endMs > Date.now() + 1000)) return false;
+      if (!(await restPermission())) return false;
       await Notes.cancel({ notifications: [{ id: REST_ID }] }).catch(() => {});
-      await Notes.schedule({ notifications: [{ id: REST_ID, title: 'Rest is over', body: 'Time for your next set.', schedule: { at: new Date(endMs), allowWhileIdle: true } }] });
-    } catch (e) {}
+      await Notes.schedule({ notifications: [{
+        id: REST_ID, title: 'Rest is over', body: 'Time for your next set.',
+        sound: 'rest-chime.wav', foreground: true,
+        schedule: { at: new Date(endMs), allowWhileIdle: true },
+      }] });
+      return true;
+    } catch (e) { return false; }
   }
   async function restAlertCancel() {
     try { await Notes.cancel({ notifications: [{ id: REST_ID }] }); } catch (e) {}
+    try { await Notes.removeDeliveredNotificationsById({ ids: [REST_ID] }); } catch (e) {}
   }
 
   const SUBS = 'subs', INAPP = 'inapp';
