@@ -50,6 +50,18 @@ npx cap open ios          # opens Xcode; pick your team under Signing & Capabili
 - **App Privacy** answers in App Store Connect, age rating, category (Health & Fitness), description, keywords, and 6.9″ iPhone screenshots.
 - A crisp 1024 px icon: the current one is the 512 px icon scaled up.
 
+## Apple Health (wearables)
+
+Meritum reads active calories, heart rate and workouts from Apple Health (read only), through `@capgo/capacitor-health`. Anything that syncs to Health works: Apple Watch, Garmin, Whoop, Oura, Fitbit and more. It powers the post-workout summary, "Burned so far today" on the Eat tab, and the weekly activity check (which offers to count half the gap between what the watch logs and what the activity level assumes, as `burnAdj`).
+
+One-time setup before the first build with it:
+
+1. developer.apple.com → Certificates, Identifiers & Profiles → Identifiers → `com.getmeritum.app` → tick **HealthKit** → Save. (The build signs the app with `ios/App/App/App.entitlements`; if the App ID doesn't allow HealthKit, the upload step fails.)
+2. App Store Connect → Meritum → App Privacy: add **Health & Fitness → Health** (used for app functionality, linked to the user if they're signed in, not used for tracking).
+3. The privacy policy (`privacy.html`) should say that Meritum reads heart rate, active calories and workouts from Apple Health, only to show them in the app, and never shares or sells them or uses them for ads (Apple requires this for HealthKit apps).
+
+The archive is built unsigned, so the workflow signs it ad hoc with the entitlements before the export re-signs it for the App Store ("Put the app's entitlements (HealthKit) into the archive").
+
 ## Meritum Premium (in-app purchases)
 
 Purchases run through Apple's StoreKit 2 with the `@capgo/native-purchases` plugin. There's no server and no third-party account: the app asks StoreKit what this Apple ID owns (`premium.js`).

@@ -17,7 +17,12 @@
        store.owned()                       product ids this Apple ID owns right now (active subscriptions,
                                            Family Sharing included, and one-time purchases that weren't refunded)
        store.restore()                     syncs with the App Store, then returns owned()
-       store.manage()                      Apple's own screen to change or cancel a subscription */
+       store.manage()                      Apple's own screen to change or cancel a subscription
+     health                 Apple Health, read only (@capgo/capacitor-health): what a wearable recorded
+       health.available()                  true on an iPhone with Health
+       health.connect()                    Apple's permission sheet (heart rate, active calories, workouts)
+       health.session(start, end, exact)   { cal, hr, hrMax, from, to, src } for one workout (nulls when nothing was recorded)
+       health.dailyActive(days)            [{ d, cal }] active calories for each of the last days */
 (() => {
   'use strict';
   const C = window.Capacitor;
@@ -31,6 +36,7 @@
   const Haptics = plugin('Haptics');
   const Notes = plugin('LocalNotifications');
   const Purchases = plugin('NativePurchases');
+  const Health = plugin('Health');
   const REST_ID = 1001;
 
   const toBase64 = (blob) => new Promise((res, rej) => {
@@ -90,6 +96,55 @@
     try { await Notes.removeDeliveredNotificationsById({ ids: [REST_ID] }); } catch (e) {}
   }
 
+  /* Apple Health: whatever the person's wearable writes there (Apple Watch, Garmin, Whoop, Oura, Fitbit
+     and others sync into it). Read only. HealthKit never says whether reading was allowed, so "no data"
+     is the only sign of a denied permission. */
+  const READS = ['calories', 'heartRate', 'workouts'];
+  const iso = (ms) => new Date(ms).toISOString();
+  const health = {
+    async available() { try { return !!(await Health.isAvailable()).available; } catch (e) { return false; } },
+    async connect() { await Health.requestAuthorization({ read: READS }); return true; },
+    // one workout: active calories and heart rate between two times. If a watch recorded a workout that
+    // overlaps it, that workout's own start, end and calories are used (it's the most accurate record).
+    // exact: startMs-endMs is the real workout (the person tapped Start workout). Without it the window is a
+    // guess, so only a watch-recorded workout inside it counts.
+    async session(startMs, endMs, exact) {
+      let from = startMs, to = endMs, cal = null, src = '';
+      try {
+        const { workouts } = await Health.queryWorkouts({ startDate: iso(startMs - 30 * 60000), endDate: iso(endMs + 30 * 60000), limit: 20 });
+        const over = (w) => Math.min(endMs, Date.parse(w.endDate)) - Math.max(startMs, Date.parse(w.startDate));
+        const best = (workouts || []).filter((w) => !/meritum/i.test(w.sourceName || '') && over(w) > 0).sort((a, b) => over(b) - over(a))[0];
+        const len = (w) => Date.parse(w.endDate) - Date.parse(w.startDate);
+        if (best && over(best) > 0.5 * Math.min(endMs - startMs, len(best))) {
+          from = Date.parse(best.startDate); to = Date.parse(best.endDate); src = best.sourceName || ''; exact = true;
+          if (best.totalEnergyBurned > 0) cal = best.totalEnergyBurned;
+        }
+      } catch (e) {}
+      if (!exact) return { cal: null, hr: null, hrMax: null, from, to, src: '' };
+      const agg = async (dataType, aggregation) => {
+        const { samples } = await Health.queryAggregated({ dataType, startDate: iso(from), endDate: iso(to), bucket: 'day', aggregation });
+        return samples || [];
+      };
+      try {
+        if (cal == null) { const c = (await agg('calories', 'sum')).reduce((a, x) => a + (x.values.sum ?? x.value ?? 0), 0); if (c > 0) cal = c; }
+      } catch (e) {}
+      let hr = null, hrMax = null;
+      try {
+        const { samples } = await Health.readSamples({ dataType: 'heartRate', startDate: iso(from), endDate: iso(to), limit: 5000, ascending: true });
+        const v = (samples || []).map((x) => x.value).filter((x) => x > 30 && x < 240);
+        if (v.length) { hr = v.reduce((a, b) => a + b, 0) / v.length; hrMax = Math.max(...v); if (!src) src = samples[0].sourceName || ''; }
+      } catch (e) {}
+      return { cal, hr, hrMax, from, to, src };
+    },
+    // active calories per local day, newest last: [{ d: 'YYYY-MM-DD', cal }]
+    async dailyActive(days) {
+      const start = new Date(); start.setHours(0, 0, 0, 0); start.setDate(start.getDate() - (days - 1));
+      const { samples } = await Health.queryAggregated({ dataType: 'calories', startDate: start.toISOString(), endDate: iso(Date.now()), bucket: 'day', aggregation: 'sum' });
+      const pad = (n) => String(n).padStart(2, '0');
+      return (samples || []).map((x) => { const t = new Date(x.startDate); return { d: `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`, cal: x.values.sum ?? x.value ?? 0 }; });
+    },
+  };
+
   const SUBS = 'subs', INAPP = 'inapp';
   const store = {
     async products(subIds, oneTimeIds) {
@@ -120,5 +175,5 @@
     async manage() { try { await Purchases.manageSubscriptions(); } catch (e) {} },
   };
 
-  window.MeritumNative = { on: true, webUrl: 'https://tgoff3492.github.io/adonis/', saveFile, buzz, restPermission, restAlert, restAlertCancel, store };
+  window.MeritumNative = { on: true, webUrl: 'https://tgoff3492.github.io/adonis/', saveFile, buzz, restPermission, restAlert, restAlertCancel, store, health };
 })();
