@@ -1073,7 +1073,8 @@ function nutriInputs(){
 function nutriNow(onDate){
   if(!S.nutri || !N) return null;
   const b = latestBody(), n = S.nutri;
-  return N.compute(nutriInputs(), {today:onDate||todayStr(), trainingDays:trainingDaysPerWeek(), weight:b.weight, bf:b.bf, waist:b.waist, adj:(n.adj||0)+(n.burnAdj||0), cut:n.cut, ramp:n.ramp});
+  const L = calibOn();
+  return N.compute(nutriInputs(), {today:onDate||todayStr(), trainingDays:trainingDaysPerWeek(), weight:b.weight, bf:b.bf, waist:b.waist, adj:L ? 0 : (n.adj||0), tdee:L ? L.tdee : 0, cut:n.cut, ramp:n.ramp});
 }
 function isTrainingDay(d){
   if(!S.plan) return true;
@@ -1264,7 +1265,7 @@ function eatMessages(r){
   if(r.cut && r.cut.done)
     out.push(`<div class="msg"><p><b>You finished your ${r.cut.weeks}-week cut.</b> Nice work. Next, I'll bring your calories back up to maintenance over two weeks so the scale doesn't jump.</p><div class="acts"><button class="linkbtn go" data-act="cut-finish">Move to maintenance</button></div></div>`);
   // weekly trend check (never during pregnancy)
-  if(r.status!=="pregnant" && !(r.cut && r.cut.done)){
+  if(r.status!=="pregnant" && !(r.cut && r.cut.done) && !r.learned){
     const snoozed = n.snooze && N.daysBetween(todayStr(), n.snooze) < 7;
     const startedAgo = n.started ? N.daysBetween(todayStr(), n.started) : 99;
     if(!snoozed && startedAgo >= 14){
@@ -1305,7 +1306,7 @@ function renderEat(){
       <button class="primary" data-act="nutri-edit" style="background:var(--gold-btn);color:#1E1E22">Set up my nutrition</button>${ct?`<div class="nsum">${coachRow}<div class="acts">${coachActs}</div></div>`:""}`;
   } else {
     const canCut = r.status!=="pregnant" && !(r.cut && !r.cut.done);
-    top = `${eatMessages(r)}${T.coach?"":burnMsg(r)}<div class="nsum">${coachRow}
+    top = `${eatMessages(r)}${T.coach?"":calibMsg(r)}<div class="nsum">${coachRow}
       <div class="acts" style="margin-top:0">${canCut?`<button class="linkbtn" data-act="start-cut">${r.goal==="cut"?"Set how long to cut":"Start a cut"}</button>`:""}${r.cut && !r.cut.done?`<button class="linkbtn" data-act="cut-end">End cut early</button>`:""}${r.status==="breastfeeding"?`<button class="linkbtn" data-act="bf-stop">Stopped breastfeeding</button>`:""}${coachActs}<button class="linkbtn" data-act="nutri-edit">Edit my answers</button><button class="linkbtn" data-act="nutri-why">How this is calculated</button></div>
       ${T.coach?`<p class="tip" style="margin:10px 0 0">Meritum's own estimate today: ${(()=>{ const o = targetsOn(cur, true); return `${o.cal.toLocaleString()} cal · ${o.protein} g protein`; })()}. Your coach's numbers are what count toward your goals.</p>`:""}
       <div id="why" hidden>${whyBlock(r)}</div></div>`;
@@ -1376,12 +1377,13 @@ function whyBlock(r){
     ["Body fat", r.bf!=null ? `${r.bf}% (from ${r.bfSource})` : "Not used"],
     ["BMI", r.bmi],
     ["Burn at rest", `${r.bmr.toLocaleString()} cal (${r.bmrHow})`],
-    ["With activity", `${r.tdee.toLocaleString()} cal (×${r.mult}: ${r.lifeLbl.toLowerCase()}, ${trainingDaysPerWeek()} training days)`],
+    r.learned ? ["Maintenance, learned", `${r.tdee.toLocaleString()} cal (from your food log, weigh-ins and Apple Health; your watch reads about ${calibPct(S.nutri.calib.k)} for you)`]
+              : ["With activity", `${r.tdee.toLocaleString()} cal (×${r.mult}: ${r.lifeLbl.toLowerCase()}, ${trainingDaysPerWeek()} training days)`],
   ];
   if(r.delta) rows.push([r.delta<0?"Cut":"Bulk", `${r.delta>0?"+":""}${r.delta} cal`]);
   if(r.extra) rows.push([r.status==="pregnant"?"Pregnancy":"Breastfeeding", `+${r.extra} cal`]);
-  if(S.nutri.adj) rows.push(["Weekly check-ins", `${S.nutri.adj>0?"+":""}${S.nutri.adj} cal`]);
-  if(S.nutri.burnAdj) rows.push(["Wearable activity", `${S.nutri.burnAdj>0?"+":""}${S.nutri.burnAdj} cal (half the gap between what your watch logs and what your activity level assumes)`]);
+  if(S.nutri.adj && !r.learned) rows.push(["Weekly check-ins", `${S.nutri.adj>0?"+":""}${S.nutri.adj} cal`]);
+
   rows.push(["Protein", `${r.protein} g`], ["Fat", `${r.fat} g`], ["Carbs", r.cycle?`${r.carbsTrain} g training days, ${r.carbsRest} g rest days`:`${r.carbs} g`]);
   return `<dl class="kv" style="margin-top:12px">${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${r.notes.length?`<ul class="sub" style="padding-left:18px;margin:10px 0 0">${r.notes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}`;
 }
@@ -3209,26 +3211,51 @@ async function pullBurn(force){
 }
 function burnLine(){
   const v = healthOn() && S.burn ? S.burn[cur] : 0; if(!(v > 0)) return "";
-  return `<p class="left burnline"><span class="lt">Burned ${cur===todayStr()?"so far today":"this day"}:</span> <b>${v.toLocaleString()} active cal</b> <span class="src">Apple Health</span></p>`;
+  const c = calibOn(), real = c ? Math.round(v * c.k / 10) * 10 : 0;
+  return `<p class="left burnline"><span class="lt">Burned ${cur===todayStr()?"so far today":"this day"}:</span> <b>${v.toLocaleString()} active cal</b> <span class="src">Apple Health${c && Math.abs(real - v) >= 10 ? ` · about ${real.toLocaleString()} for you` : ""}</span></p>`;
 }
-/* Weekly activity check. The targets already count activity through the activity level and training days
-   (TDEE − resting burn − ~10% for digestion). When a week of watch data says you move a lot more (or less),
-   offer to count HALF the gap: watches tend to read high, and the weekly weigh-ins still have the final say.
-   The suggestion is an absolute amount (burnAdj), so accepting it twice never stacks. */
-function burnCheck(r){
-  if(!healthOn() || !r || !S.burn || !S.nutri || r.status==="pregnant") return null;
-  const vals = [1,2,3,4,5,6,7].map(i=>S.burn[addDays(todayStr(), -i)]).filter(v=>v > 0);
-  if(vals.length < 5) return null;
-  const avg = vals.reduce((a,b)=>a+b,0) / vals.length, assumed = r.tdee - r.bmr - 0.1*r.tdee;
-  const target = Math.max(-300, Math.min(300, Math.round((avg - assumed) * 0.5 / 25) * 25)), now = S.nutri.burnAdj || 0;
-  const wk = weekStartOf(todayStr());
-  if(Math.abs(target - now) < 75 || S.nutri.burnSeen === wk) return null;
-  return {avg: Math.round(avg), assumed: Math.max(0, Math.round(assumed/10)*10), target, now, wk};
+/* ---------- wearable recalibration (Premium) ----------
+   Once a week, with ~4 weeks of food logs, weigh-ins and Apple Health data, Meritum works out how far off
+   this person's watch is (nutrition.js calibrate: what they really burned = eaten − what the scale says
+   was stored) and offers a learned maintenance: resting burn + that correction × recent watch calories.
+   Accepting it saves {k, tdee, at}; it replaces the activity-level formula and the weigh-in check-ins,
+   and stops counting after 5 weeks without a fresh check, so stale numbers never stick. */
+const CALIB_DAYS = 28;
+function calibPct(k){ const p = Math.round((1/k - 1)*100); return Math.abs(p) < 3 ? "right" : `${Math.abs(p)}% ${p>0?"high":"low"}`; }
+function calibOn(){
+  const c = S.nutri && S.nutri.calib;
+  if(!c || !hasPremium() || !(c.tdee > 0) || !c.at) return null;
+  return N.daysBetween(todayStr(), c.at) <= 35 ? c : null;
 }
-function burnMsg(r){
-  const b = burnCheck(r); if(!b) return "";
-  const d = b.target - b.now;
-  return `<div class="msg adj"><p>Your watch logged about ${b.avg.toLocaleString()} active calories a day this week. Your targets assume about ${b.assumed.toLocaleString()}. Watches tend to read high, so Meritum counts half the gap. ${d>0?"Raise":"Lower"} your daily calories by ${Math.abs(d)}?</p><div class="acts"><button class="linkbtn go" data-burn="yes" data-v="${b.target}" data-wk="${b.wk}">Yes, update</button><button class="linkbtn" data-burn="no" data-wk="${b.wk}">Not now</button></div></div>`;
+function calibCheck(r){
+  if(!healthOn() || !S.nutri || !r || r.status!=="none" || !S.burn) return null;
+  const t = todayStr(), cut = S.nutri.cut;
+  if(cut && cut.start && N.daysBetween(t, cut.start) < 14) return null;   // early cut: water weight hides what's really happening
+  const days = [];
+  for(let i = CALIB_DAYS; i >= 1; i--){
+    const d = addDays(t, -i), D = S.days[d], ate = D && D.food && D.food.length ? totals(D).cal : 0;
+    days.push({d, eaten: ate >= Math.max(900, 0.5*r.cal) ? ate : 0, active: S.burn[d] || 0});   // a day only counts as logged when it looks complete
+  }
+  const bfs = Object.keys(S.days).sort().filter(d=>num(S.days[d].bf) > 0).map(d=>({d, bf:num(S.days[d].bf)}));
+  const c = N.calibrate(days, weights(), bfs, r.bmr);
+  if(!c) return null;
+  const prev = S.nutri.calib, k = prev && prev.k ? prev.k + 0.5*(c.k - prev.k) : c.k;   // move halfway each week: one odd week can't swing it
+  const recent = days.slice(-14).map(x=>x.active).filter(v=>v > 0);
+  if(recent.length < 7) return null;
+  const act = recent.reduce((a,b)=>a+b,0) / recent.length;
+  const tdee = Math.round(N.learnedTdee(r.bmr, k, act) / 10) * 10;
+  const now = r.learned ? r.tdee : r.tdee + (S.nutri.adj||0);
+  const wk = weekStartOf(t);
+  if(Math.abs(tdee - now) < 75 || S.nutri.calibSeen === wk) return null;
+  return {...c, k, tdee, change: tdee - now, wk};
+}
+function calibMsg(r){
+  const c = calibCheck(r); if(!c) return "";
+  if(!hasPremium()){
+    if((S.nutri.seen||{})["premium-calib"]) return "";
+    return `<div class="msg"><p>Meritum can learn how accurate your watch is for you, from your food log and weigh-ins, and set your calories from what you really burn. Part of Meritum Premium.</p><div class="acts"><button class="linkbtn go" data-premium="calib">See Premium</button><button class="linkbtn" data-seen="premium-calib">Not now</button></div></div>`;
+  }
+  return `<div class="msg adj"><p>Meritum compared ${c.n} days of your food log and weigh-ins with Apple Health. Your watch reads about ${calibPct(c.k)} for you${c.recomp ? " (counting your body fat check-ins, so muscle gained isn't mistaken for extra food)" : ""}, so your maintenance is about ${c.tdee.toLocaleString()} calories. ${c.change>0?"Raise":"Lower"} your daily calories by ${Math.abs(c.change)}?</p><div class="acts"><button class="linkbtn go" data-calib="yes" data-k="${c.k.toFixed(3)}" data-tdee="${c.tdee}" data-wk="${c.wk}">Yes, update</button><button class="linkbtn" data-calib="no" data-wk="${c.wk}">Not now</button></div></div>`;
 }
 /* the workout window: Start workout to Finish, when both were tapped */
 function wearWindow(D){
@@ -3284,22 +3311,23 @@ function openSummary(d){
 function redrawSummary(d){ const box = document.querySelector(`#builder [data-sum="${d}"]`); if(box) box.outerHTML = summaryHTML(d); render(); }
 function healthSheetHTML(){
   return `<p class="sub">Meritum reads active calories, heart rate and workouts from Apple Health. Anything that syncs to Health works: Apple Watch, Garmin, Whoop, Oura, Fitbit and more. It never writes to Health, and the data stays on your phone and in your Meritum account.</p>
-    <div class="card"><p style="margin:0 0 6px"><b>What you get</b></p><ul style="margin:0;padding-left:18px"><li>Calories burned and average heart rate after every workout</li><li>What you've burned today on the Eat tab</li><li>A weekly check of your activity against your calorie targets</li></ul></div>
+    <div class="card"><p style="margin:0 0 6px"><b>What you get</b></p><ul style="margin:0;padding-left:18px"><li>Calories burned and average heart rate after every workout</li><li>What you've burned today on the Eat tab</li><li>With Premium: calorie targets that learn how accurate your watch is for you, from your food log and weigh-ins</li></ul></div>
     ${healthOn() ? `<p class="tip"><b>Connected.</b> To change what Meritum can read, open Settings › Health › Data Access & Devices › Meritum on your iPhone.</p><button class="primary" data-health="connect">Check permissions again</button><button class="linkbtn" data-health="off" style="margin-top:10px">Stop using Apple Health in Meritum</button>`
       : `<button class="primary" data-health="connect">Connect Apple Health</button>`}
+    <p class="tip"><b>Apple Watch tip:</b> keep your height and weight current in the Watch app (My Watch › Health › Health Details), and now and then do a 20-minute outdoor walk or run with the Workout app. That's how the watch calibrates its own calorie estimates.</p>
     <p class="err" id="healtherr" role="alert"></p>`;
 }
 document.addEventListener("click", async e=>{
   const s = e.target.closest("[data-wsum]"); if(s){ openSummary(s.dataset.wsum); return; }
-  const b = e.target.closest("[data-burn]");
+  const b = e.target.closest("[data-calib]");
   if(b && S.nutri){
-    if(b.dataset.burn==="yes"){ S.nutri.burnAdj = +b.dataset.v || 0; setStatus("Targets updated"); }
-    S.nutri.burnSeen = b.dataset.wk; cacheLocal(); render(); return;
+    if(b.dataset.calib==="yes" && hasPremium()){ S.nutri.calib = {k: +b.dataset.k, tdee: +b.dataset.tdee, at: todayStr()}; setStatus("Targets updated"); }
+    S.nutri.calibSeen = b.dataset.wk; cacheLocal(); render(); return;
   }
   const t = e.target.closest("[data-health]"); if(!t || !HEALTH) return;
   const m = t.dataset.health;
   if(m==="menu"){ openSheet("Apple Health", healthSheetHTML()); return; }
-  if(m==="off"){ try{ localStorage.removeItem("meritum-health"); }catch(err){} if(S.nutri && S.nutri.burnAdj){ S.nutri.burnAdj = 0; cacheLocal(); } openSheet("Apple Health", healthSheetHTML()); render(); return; }
+  if(m==="off"){ try{ localStorage.removeItem("meritum-health"); }catch(err){} if(S.nutri && S.nutri.calib){ S.nutri.calib = null; cacheLocal(); } openSheet("Apple Health", healthSheetHTML()); render(); return; }
   if(m==="recheck"){ const d = t.dataset.d, D = S.days[d]; if(D) delete D.wear; t.disabled = true; t.textContent = "Checking…"; await pullWear(d); redrawSummary(d); return; }
   if(m==="connect"){
     const err = $("#healtherr");
@@ -3425,7 +3453,7 @@ function premiumStatus(){
   const k = window.Premium && Premium.kind();
   if(k) return {lifetime:"Lifetime. Thank you for supporting Meritum", annual:"Yearly subscription", monthly:"Monthly subscription"}[k];
   if(legacy()) return "Free for you, because you were here first";
-  return "Meal plans, weekly check-ins and more";
+  return "Meal plans, calorie adjustments and more";
 }
 function premiumCard(why, title, text){
   return `<div class="nsum premium-card" style="margin-top:6px">${title?`<div class="k">${esc(title)}</div>`:""}<p style="margin:6px 0 0">${esc(text)}</p><div class="acts"><button class="linkbtn go" data-premium="${esc(why)}">See Premium</button></div></div>`;
@@ -3447,6 +3475,7 @@ function paywallHTML(){
   const feats = [
     ["Meal plans", "A week of real meals sized to your targets, with a grocery list and prep days"],
     ["Weekly check-ins", "Your calories adjust from your weigh-ins so you stay on pace"],
+    ["Calories that learn your watch", "Meritum works out how accurate your watch is for you, from your food log and weigh-ins, and sets your calories from what you really burn"],
     ["Carb cycling", "More carbs on training days, less on rest days, same weekly total"],
     ["Muscle vs fat", "See how much of your weight change is muscle and how much is fat"],
   ];

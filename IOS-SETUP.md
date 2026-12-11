@@ -52,7 +52,7 @@ npx cap open ios          # opens Xcode; pick your team under Signing & Capabili
 
 ## Apple Health (wearables)
 
-Meritum reads active calories, heart rate and workouts from Apple Health (read only), through `@capgo/capacitor-health`. Anything that syncs to Health works: Apple Watch, Garmin, Whoop, Oura, Fitbit and more. It powers the post-workout summary, "Burned so far today" on the Eat tab, and the weekly activity check (which offers to count half the gap between what the watch logs and what the activity level assumes, as `burnAdj`).
+Meritum reads active calories, heart rate and workouts from Apple Health (read only), through `@capgo/capacitor-health`. Anything that syncs to Health works: Apple Watch, Garmin, Whoop, Oura, Fitbit and more. It powers the post-workout summary and "Burned so far today" on the Eat tab (free), and, with Premium, the wearable recalibration: from ~4 weeks of food logs, weigh-ins (and body fat check-ins, for recomps) it learns how far off the watch is for this person and offers a learned maintenance (`S.nutri.calib`), which replaces the activity-level formula and the weigh-in check-ins. Checks: `tests/calibrate-tests.js`.
 
 One-time setup before the first build with it:
 
@@ -71,7 +71,7 @@ Purchases run through Apple's StoreKit 2 with the `@capgo/native-purchases` plug
   - Non-consumable: `com.getmeritum.app.premium.lifetime` ($99.99 founding price, $149.99 after 90 days)
   - Turn on Family Sharing for the annual plan and Lifetime.
 - **Before anything can be sold:** the Paid Applications agreement, tax and banking forms (Business section), and enrollment in the App Store Small Business Program (15% commission).
-- **What's Premium:** meal plans with grocery and prep lists, weekly calorie check-ins, carb cycling, and the muscle vs fat chart. Everything else is free.
+- **What's Premium:** meal plans with grocery and prep lists, every calorie adjustment (weekly weigh-in check-ins and the wearable recalibration), carb cycling, and the muscle vs fat chart. Everything else is free.
 - **The Meritum Promise:** profiles with plans or logged days dated before `PREMIUM_FROM` (in `index.html`) keep Premium features free. The flag (`legacyFree`) is saved with the profile and syncs with the account.
 - **App Review** checks that the Premium screen shows prices from the App Store (never typed in), the renewal terms, Restore purchases, and working Terms of Use and Privacy Policy links. `PRIVACY_URL` in `index.html` must point to a published page before you submit.
 - **Testing:** TestFlight builds use Apple's sandbox, so purchases are free. Settings → App Store → Sandbox Account on the iPhone lets you sign in with a sandbox tester from App Store Connect → Users and Access → Sandbox.

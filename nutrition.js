@@ -98,7 +98,9 @@ function compute(p, o) {
 
   const td = Math.max(0, Math.min(7, +o.trainingDays || 0));
   const mult = Math.min(1.9, (LIFE[p.life] || 1.3) + 0.06 * td);
-  const tdee = bmr * mult;
+  // o.tdee: maintenance learned from this person's own food log, weigh-ins and wearable (calibrate below)
+  const learned = +o.tdee > 0;
+  const tdee = learned ? +o.tdee : bmr * mult;
 
   // status
   const status = sex === "female" ? (p.status || "none") : "none";
@@ -196,7 +198,7 @@ function compute(p, o) {
 
   return {
     cal, protein, fat, carbs, carbsTrain, carbsRest, cycle: p.carbs === "cycle",
-    bmr: round(bmr, 10), tdee: round(tdee, 10), mult: Math.round(mult * 100) / 100, bmrHow,
+    bmr: round(bmr, 10), tdee: round(tdee, 10), mult: Math.round(mult * 100) / 100, bmrHow, learned,
     bf: bf != null ? Math.round(bf * 10) / 10 : null, bfSource, bmi: Math.round(bmi * 10) / 10,
     weight: Math.round(weight * 10) / 10, goal, pace, delta: round(delta, 10), extra,
     status, trimester: tri, gestWeeks: status === "pregnant" ? Math.floor(gestWeeks(p.dueDate, today)) : null,
@@ -229,5 +231,49 @@ function trendCheck(weights, goal, pace, today, weightNow) {
   return null;
 }
 
-root.AdonisNutrition = { compute, trendCheck, navyBF, caliperBF, CALIPER_SITES,trimesterOf, gestWeeks, daysBetween };
+/* ---------- wearable recalibration ----------
+   How far off is this person's watch? Energy in minus energy stored is what they really burned:
+     burned = eaten − stored,  stored = the weight trend × ~3,500 cal per lb
+   (or, with body fat readings near both ends, fat change × 3,500 + lean change × ~830, so a recomp,
+   where the scale barely moves, still counts). The watch's share of that is its active calories:
+     burned = resting burn + k × watch active + ~10% of what's eaten (digestion)
+   k is the person's own correction for the watch (0.85 = it reads ~15% high for them).
+   days:    [{ d, eaten, active }] the window, oldest first. eaten = 0 on days not fully logged; active = 0 with no watch data
+   weights: [{ d, w }] sorted; bfs: [{ d, bf }] sorted (optional); bmr: resting burn
+   Returns null when the data can't support it, else { k, raw, burned, eaten, active, stored, n, lbPerWeek, recomp } */
+const FAT_CAL = 3500, LEAN_CAL = 830, TEF = 0.1;
+function calibrate(days, weights, bfs, bmr, opts) {
+  opts = opts || {};
+  if (!days.length || !(bmr > 0)) return null;
+  const good = days.filter(x => x.eaten > 0 && x.active > 0);
+  if (good.length < (opts.minDays || 14)) return null;
+  const first = days[0].d, last = days[days.length - 1].d;
+  const ws = weights.filter(x => x.d >= first && x.d <= last);
+  if (ws.length < 8 || daysBetween(ws[ws.length - 1].d, ws[0].d) < 14) return null;
+  const mean = a => a.reduce((t, v) => t + v, 0) / a.length;
+  const xs = ws.map(x => daysBetween(x.d, first)), ys = ws.map(x => x.w), mx = mean(xs), my = mean(ys);
+  const sxx = xs.reduce((t, x) => t + (x - mx) * (x - mx), 0);
+  if (!sxx) return null;
+  const slope = xs.reduce((t, x, i) => t + (x - mx) * (ys[i] - my), 0) / sxx;   // lb per day
+  const fit = d => my + slope * (daysBetween(d, first) - mx);
+  let stored = slope * FAT_CAL, recomp = false;
+  const near = (d) => (bfs || []).filter(b => Math.abs(daysBetween(b.d, d)) <= 7 && b.bf > 3 && b.bf < 60);
+  const b0 = near(first)[0], b1 = near(last).slice(-1)[0];
+  if (b0 && b1 && daysBetween(b1.d, b0.d) >= 14) {
+    const w0 = fit(b0.d), w1 = fit(b1.d), f0 = w0 * b0.bf / 100, f1 = w1 * b1.bf / 100, span = daysBetween(b1.d, b0.d);
+    stored = (f1 - f0) / span * FAT_CAL + ((w1 - f1) - (w0 - f0)) / span * LEAN_CAL;
+    recomp = true;
+  }
+  const eaten = mean(good.map(x => x.eaten)), active = mean(good.map(x => x.active));
+  const burned = eaten - stored;
+  const raw = (burned - TEF * eaten - bmr) / active;
+  if (!(raw > 0.1 && raw < 1.8)) return null;   // far outside what watches do: usually missed food logs, so don't learn from it
+  const k = Math.max(0.4, Math.min(1.3, raw));
+  return { k, raw, burned: Math.round(burned), eaten: Math.round(eaten), active: Math.round(active), stored: Math.round(stored),
+           n: good.length, lbPerWeek: Math.round(slope * 7 * 100) / 100, recomp };
+}
+/* maintenance from a calibrated watch: resting burn + k × recent active calories, plus digestion */
+function learnedTdee(bmr, k, active) { return (bmr + k * active) / (1 - TEF); }
+
+root.AdonisNutrition = { compute, trendCheck, calibrate, learnedTdee, navyBF, caliperBF, CALIPER_SITES,trimesterOf, gestWeeks, daysBetween };
 })(typeof window !== "undefined" ? window : globalThis);
