@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Meritum</title>
 <meta name="theme-color" content="#6E1F24" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#3E1014" media="(prefers-color-scheme: dark)">
@@ -57,7 +57,7 @@
   --hero:#3E1014; --hero-muted:#D3BBB5; --soft:#2E2628; --warnbg:#3A2526; --brand:#E6C98E;
 }
 *,*::before,*::after{box-sizing:inherit}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body);-webkit-font-smoothing:antialiased}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
@@ -289,6 +289,14 @@ details.notes ul{margin:6px 0 0;padding-left:18px}
 .fsearch{display:flex;gap:8px;margin:0 0 10px}
 .fsearch input{flex:1;min-width:0;padding:13px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:17px}
 .fsearch .linkbtn{padding:0 18px;font-size:16px}
+.addtop{margin:4px 0 14px}
+.left.burnline .src{color:var(--muted);font-size:13px;margin-left:4px}
+.stiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:10px 0 12px}
+.stile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
+.stile b{display:block;font:800 26px/1.1 var(--display)}
+.stile span{font-size:13px;color:var(--muted)}
+.scanbig{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;margin:0 0 10px;border:0;border-radius:12px;background:var(--gold-btn);color:#1E1E22;font:800 19px var(--display);letter-spacing:.03em;text-transform:uppercase;cursor:pointer;touch-action:manipulation}
+.scanbig svg{width:24px;height:24px}
 .fres{padding:4px 14px;margin-bottom:12px}
 .left{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:0 0 10px;font-size:14px;color:var(--muted)}
 .left b{color:var(--ink);font-variant-numeric:tabular-nums}
@@ -535,6 +543,12 @@ body.resting .wrap{padding-bottom:200px}
 .rec .rreps{margin-bottom:12px}
 
 .subtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 2px}
+.subtabs.four{grid-template-columns:repeat(4,1fr)}
+.wlist{padding:2px 14px}
+.wlist button{display:flex;width:100%;align-items:center;gap:10px;padding:12px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;cursor:pointer;color:var(--ink)}
+.wlist button:first-child{border-top:0}
+.wlist .wn{flex:1;min-width:0}.wlist .wn b{display:block;font-weight:600}.wlist .wn span{font-size:13px;color:var(--muted)}
+.wlist .wv{font:700 17px var(--display);text-align:right;white-space:nowrap}.wlist .wv small{display:block;font:500 12px var(--body);color:var(--muted)}
 .subtab{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:11px 4px;font:700 18px/1 var(--display);letter-spacing:.03em;cursor:pointer}
 .subtab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .backlink,.inlink{border:0;background:none;color:var(--focus);font:600 15px var(--body);cursor:pointer;padding:0}
@@ -1065,7 +1079,8 @@ function nutriInputs(){
 function nutriNow(onDate){
   if(!S.nutri || !N) return null;
   const b = latestBody(), n = S.nutri;
-  return N.compute(nutriInputs(), {today:onDate||todayStr(), trainingDays:trainingDaysPerWeek(), weight:b.weight, bf:b.bf, waist:b.waist, adj:n.adj||0, cut:n.cut, ramp:n.ramp});
+  const L = calibOn();
+  return N.compute(nutriInputs(), {today:onDate||todayStr(), trainingDays:trainingDaysPerWeek(), weight:b.weight, bf:b.bf, waist:b.waist, adj:L ? 0 : (n.adj||0), tdee:L ? L.tdee : 0, cut:n.cut, ramp:n.ramp});
 }
 function isTrainingDay(d){
   if(!S.plan) return true;
@@ -1182,7 +1197,7 @@ function renderTrain(){
   return `${recapCard()}${planLine(p)}${trainCrossCards(p)}${planNotes()}${lifeBanner(cur)}<p class="sub">${esc(weekNote(p.week).replace(/([^.!?])$/,"$1."))} ${restTxt}</p>
     <div id="lifts">${cards}</div>
     ${D.startedAt && !D.complete ? `<p class="wclock">Workout time <b data-wclock>${wclockTxt(D)}</b></p>` : ""}
-    <button class="primary ${D.complete?"earned":"shine"}" id="complete">${D.complete?`Workout finished ✓${D.dur!=null?` · ${wclockTxt(D)}`:""}`:"Finish workout"}</button>${tripsCard()}${sickLink()}`;
+    <button class="primary ${D.complete?"earned":"shine"}" id="complete">${D.complete?`Workout finished ✓${D.dur!=null?` · ${wclockTxt(D)}`:""}`:"Finish workout"}</button>${D.complete?`<p style="text-align:center;margin:8px 0 0"><button class="linkbtn" data-wsum="${esc(cur)}">Workout summary${D.wear&&D.wear.cal?` · ${Math.round(D.wear.cal)} cal burned`:""}</button></p>`:""}${tripsCard()}${sickLink()}`;
 }
 
 /* ---------- eat ---------- */
@@ -1256,7 +1271,7 @@ function eatMessages(r){
   if(r.cut && r.cut.done)
     out.push(`<div class="msg"><p><b>You finished your ${r.cut.weeks}-week cut.</b> Nice work. Next, I'll bring your calories back up to maintenance over two weeks so the scale doesn't jump.</p><div class="acts"><button class="linkbtn go" data-act="cut-finish">Move to maintenance</button></div></div>`);
   // weekly trend check (never during pregnancy)
-  if(r.status!=="pregnant" && !(r.cut && r.cut.done)){
+  if(r.status!=="pregnant" && !(r.cut && r.cut.done) && !r.learned){
     const snoozed = n.snooze && N.daysBetween(todayStr(), n.snooze) < 7;
     const startedAgo = n.started ? N.daysBetween(todayStr(), n.started) : 99;
     if(!snoozed && startedAgo >= 14){
@@ -1297,7 +1312,7 @@ function renderEat(){
       <button class="primary" data-act="nutri-edit" style="background:var(--gold-btn);color:#1E1E22">Set up my nutrition</button>${ct?`<div class="nsum">${coachRow}<div class="acts">${coachActs}</div></div>`:""}`;
   } else {
     const canCut = r.status!=="pregnant" && !(r.cut && !r.cut.done);
-    top = `${eatMessages(r)}<div class="nsum">${coachRow}
+    top = `${eatMessages(r)}${T.coach?"":calibMsg(r)}<div class="nsum">${coachRow}
       <div class="acts" style="margin-top:0">${canCut?`<button class="linkbtn" data-act="start-cut">${r.goal==="cut"?"Set how long to cut":"Start a cut"}</button>`:""}${r.cut && !r.cut.done?`<button class="linkbtn" data-act="cut-end">End cut early</button>`:""}${r.status==="breastfeeding"?`<button class="linkbtn" data-act="bf-stop">Stopped breastfeeding</button>`:""}${coachActs}<button class="linkbtn" data-act="nutri-edit">Edit my answers</button><button class="linkbtn" data-act="nutri-why">How this is calculated</button></div>
       ${T.coach?`<p class="tip" style="margin:10px 0 0">Meritum's own estimate today: ${(()=>{ const o = targetsOn(cur, true); return `${o.cal.toLocaleString()} cal · ${o.protein} g protein`; })()}. Your coach's numbers are what count toward your goals.</p>`:""}
       <div id="why" hidden>${whyBlock(r)}</div></div>`;
@@ -1306,20 +1321,22 @@ function renderEat(){
     <div class="entry"><div class="nm"><b>${esc(f.name||"Food")}</b>
       <span class="mac">${Math.round(foodCal(f))} cal. P ${num(f.p)}, C ${num(f.c)}, F ${num(f.f)}</span></div>
       <button class="del" data-del="${i}" aria-label="Remove ${esc(f.name)}">×</button></div>`).join("")
-    : `<p class="empty">Nothing logged yet. Add your first meal below.</p>`;
+    : `<p class="empty">Nothing logged yet. Scan or search above, or quick add below.</p>`;
   const recent = recentFoods();
-  return `${top}<div class="mtiles">
+  return `<div class="addtop">
+      <button class="scanbig" data-act="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M16 8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Scan a barcode</button>
+      <div class="fsearch"><input id="fq" type="search" placeholder="Or search: eggs, rice, Big Mac…" autocomplete="off" aria-label="Search foods"></div>
+      <div id="fres" class="card fres" hidden></div>
+    </div>${top}
+    <div class="mtiles">
       ${macroTile(t.p, T.protein, "var(--protein)", "Protein")}
       ${macroTile(t.c, T.carbs, "var(--carbs)", "Carbs")}
       ${macroTile(t.f, T.fat, "var(--fat)", "Fat")}
     </div>
+    ${leftLine(t, T)}${burnLine()}
     ${mealSection(D, T)}
     <h2>Logged</h2>
     <div class="card">${list}</div>
-    <h2>Add food</h2>
-    <div class="fsearch"><input id="fq" type="search" placeholder="Search foods: eggs, rice, Big Mac…" autocomplete="off" aria-label="Search foods"><button class="linkbtn go" data-act="scan" aria-label="Scan a barcode">Scan</button></div>
-    <div id="fres" class="card fres" hidden></div>
-    ${leftLine(t, T)}
     <div class="card qa">
       <div class="qah"><b>Quick add</b><span id="fcal" aria-live="polite">0 cal</span></div>
       <p class="tip" style="margin:0 0 10px">Know the macros? Type them in. The name is optional.</p>
@@ -1366,11 +1383,13 @@ function whyBlock(r){
     ["Body fat", r.bf!=null ? `${r.bf}% (from ${r.bfSource})` : "Not used"],
     ["BMI", r.bmi],
     ["Burn at rest", `${r.bmr.toLocaleString()} cal (${r.bmrHow})`],
-    ["With activity", `${r.tdee.toLocaleString()} cal (×${r.mult}: ${r.lifeLbl.toLowerCase()}, ${trainingDaysPerWeek()} training days)`],
+    r.learned ? ["Maintenance, learned", `${r.tdee.toLocaleString()} cal (from your food log, weigh-ins and Apple Health; your watch reads about ${calibPct(S.nutri.calib.k)} for you)`]
+              : ["With activity", `${r.tdee.toLocaleString()} cal (×${r.mult}: ${r.lifeLbl.toLowerCase()}, ${trainingDaysPerWeek()} training days)`],
   ];
   if(r.delta) rows.push([r.delta<0?"Cut":"Bulk", `${r.delta>0?"+":""}${r.delta} cal`]);
   if(r.extra) rows.push([r.status==="pregnant"?"Pregnancy":"Breastfeeding", `+${r.extra} cal`]);
-  if(S.nutri.adj) rows.push(["Weekly check-ins", `${S.nutri.adj>0?"+":""}${S.nutri.adj} cal`]);
+  if(S.nutri.adj && !r.learned) rows.push(["Weekly check-ins", `${S.nutri.adj>0?"+":""}${S.nutri.adj} cal`]);
+
   rows.push(["Protein", `${r.protein} g`], ["Fat", `${r.fat} g`], ["Carbs", r.cycle?`${r.carbsTrain} g training days, ${r.carbsRest} g rest days`:`${r.carbs} g`]);
   return `<dl class="kv" style="margin-top:12px">${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${r.notes.length?`<ul class="sub" style="padding-left:18px;margin:10px 0 0">${r.notes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}`;
 }
@@ -1392,12 +1411,62 @@ const isPregnant = () => S.profile && S.profile.status==="pregnant";
 function markBaby(){ const pf = S.profile; if(!pf.babyFrom) pf.babyFrom = pf.dueDate && pf.dueDate <= todayStr() ? pf.dueDate : todayStr(); }
 
 function renderBody(){
-  const tabs = [["history","History"],["progress","Progress"],["records","Records"]];
-  const nav = `<nav class="subtabs" aria-label="Body sections">${tabs.map(([k,l])=>`<button class="subtab" data-bsub="${k}" aria-pressed="${bsub===k}">${l}</button>`).join("")}</nav>
+  const tabs = [["history","History"],["progress","Progress"],["records","Records"], ...(HEALTH ? [["watch","Watch"]] : [])];
+  const nav = `<nav class="subtabs${tabs.length>3?" four":""}" aria-label="Body sections">${tabs.map(([k,l])=>`<button class="subtab" data-bsub="${k}" aria-pressed="${bsub===k}">${l}</button>`).join("")}</nav>
     ${bsub?`<button class="backlink" data-bsub="">‹ Back to today</button>`:""}`;
-  return nav + (bsub==="history" ? historyView() : bsub==="progress" ? progressView() : bsub==="records" ? recordsView() : todayView());
+  return nav + (bsub==="history" ? historyView() : bsub==="progress" ? progressView() : bsub==="records" ? recordsView() : bsub==="watch" && HEALTH ? watchView() : todayView());
 }
 
+/* the day's workout name, even for days outside the current plan */
+function workoutName(d){ try{ const p = progInfo(d), x = !p.before && dayDef(p.dn); return (x && x.name) || "Workout"; }catch(e){ return "Workout"; } }
+/* ----- body: what the person's watch recorded (iPhone app, Apple Health) ----- */
+function watchView(){
+  if(!healthOn()) return `<h2>From your watch</h2><div class="card"><p style="margin:0 0 10px">Connect Apple Health to see your activity, resting heart rate and every workout's calories and heart rate here. Works with Apple Watch, Garmin, Whoop, Oura, Fitbit and anything else that syncs to Health.</p><button class="primary" data-health="connect">Connect Apple Health</button><p class="err" id="healtherr" role="alert"></p></div>`;
+  const t = todayStr(), mean = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : null;
+  const vals = (m, from, to) => { const out = []; for(let i=from;i<=to;i++){ const v = m && m[addDays(t,-i)]; if(v > 0) out.push(v); } return out; };
+  const series = m => Object.keys(m||{}).sort().filter(d=>d >= addDays(t,-41)).map(d=>({d, v:m[d]}));
+  const fmtN = v => v==null ? "—" : Math.round(v).toLocaleString();
+  let h = "";
+  if(!healthAsked()) h += `<div class="msg"><p>Meritum can now show your resting heart rate too. Allow it in Apple Health?</p><div class="acts"><button class="linkbtn go" data-health="more">Allow</button></div></div>`;
+
+  // activity
+  const wk = mean(vals(S.burn, 0, 6)), last = mean(vals(S.burn, 7, 13)), c = calibOn();
+  h += `<h2>Activity</h2>
+    ${trendChart(series(S.burn), {avg:true, unit:" cal", minPad:20, label:"Active calories", color:"var(--cal)", aria:"Active calories, last 6 weeks", empty:"Wear your watch for a few days to see your activity here."})}
+    <div class="stats"><div class="stat"><b>${fmtN(wk)}</b><span>A day this week</span></div><div class="stat"><b>${fmtN(last)}</b><span>A day last week</span></div><div class="stat"><b>${c && wk ? fmtN(wk*c.k) : wk && last ? (wk>=last?"+":"")+Math.round((wk/last-1)*100)+"%" : "—"}</b><span>${c ? "For you, this week" : "Change"}</span></div></div>
+    <p class="tip statnote">Active calories are what your watch counts on top of your resting burn. The line is a 7-day average.${c ? ` Your watch reads about ${calibPct(c.k)} for you, so Meritum uses the corrected number.` : ""}</p>`;
+
+  // resting heart rate
+  const rs = series(S.rhr), r7 = mean(vals(S.rhr, 0, 6)), base = mean(vals(S.rhr, 7, 34));
+  h += `<h2>Resting heart rate</h2>
+    ${trendChart(rs, {avg:true, unit:" bpm", minPad:2, label:"Resting heart rate", color:"var(--protein)", aria:"Resting heart rate, last 6 weeks", empty:"Your watch works this out once a day. Give it a few days."})}`;
+  if(r7 != null){
+    const d = base != null ? r7 - base : null;
+    h += `<div class="stats"><div class="stat"><b>${Math.round(r7)}</b><span>This week</span></div><div class="stat"><b>${base!=null?Math.round(base):"—"}</b><span>Your usual</span></div><div class="stat"><b>${d==null?"—":(d>0?"+":"")+Math.round(d)}</b><span>Difference</span></div></div>
+      <p class="tip statnote">${d != null && d >= 5 ? "Your resting heart rate is running well above your usual. Short sleep, stress, alcohol, heat or coming down with something can all do that, so think about an easier session or an extra rest day." : d != null && d <= -3 ? "Lower than your usual. As your fitness improves, a slowly falling resting heart rate is a good sign." : "A resting heart rate that's steady or slowly falling usually means you're recovering well between workouts."}</p>`;
+  }
+
+  // workouts
+  const ws = Object.keys(S.days).sort().reverse().filter(d=>d >= addDays(t,-41) && S.days[d].complete && S.days[d].wear && (S.days[d].wear.cal || S.days[d].wear.hr)).slice(0, 6);
+  h += `<h2>Workouts</h2>`;
+  h += ws.length ? `<div class="card wlist">${ws.map(d=>{ const D = S.days[d], w = D.wear;
+      return `<button data-wsum="${esc(d)}"><span class="wn"><b>${esc(workoutName(d))}</b><span>${esc(parse(d).toLocaleDateString(undefined,{weekday:"short", month:"short", day:"numeric"}))}${D.dur!=null?` · ${wclockTxt(D)}`:""}</span></span>
+        <span class="wv">${w.cal ? `${w.cal.toLocaleString()} cal` : "—"}<small>${w.hr ? `${w.hr} avg · ${w.hrMax||"—"} max bpm` : "no heart rate"}</small></span></button>`; }).join("")}</div>`
+    : `<div class="card"><p class="empty">Finish a workout with your watch on and its calories and heart rate show up here.</p></div>`;
+
+  // the Premium recalibration
+  h += `<h2>Your watch's accuracy</h2>`;
+  if(!hasPremium()) h += premiumCard("calib", "", "Watches can be 20% or more off for some people. With Premium, Meritum works out how accurate yours is for you from your food log and weigh-ins, and sets your calories from what you really burn.");
+  else if(c) h += `<div class="nsum"><div class="big">${calibPct(c.k)==="right" ? "On the money" : calibPct(c.k)}<span class="k"> ${calibPct(c.k)==="right" ? "" : "for you"}</span></div><div class="k" style="margin-top:6px">Learned maintenance ${c.tdee.toLocaleString()} cal · checked ${esc(parse(c.at).toLocaleDateString(undefined,{month:"short", day:"numeric"}))}</div><p class="tip" style="margin:8px 0 0">Meritum re-checks every week from your food log, weigh-ins and Apple Health, and asks on the Eat tab before changing your calories.</p></div>`;
+  else {
+    const logged = [], wn = weights().filter(x=>x.d >= addDays(t,-28) && x.d < t).length;
+    for(let i=1;i<=28;i++){ const D = S.days[addDays(t,-i)]; if(D && D.food && D.food.length && totals(D).cal >= 900 && (S.burn||{})[addDays(t,-i)] > 0) logged.push(1); }
+    h += `<div class="card"><p style="margin:0 0 8px">Meritum learns how accurate your watch is for you once it has about four weeks to work with:</p>
+      <ul style="margin:0;padding-left:18px"><li>Full days of food logged with your watch on: <b>${logged.length} of 14</b></li><li>Weigh-ins: <b>${wn} of 8</b>, over at least two weeks</li></ul>
+      <p class="tip" style="margin:8px 0 0">Weighing in on the same scale each morning and logging everything you eat makes it accurate. Body fat check-ins help if you're gaining muscle while losing fat.</p></div>`;
+  }
+  return h;
+}
 /* ----- body fat: measured once a week, the app works out the percentage ----- */
 // tape = U.S. Navy circumference method (default), calipers = Jackson-Pollock 3-site skinfolds,
 // known = typed in from a scan or smart scale. The result is stored on the day as D.bf so charts and nutrition just read it.
@@ -1984,11 +2053,15 @@ function toggleSet(D, name, orig, i, sw){
 function toggleComplete(D){
   D.complete=!D.complete;
   if(D.complete && D.startedAt && D.dur==null) D.dur = Date.now() - D.startedAt;   // freeze the workout clock
+  if(D.complete && REST) stopRest();                                              // no rest timer after the last set
+  if(D.complete) D.doneAt = Date.now(); else { delete D.doneAt; delete D.wear; }
   if(!D.complete) delete D.dur;                                                   // un-finished: clock picks back up
   saveDay(cur); render();
   if(D.complete && cur===todayStr() && firstTime(cur,"workout")){ const st = weekStats(weekStartOf(cur)); celebrate(`Workout done. That's ${st.done}${st.planned?` of ${st.planned}`:""} this week.`, true); }
+  if(D.complete && cur===todayStr()) openSummary(cur);
 }
 function render(){
+  const keepY = window.scrollY;
   TRAVEL = {};
   checkLegacy();
   renderHeader();
@@ -1997,6 +2070,7 @@ function render(){
   try{ $("#hero").innerHTML = heroHTML(); }catch(e){ $("#hero").innerHTML = ""; }
   if(tab==="eat") initCarousel();
   if(FOCUS) renderFocus();
+  if(keepY && Math.abs(window.scrollY - keepY) > 1) window.scrollTo(0, keepY);   // a shorter page mid-render can pull you up; tabs still scroll to the top themselves
 }
 function updateFoodCal(){
   const c = Math.round(num($("#fp")?.value)*4 + num($("#fc")?.value)*4 + num($("#ff")?.value)*9);
@@ -2967,6 +3041,7 @@ function focusPre(it, sets, i, sug){
 function renderFocus(){
   const el = $("#focus");
   if(!FOCUS) return;
+  const keepY = (el.querySelector(".fwrap") || {}).scrollTop || 0;   // re-rendering replaces the scroller: put you back where you were
   const L = focusList();
   if(!L.length){ closeFocus(); return; }
   FOCUS.i = Math.max(0, Math.min(FOCUS.i, L.length-1));
@@ -3021,6 +3096,7 @@ function renderFocus(){
                : `<button class="${finished?"go":""}" data-fnav="1">Next exercise ›</button>`}
     </div></div>`;
   if(typeof fillDemos === "function") fillDemos(el);
+  const w = el.querySelector(".fwrap"); if(w && keepY) w.scrollTop = keepY;
 }
 $("#focus").addEventListener("click", e=>{
   const t = e.target.closest("button"); if(!t || !FOCUS) return;
@@ -3085,23 +3161,38 @@ setInterval(()=>{
 }, 1000);
 
 /* ---------- rest timer + toasts ---------- */
-let REST = null, restTick = null, audioCtx = null, wakeLock = null;
+let REST = null, restTick = null, restEndT = null, audioCtx = null, chimeBuf = null, wakeLock = null;
 const NATIVE = !!(window.MeritumNative && MeritumNative.on);
 function audio(){
   try{
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    if(audioCtx.state !== "running") audioCtx.resume();   // iPhone pauses ("interrupted") after calls, other apps, or locking
+    if(audioCtx.state !== "running") audioCtx.resume().catch(()=>{});   // iPhone pauses ("interrupted") after calls, other apps, or locking
   }catch(e){}
   return audioCtx;
 }
-function beep(){
-  const ctx = audio();
-  try{
-    [0, 0.3, 0.6].forEach(off=>{ const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "square"; o.frequency.value = 1000; o.connect(g); g.connect(ctx.destination);
-      const t0 = ctx.currentTime + off; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.5, t0+0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0+0.22); o.start(t0); o.stop(t0+0.25); });
-  }catch(e){}
+/* the soft three-note chime (rest-chime.wav, the same sound the iPhone app's lock-screen alert plays) */
+async function loadChime(){
+  if(chimeBuf || !audioCtx) return;
+  try{ const r = await fetch("rest-chime.wav"); const ab = await r.arrayBuffer(); chimeBuf = await new Promise((ok, no)=>audioCtx.decodeAudioData(ab, ok, no)); }catch(e){}
+}
+function chime(){
+  const ctx = audio(); if(!ctx) return;
+  const play = ()=>{
+    try{
+      if(chimeBuf){ const src = ctx.createBufferSource(), g = ctx.createGain(); g.gain.value = 0.9; src.buffer = chimeBuf; src.connect(g); g.connect(ctx.destination); src.start(); return; }
+      // not loaded (offline, first rest): the same three notes, drawn live
+      [[784, 0, .3], [1046.5, .16, .27], [1318.5, .32, .24]].forEach(([f, off, v])=>{
+        const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine"; o.frequency.value = f; o.connect(g); g.connect(ctx.destination);
+        const t0 = ctx.currentTime + off; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(v, t0+0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0+1.2); o.start(t0); o.stop(t0+1.25); });
+    }catch(e){}
+  };
+  // a paused context keeps its clock stopped, so notes scheduled now would never play: wait until it's running
+  if(ctx.state === "running") play(); else ctx.resume().then(play, ()=>{});
+}
+function restDone(r){
+  if(!(r && r.sys)) chime();   // iPhone app with alerts on: iOS plays the chime itself, right on time, locked or not
   try{ navigator.vibrate && navigator.vibrate([200,100,200]); }catch(e){}   // Android only; iPhone browsers can't vibrate
-  if(NATIVE) MeritumNative.buzz();   // the iPhone app can: felt even with the phone on silent, which mutes the beep
+  if(NATIVE) MeritumNative.buzz();   // the iPhone app can: felt even with the phone on silent, which mutes the chime
 }
 /* keep the screen on while resting, so the phone doesn't lock and silence the timer */
 async function holdScreen(on){
@@ -3113,16 +3204,28 @@ async function holdScreen(on){
 function startRest(sec){
   const ctx = audio();   // unlock sound on this tap (iPhone): play a silent blip inside the tap
   try{ const b = ctx.createBuffer(1, 1, 22050), src = ctx.createBufferSource(); src.buffer = b; src.connect(ctx.destination); src.start(0); }catch(e){}
+  loadChime();
   holdScreen(true);
-  if(NATIVE) MeritumNative.restPermission();   // first rest only: lets the iPhone app alert you when it's locked or in the background
-  REST = {end: Date.now() + sec*1000, total: sec*1000, done:false};
+  REST = {end: Date.now() + sec*1000, total: sec*1000, done:false, sys:false};
+  armRest();
   clearInterval(restTick); restTick = setInterval(drawRest, 250); drawRest();
+}
+/* a timer for the exact end (the 250 ms redraw can be held back), plus the iPhone's own alert */
+function armRest(){
+  clearTimeout(restEndT); if(!REST) return;
+  restEndT = setTimeout(drawRest, Math.max(0, REST.end - Date.now()) + 15);
+  if(NATIVE){ const r = REST; r.sys = false; MeritumNative.restAlert(r.end).then(ok=>{ r.sys = !!ok; }); }
+}
+function stopRest(){
+  REST = null; clearTimeout(restEndT);
+  if(NATIVE) MeritumNative.restAlertCancel();
+  drawRest();
 }
 function drawRest(){
   const el = $("#rest");
-  if(!REST){ el.hidden = true; clearInterval(restTick); document.body.classList.remove("resting"); holdScreen(false); return; }
+  if(!REST){ el.hidden = true; clearInterval(restTick); clearTimeout(restEndT); document.body.classList.remove("resting"); holdScreen(false); return; }
   const left = Math.max(0, REST.end - Date.now());
-  if(left === 0 && !REST.done){ REST.done = true; if(Date.now() - REST.end < 3000) beep(); setTimeout(()=>{ if(REST && REST.done){ REST = null; drawRest(); } }, 4000); }
+  if(left === 0 && !REST.done){ const r = REST; r.done = true; if(Date.now() - r.end < 3000 && !document.hidden) restDone(r); setTimeout(()=>{ if(REST === r){ REST = null; drawRest(); } }, 4000); }
   const mm = Math.floor(Math.ceil(left/1000)/60), ss = String(Math.ceil(left/1000)%60).padStart(2,"0");
   el.hidden = false; el.classList.toggle("go", REST.done); document.body.classList.add("resting");
   el.innerHTML = REST.done
@@ -3130,15 +3233,183 @@ function drawRest(){
     : `<div class="rrow"><div class="rt"><small>Rest</small>${mm}:${ss}</div><button data-rest="add">+15s</button><button data-rest="skip">Skip</button></div><div class="rbar"><i style="width:${100 - left/REST.total*100}%"></i></div>`;
 }
 document.addEventListener("visibilitychange", ()=>{
-  // iPhone app: the page stops running in the background, so hand the end of the rest to a notification, and take it back on return
-  if(NATIVE){ if(document.hidden && REST && !REST.done) MeritumNative.restAlert(REST.end); else if(!document.hidden) MeritumNative.restAlertCancel(); }
-  if(!document.hidden && REST){ if(!REST.done) holdScreen(true); drawRest(); }
+  if(document.hidden){
+    // iPhone app: the alert was scheduled when the rest started; if that didn't take, try once more on the way out
+    if(NATIVE && REST && !REST.done && !REST.sys) armRest();
+    return;
+  }
+  if(NATIVE && (!REST || REST.done)) MeritumNative.restAlertCancel();   // back in the app after the rest: clear the lock-screen banner
+  if(REST){ if(!REST.done) holdScreen(true); drawRest(); }
 });
 $("#rest").addEventListener("click", e=>{
   const b = e.target.closest("[data-rest]"); if(!b || !REST) return;
-  if(b.dataset.rest==="add"){ REST.end += 15000; REST.total += 15000; drawRest(); }
-  else { REST = null; drawRest(); }
+  if(b.dataset.rest==="add"){ REST.end += 15000; REST.total += 15000; armRest(); drawRest(); }
+  else stopRest();
 });
+/* ---------- Apple Health and wearables (iPhone app) ----------
+   Read only: active calories and heart rate from whatever writes to Apple Health (Apple Watch, Garmin,
+   Whoop, Oura, Fitbit and others sync there). Used for the post-workout summary and the weekly
+   activity check on the Eat tab. The switch is per phone (localStorage), since Health lives on the phone. */
+const HEALTH = NATIVE && MeritumNative.health ? MeritumNative.health : null;
+const HEALTH_V = 2;   // 2: resting heart rate added to what Meritum asks to read
+function healthAsked(){ try{ return +localStorage.getItem("meritum-health-v") >= HEALTH_V; }catch(e){ return true; } }
+function healthOn(){ try{ return !!HEALTH && localStorage.getItem("meritum-health")==="1"; }catch(e){ return false; } }
+function typing(){ const a = document.activeElement; return !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)); }
+let burnPulled = 0;
+async function pullBurn(force){
+  if(!healthOn() || (!force && Date.now() - burnPulled < 10*60000)) return;
+  burnPulled = Date.now();
+  try{
+    const rows = await HEALTH.dailyActive(42); S.burn = S.burn || {};
+    let changed = false;
+    rows.forEach(x=>{ const v = Math.round(x.cal); if(v > 0 && S.burn[x.d] !== v){ S.burn[x.d] = v; changed = true; } });
+    try{
+      const rh = await HEALTH.dailyResting(42); S.rhr = S.rhr || {};
+      rh.forEach(x=>{ const v = Math.round(x.bpm); if(v > 25 && v < 140 && S.rhr[x.d] !== v){ S.rhr[x.d] = v; changed = true; } });
+    }catch(e){}
+    const old = addDays(todayStr(), -90);
+    [S.burn, S.rhr || {}].forEach(m=>Object.keys(m).forEach(d=>{ if(d < old){ delete m[d]; changed = true; } }));
+    if(changed){ cacheLocal(); if((tab==="eat" || (tab==="body" && bsub==="watch")) && !FOCUS && !typing() && $("#builder").hidden) render(); }
+  }catch(e){}
+}
+function burnLine(){
+  const v = healthOn() && S.burn ? S.burn[cur] : 0; if(!(v > 0)) return "";
+  const c = calibOn(), real = c ? Math.round(v * c.k / 10) * 10 : 0;
+  return `<p class="left burnline"><span class="lt">Burned ${cur===todayStr()?"so far today":"this day"}:</span> <b>${v.toLocaleString()} active cal</b> <span class="src">Apple Health${c && Math.abs(real - v) >= 10 ? ` · about ${real.toLocaleString()} for you` : ""}</span></p>`;
+}
+/* ---------- wearable recalibration (Premium) ----------
+   Once a week, with ~4 weeks of food logs, weigh-ins and Apple Health data, Meritum works out how far off
+   this person's watch is (nutrition.js calibrate: what they really burned = eaten − what the scale says
+   was stored) and offers a learned maintenance: resting burn + that correction × recent watch calories.
+   Accepting it saves {k, tdee, at}; it replaces the activity-level formula and the weigh-in check-ins,
+   and stops counting after 5 weeks without a fresh check, so stale numbers never stick. */
+const CALIB_DAYS = 28;
+function calibPct(k){ const p = Math.round((1/k - 1)*100); return Math.abs(p) < 3 ? "right" : `${Math.abs(p)}% ${p>0?"high":"low"}`; }
+function calibOn(){
+  const c = S.nutri && S.nutri.calib;
+  if(!c || !hasPremium() || !(c.tdee > 0) || !c.at) return null;
+  return N.daysBetween(todayStr(), c.at) <= 35 ? c : null;
+}
+function calibCheck(r){
+  if(!healthOn() || !S.nutri || !r || r.status!=="none" || !S.burn) return null;
+  const t = todayStr(), cut = S.nutri.cut;
+  if(cut && cut.start && N.daysBetween(t, cut.start) < 14) return null;   // early cut: water weight hides what's really happening
+  const days = [];
+  for(let i = CALIB_DAYS; i >= 1; i--){
+    const d = addDays(t, -i), D = S.days[d], ate = D && D.food && D.food.length ? totals(D).cal : 0;
+    days.push({d, eaten: ate >= Math.max(900, 0.5*r.cal) ? ate : 0, active: S.burn[d] || 0});   // a day only counts as logged when it looks complete
+  }
+  const bfs = Object.keys(S.days).sort().filter(d=>num(S.days[d].bf) > 0).map(d=>({d, bf:num(S.days[d].bf)}));
+  const c = N.calibrate(days, weights(), bfs, r.bmr);
+  if(!c) return null;
+  const prev = S.nutri.calib, k = prev && prev.k ? prev.k + 0.5*(c.k - prev.k) : c.k;   // move halfway each week: one odd week can't swing it
+  const recent = days.slice(-14).map(x=>x.active).filter(v=>v > 0);
+  if(recent.length < 7) return null;
+  const act = recent.reduce((a,b)=>a+b,0) / recent.length;
+  const tdee = Math.round(N.learnedTdee(r.bmr, k, act) / 10) * 10;
+  const now = r.learned ? r.tdee : r.tdee + (S.nutri.adj||0);
+  const wk = weekStartOf(t);
+  if(Math.abs(tdee - now) < 75 || S.nutri.calibSeen === wk) return null;
+  return {...c, k, tdee, change: tdee - now, wk};
+}
+function calibMsg(r){
+  const c = calibCheck(r); if(!c) return "";
+  if(!hasPremium()){
+    if((S.nutri.seen||{})["premium-calib"]) return "";
+    return `<div class="msg"><p>Meritum can learn how accurate your watch is for you, from your food log and weigh-ins, and set your calories from what you really burn. Part of Meritum Premium.</p><div class="acts"><button class="linkbtn go" data-premium="calib">See Premium</button><button class="linkbtn" data-seen="premium-calib">Not now</button></div></div>`;
+  }
+  return `<div class="msg adj"><p>Meritum compared ${c.n} days of your food log and weigh-ins with Apple Health. Your watch reads about ${calibPct(c.k)} for you${c.recomp ? " (counting your body fat check-ins, so muscle gained isn't mistaken for extra food)" : ""}, so your maintenance is about ${c.tdee.toLocaleString()} calories. ${c.change>0?"Raise":"Lower"} your daily calories by ${Math.abs(c.change)}?</p><div class="acts"><button class="linkbtn go" data-calib="yes" data-k="${c.k.toFixed(3)}" data-tdee="${c.tdee}" data-wk="${c.wk}">Yes, update</button><button class="linkbtn" data-calib="no" data-wk="${c.wk}">Not now</button></div></div>`;
+}
+/* the workout window: Start workout to Finish, when both were tapped */
+function wearWindow(D){
+  if(D.startedAt && D.dur != null) return {from: D.startedAt, to: D.startedAt + D.dur, exact: true};
+  const end = D.doneAt || null; if(!end) return null;
+  return {from: end - 2*3600000, to: end, exact: false};   // no Start tap: look for a watch workout in the 2 hours before Finish
+}
+async function pullWear(d){
+  const D = S.days[d]; if(!D || !D.complete || !healthOn()) return false;
+  const w = wearWindow(D); if(!w) return false;
+  // watch data can take a minute or two to reach the phone: re-check a while after a too-early look
+  if(D.wear && (D.wear.cal || D.wear.hr) && D.wear.t - w.to > 10*60000) return false;
+  try{
+    const r = await HEALTH.session(w.from, w.to, w.exact);
+    D.wear = {cal: r.cal != null ? Math.round(r.cal) : null, hr: r.hr != null ? Math.round(r.hr) : null, hrMax: r.hrMax != null ? Math.round(r.hrMax) : null,
+              src: r.src || "", mins: Math.round((r.to - r.from)/60000), t: Date.now()};
+    saveDay(d); return true;
+  }catch(e){ return false; }
+}
+function workoutStats(D){
+  let sets = 0, vol = 0, prs = 0, ex = 0;
+  Object.values(D.lifts || {}).forEach(ss=>{ const done = ss.filter(x=>x.done); if(done.length) ex++;
+    done.forEach(x=>{ sets++; if(x.pr) prs++; const w = num(x.w), r = parseInt(x.r,10); if(w > 0 && r > 0) vol += w*r; }); });
+  return {sets, vol: Math.round(vol), prs, ex};
+}
+let SUMDAY = null;
+function summaryHTML(d){
+  const D = S.days[d] || {}, st = workoutStats(D), w = D.wear;
+  const tile = (v, k) => `<div class="stile"><b>${v}</b><span>${k}</span></div>`;
+  let h = `<div data-sum="${esc(d)}"><p class="sub">${esc(workoutName(d))} · ${esc(parse(d).toLocaleDateString(undefined,{weekday:"long", month:"short", day:"numeric"}))}</p>
+    <div class="stiles">${D.dur!=null ? tile(wclockTxt(D), "time") : ""}${st.sets ? tile(st.sets, st.sets===1?"set":"sets") : ""}${st.vol ? tile(st.vol.toLocaleString(), "lb lifted") : ""}${st.prs ? tile(st.prs, st.prs===1?"new record":"new records") : ""}</div>`;
+  if(!HEALTH){
+    h += `<p class="tip">In the Meritum iPhone app, your watch's calories and heart rate show up here too.</p>`;
+  } else if(!healthOn()){
+    h += `<div class="card"><p style="margin:0 0 10px"><b>Add calories burned and heart rate</b><br>Connect Apple Health to pull them in from your Apple Watch or any wearable that syncs to Health.</p><button class="primary" data-health="connect">Connect Apple Health</button></div>`;
+  } else if(!w){
+    h += `<p class="tip" role="status">Checking Apple Health…</p>`;
+  } else if(w.cal || w.hr){
+    h += `<h2 style="font-size:20px;margin-top:18px">From ${esc(w.src || "your wearable")}</h2><div class="stiles">${w.cal ? tile(w.cal.toLocaleString(), "active cal") : ""}${w.hr ? tile(w.hr, "avg bpm") : ""}${w.hrMax ? tile(w.hrMax, "max bpm") : ""}</div>
+      ${w.cal ? `<p class="tip">Your calorie targets already count your training days, so there's no need to eat these back.</p>` : ""}
+      ${w.hr && !w.cal ? `<p class="tip">No calories for this workout yet. Starting a Strength Training workout on your watch records them.</p>` : ""}`;
+  } else {
+    h += `<div class="card"><p style="margin:0 0 8px"><b>Nothing from Apple Health for this workout yet.</b></p>
+      <p class="tip" style="margin:0 0 10px">Watches can take a minute to sync. For the best numbers, start a Strength Training workout on your watch when you start in Meritum${wearWindow(D) && !wearWindow(D).exact ? ", and tap Start workout here so Meritum knows when you trained" : ""}. Still empty? On your iPhone open Settings › Health › Data Access & Devices › Meritum and turn everything on.</p>
+      <button class="linkbtn go" data-health="recheck" data-d="${esc(d)}">Check again</button></div>`;
+  }
+  return h + `</div>`;
+}
+function openSummary(d){
+  SUMDAY = d; openSheet("Workout summary", summaryHTML(d));
+  if(healthOn()) pullWear(d).then(()=>redrawSummary(d));
+}
+function redrawSummary(d){ const box = document.querySelector(`#builder [data-sum="${d}"]`); if(box) box.outerHTML = summaryHTML(d); render(); }
+function healthSheetHTML(){
+  return `<p class="sub">Meritum reads active calories, heart rate and workouts from Apple Health. Anything that syncs to Health works: Apple Watch, Garmin, Whoop, Oura, Fitbit and more. It never writes to Health, and the data stays on your phone and in your Meritum account.</p>
+    <div class="card"><p style="margin:0 0 6px"><b>What you get</b></p><ul style="margin:0;padding-left:18px"><li>Calories burned and average heart rate after every workout</li><li>Your activity and resting heart rate trends on the Body tab</li><li>What you've burned today on the Eat tab</li><li>With Premium: calorie targets that learn how accurate your watch is for you, from your food log and weigh-ins</li></ul></div>
+    ${healthOn() ? `<p class="tip"><b>Connected.</b> To change what Meritum can read, open Settings › Health › Data Access & Devices › Meritum on your iPhone.</p><button class="primary" data-health="connect">Check permissions again</button><button class="linkbtn" data-health="off" style="margin-top:10px">Stop using Apple Health in Meritum</button>`
+      : `<button class="primary" data-health="connect">Connect Apple Health</button>`}
+    <p class="tip"><b>Apple Watch tip:</b> keep your height and weight current in the Watch app (My Watch › Health › Health Details), and now and then do a 20-minute outdoor walk or run with the Workout app. That's how the watch calibrates its own calorie estimates.</p>
+    <p class="err" id="healtherr" role="alert"></p>`;
+}
+document.addEventListener("click", async e=>{
+  const s = e.target.closest("[data-wsum]"); if(s){ openSummary(s.dataset.wsum); return; }
+  const b = e.target.closest("[data-calib]");
+  if(b && S.nutri){
+    if(b.dataset.calib==="yes" && hasPremium()){ S.nutri.calib = {k: +b.dataset.k, tdee: +b.dataset.tdee, at: todayStr()}; setStatus("Targets updated"); }
+    S.nutri.calibSeen = b.dataset.wk; cacheLocal(); render(); return;
+  }
+  const t = e.target.closest("[data-health]"); if(!t || !HEALTH) return;
+  const m = t.dataset.health;
+  if(m==="menu"){ openSheet("Apple Health", healthSheetHTML()); return; }
+  if(m==="off"){ try{ localStorage.removeItem("meritum-health"); }catch(err){} if(S.nutri && S.nutri.calib){ S.nutri.calib = null; cacheLocal(); } openSheet("Apple Health", healthSheetHTML()); render(); return; }
+  if(m==="recheck"){ const d = t.dataset.d, D = S.days[d]; if(D) delete D.wear; t.disabled = true; t.textContent = "Checking…"; await pullWear(d); redrawSummary(d); return; }
+  if(m==="connect" || m==="more"){
+    const err = $("#healtherr");
+    if(!(await HEALTH.available())){ if(err) err.textContent = "Apple Health isn't available on this device."; else showToast("Apple Health isn't available on this device."); return; }
+    try{ await HEALTH.connect(); }catch(x){ const msg = "Couldn't connect to Apple Health. " + String((x && (x.message || x.errorMessage)) || ""); if(err) err.textContent = msg; else showToast(msg); return; }
+    try{ localStorage.setItem("meritum-health", "1"); localStorage.setItem("meritum-health-v", String(HEALTH_V)); }catch(x){}
+    showToast("Apple Health connected");
+    pullBurn(true);
+    if(m==="more" || (tab==="body" && bsub==="watch" && $("#builder").hidden)){ render(); return; }
+    if(SUMDAY && document.querySelector(`#builder [data-sum="${SUMDAY}"]`)){ const d = SUMDAY; redrawSummary(d); pullWear(d).then(()=>redrawSummary(d)); }
+    else openSheet("Apple Health", healthSheetHTML());
+  }
+});
+document.addEventListener("visibilitychange", ()=>{
+  if(document.hidden || !healthOn()) return;
+  pullBurn();
+  const D = S.days[todayStr()]; if(D && D.complete) pullWear(todayStr());
+});
+setTimeout(()=>pullBurn(), 2500);
 let toastT = null;
 function showToast(msg, win){ const t = $("#toast"); t.textContent = msg; t.classList.toggle("win", !!win); t.hidden = false; clearTimeout(toastT); toastT = setTimeout(()=>t.hidden = true, win ? 4200 : 3200); }
 
@@ -3246,7 +3517,7 @@ function premiumStatus(){
   const k = window.Premium && Premium.kind();
   if(k) return {lifetime:"Lifetime. Thank you for supporting Meritum", annual:"Yearly subscription", monthly:"Monthly subscription"}[k];
   if(legacy()) return "Free for you, because you were here first";
-  return "Meal plans, weekly check-ins and more";
+  return "Meal plans, calorie adjustments and more";
 }
 function premiumCard(why, title, text){
   return `<div class="nsum premium-card" style="margin-top:6px">${title?`<div class="k">${esc(title)}</div>`:""}<p style="margin:6px 0 0">${esc(text)}</p><div class="acts"><button class="linkbtn go" data-premium="${esc(why)}">See Premium</button></div></div>`;
@@ -3268,6 +3539,7 @@ function paywallHTML(){
   const feats = [
     ["Meal plans", "A week of real meals sized to your targets, with a grocery list and prep days"],
     ["Weekly check-ins", "Your calories adjust from your weigh-ins so you stay on pace"],
+    ["Calories that learn your watch", "Meritum works out how accurate your watch is for you, from your food log and weigh-ins, and sets your calories from what you really burn"],
     ["Carb cycling", "More carbs on training days, less on rest days, same weekly total"],
     ["Muscle vs fat", "See how much of your weight change is muscle and how much is fat"],
   ];
@@ -3357,6 +3629,7 @@ function openMenu(){
     ${u ? `<button class="menu-item" data-menu="account"><span class="avatar" aria-hidden="true">${esc(initial(u))}</span><span>${esc(u.displayName || "Your account")}<small>${esc(u.email || "")}</small></span></button>` : ""}
     ${u ? `<button class="menu-item" data-coach="mine"><span>Your coach<small>${COACH.mine ? `Linked to ${esc(COACH.mine.name)}` : "Have a trainer? Enter their invite code"}</small></span></button>
     <button class="menu-item" data-coach="coach"><span>Coach mode<small>${coachOn() ? "Your clients and invite code" : "For trainers with an activation code"}</small></span></button>` : ""}
+    ${HEALTH ? `<button class="menu-item" data-health="menu"><span>Apple Health and wearables<small>${healthOn() ? "Connected: calories and heart rate from your watch" : "Add calories and heart rate from your watch"}</small></span></button>` : ""}
     <button class="menu-item" data-menu="feedback"><span>Send feedback<small>Tell us what's working and what isn't</small></span></button>
     <button class="menu-item" data-menu="backup"><span>Save a backup<small>${u ? "Optional, since your account saves everything" : S.settings.lastBackup?`Last backup: ${esc(parse(S.settings.lastBackup).toLocaleDateString(undefined,{month:"short",day:"numeric"}))}`:"No backup yet"}</small></span></button>
     <button class="menu-item" data-menu="restore"><span>Restore from backup<small>Load a backup file, like when you get a new phone</small></span></button>
@@ -3376,7 +3649,7 @@ function feedbackHTML(){
     <div class="card"><div class="field"><label for="fbtext">Your feedback</label><textarea id="fbtext" rows="6" style="width:100%;border:1px solid var(--line);border-radius:8px;background:var(--field);padding:10px;font:inherit" placeholder="Example: The meal swap button is hard to find."></textarea></div>
     <div class="err" id="fberr" role="alert"></div>
     <button class="primary" data-menu="send">${FEEDBACK_EMAIL?"Send":"Copy my feedback"}</button>
-    <p class="tip">${FEEDBACK_EMAIL?"Opens your email app with your note and your phone and app details filled in.":"Feedback email isn't set up yet, so this copies your note to paste into a text or email."}</p></div>`;
+    <p class="tip">${FEEDBACK_EMAIL?`Opens your email app, addressed to ${FEEDBACK_EMAIL}, with your note and your phone and app details filled in. If nothing opens, your note is also copied: paste it into an email to that address.`:"Feedback email isn't set up yet, so this copies your note to paste into a text or email."}</p></div>`;
 }
 function feedbackBody(text){
   const plan = S.plan ? `${S.plan.title}${S.plan.answers && S.plan.answers.track ? ` (${S.plan.answers.track})` : ""}` : "none";
@@ -3402,7 +3675,12 @@ document.addEventListener("click", async e=>{
     const text = ($("#fbtext").value || "").trim();
     if(!text){ $("#fberr").textContent = "Write a quick note first."; return; }
     const body = feedbackBody(text);
-    if(FEEDBACK_EMAIL){ location.href = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent("Meritum feedback")}&body=${encodeURIComponent(body)}`; return; }
+    if(FEEDBACK_EMAIL){
+      // copy it too: on a phone with no Mail account set up, the mailto link opens nothing
+      try{ await navigator.clipboard.writeText(body); }catch(err){}
+      showToast(`Opening your email to ${FEEDBACK_EMAIL}…`);
+      location.href = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent("Meritum feedback")}&body=${encodeURIComponent(body)}`; return;
+    }
     try{ await navigator.clipboard.writeText(body); showToast("Copied. Paste it into a text or email."); }catch(err){ $("#fberr").textContent = "Couldn't copy. Select the text and copy it yourself."; }
   }
 });

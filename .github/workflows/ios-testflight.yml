@@ -97,6 +97,20 @@ jobs:
             | tee "$RUNNER_TEMP/archive.log" | grep -E "error:|warning: .*deprecated|ARCHIVE (SUCCEEDED|FAILED)" || true
           test -d "$RUNNER_TEMP/Meritum.xcarchive" || { tail -80 "$RUNNER_TEMP/archive.log"; exit 1; }
 
+      - name: Put the app's entitlements (HealthKit) into the archive
+        run: |
+          # The archive above is built without signing, so it carries no entitlements. Sign it ad hoc with
+          # App.entitlements: the export below re-signs it for the App Store and keeps what it finds, so
+          # HealthKit survives. (HealthKit must also be ticked for com.getmeritum.app under
+          # developer.apple.com → Identifiers, see IOS-SETUP.md.)
+          APP="$RUNNER_TEMP/Meritum.xcarchive/Products/Applications/App.app"
+          test -d "$APP" || { ls -R "$RUNNER_TEMP/Meritum.xcarchive/Products" | head -20; exit 1; }
+          if [ -d "$APP/Frameworks" ]; then
+            find "$APP/Frameworks" -maxdepth 1 \( -name '*.framework' -o -name '*.dylib' \) -exec codesign --force --sign - --timestamp=none {} \;
+          fi
+          codesign --force --sign - --timestamp=none --entitlements ios/App/App/App.entitlements "$APP"
+          codesign -d --entitlements - "$APP" 2>/dev/null | grep -q healthkit || { echo "::error::HealthKit entitlement missing from the archive"; exit 1; }
+
       - name: Sign and upload to TestFlight
         env:
           TEAM: ${{ secrets.APPLE_TEAM_ID }}
