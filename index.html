@@ -1311,11 +1311,11 @@ function renderEat(){
       <button class="del" data-del="${i}" aria-label="Remove ${esc(f.name)}">×</button></div>`).join("")
     : `<p class="empty">Nothing logged yet. Scan or search above, or quick add below.</p>`;
   const recent = recentFoods();
-  return `${top}<div class="addtop">
+  return `<div class="addtop">
       <button class="scanbig" data-act="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M16 8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Scan a barcode</button>
       <div class="fsearch"><input id="fq" type="search" placeholder="Or search: eggs, rice, Big Mac…" autocomplete="off" aria-label="Search foods"></div>
       <div id="fres" class="card fres" hidden></div>
-    </div>
+    </div>${top}
     <div class="mtiles">
       ${macroTile(t.p, T.protein, "var(--protein)", "Protein")}
       ${macroTile(t.c, T.carbs, "var(--carbs)", "Carbs")}
