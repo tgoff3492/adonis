@@ -20,9 +20,10 @@
        store.manage()                      Apple's own screen to change or cancel a subscription
      health                 Apple Health, read only (@capgo/capacitor-health): what a wearable recorded
        health.available()                  true on an iPhone with Health
-       health.connect()                    Apple's permission sheet (heart rate, active calories, workouts)
+       health.connect()                    Apple's permission sheet (heart rate, resting heart rate, active calories, workouts)
        health.session(start, end, exact)   { cal, hr, hrMax, from, to, src } for one workout (nulls when nothing was recorded)
-       health.dailyActive(days)            [{ d, cal }] active calories for each of the last days */
+       health.dailyActive(days)            [{ d, cal }] active calories for each of the last days
+       health.dailyResting(days)           [{ d, bpm }] resting heart rate for each of the last days */
 (() => {
   'use strict';
   const C = window.Capacitor;
@@ -99,7 +100,7 @@
   /* Apple Health: whatever the person's wearable writes there (Apple Watch, Garmin, Whoop, Oura, Fitbit
      and others sync into it). Read only. HealthKit never says whether reading was allowed, so "no data"
      is the only sign of a denied permission. */
-  const READS = ['calories', 'heartRate', 'workouts'];
+  const READS = ['calories', 'heartRate', 'restingHeartRate', 'workouts'];
   const iso = (ms) => new Date(ms).toISOString();
   const health = {
     async available() { try { return !!(await Health.isAvailable()).available; } catch (e) { return false; } },
@@ -135,6 +136,13 @@
         if (v.length) { hr = v.reduce((a, b) => a + b, 0) / v.length; hrMax = Math.max(...v); if (!src) src = samples[0].sourceName || ''; }
       } catch (e) {}
       return { cal, hr, hrMax, from, to, src };
+    },
+    // resting heart rate per local day (Apple Watch works it out once a day): [{ d, bpm }]
+    async dailyResting(days) {
+      const start = new Date(); start.setHours(0, 0, 0, 0); start.setDate(start.getDate() - (days - 1));
+      const { samples } = await Health.queryAggregated({ dataType: 'restingHeartRate', startDate: start.toISOString(), endDate: iso(Date.now()), bucket: 'day', aggregation: 'average' });
+      const pad = (n) => String(n).padStart(2, '0');
+      return (samples || []).map((x) => { const t = new Date(x.startDate); return { d: `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`, bpm: x.values.average ?? x.value ?? 0 }; });
     },
     // active calories per local day, newest last: [{ d: 'YYYY-MM-DD', cal }]
     async dailyActive(days) {
