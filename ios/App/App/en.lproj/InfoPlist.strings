@@ -1,0 +1,3 @@
+NSHealthShareUsageDescription = "Meritum reads heart rate, resting heart rate, active calories and workouts from Apple Health (including your Apple Watch or other wearable) to show your workout summaries and trends and to compare what you burn with your calorie targets.";
+NSHealthUpdateUsageDescription = "Meritum doesn't write to Apple Health. If it ever does, it will only save workouts you log in Meritum.";
+NSCameraUsageDescription = "Meritum uses the camera to scan a food’s barcode.";

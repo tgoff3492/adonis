@@ -79,13 +79,14 @@
     return perm;
   }
   // resolves true when iOS will sound the end of the rest itself, false when the page has to
+  const say = s => window.MeritumI18n ? window.MeritumI18n.t(s) : s;   // native.js loads first, so look it up when needed
   async function restAlert(endMs) {
     try {
       if (!(endMs > Date.now() + 1000)) return false;
       if (!(await restPermission())) return false;
       await Notes.cancel({ notifications: [{ id: REST_ID }] }).catch(() => {});
       await Notes.schedule({ notifications: [{
-        id: REST_ID, title: 'Rest is over', body: 'Time for your next set.',
+        id: REST_ID, title: say('Rest is over'), body: say('Time for your next set.'),
         sound: 'rest-chime.wav', foreground: true,
         schedule: { at: new Date(endMs), allowWhileIdle: true },
       }] });

@@ -404,6 +404,7 @@
       const fbApp = FB.initializeApp(CFG);
       auth = FB.initializeAuth(fbApp, { persistence: [FB.indexedDBLocalPersistence, FB.browserLocalPersistence] });
       db = FB.getFirestore(fbApp);
+      if (window.MeritumI18n) auth.languageCode = window.MeritumI18n.lang;   // password-reset emails in the app's language
       FB.onAuthStateChanged(auth, u => { onUser(u); });
       document.addEventListener("visibilitychange", () => {
         if (!user || !ready) return;

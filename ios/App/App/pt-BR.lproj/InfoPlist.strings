@@ -1,0 +1,3 @@
+NSHealthShareUsageDescription = "O Meritum lê frequência cardíaca, frequência cardíaca em repouso, calorias ativas e treinos do app Saúde (incluindo o Apple Watch ou outro dispositivo) para mostrar os resumos e as tendências dos seus treinos e comparar o que você gasta com suas metas de calorias.";
+NSHealthUpdateUsageDescription = "O Meritum não grava dados no app Saúde. Se um dia gravar, serão apenas os treinos que você registrar no Meritum.";
+NSCameraUsageDescription = "O Meritum usa a câmera para escanear o código de barras dos alimentos.";

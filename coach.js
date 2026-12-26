@@ -197,6 +197,15 @@ function step(name, w) {
   if (k.db) return w < 15 ? 2.5 : 5;
   return 5;
 }
+// the same idea with the plates and dumbbells a metric gym has
+function stepKg(name, kg) {
+  const k = kind(name);
+  if (k.barbell || /leg press|hack/i.test(name)) return k.lower ? 5 : 2.5;
+  if (k.db) return kg < 10 ? 1 : 2;
+  return 2.5;
+}
+const METRIC = !!(root.MeritumI18n && root.MeritumI18n.metric), KG = 0.45359237;
+const tidyKg = lb => root.MeritumI18n.U.tidy(lb * KG);
 function roundTo(w, inc) { return Math.round(w / inc) * inc; }
 
 /* sessions: newest first, each [{w, r, done}] of real sets. rx: today's reps ("10", "8-10", "max", "30s").
@@ -204,6 +213,8 @@ function roundTo(w, inc) { return Math.round(w / inc) * inc; }
 function suggest(name, sessions, rx, opts) {
   opts = opts || {};
   if (!sessions || !sessions.length) return null;
+  const kg = opts.metric ?? METRIC, wu = kg ? "kg" : "lb";
+  if (kg) sessions = sessions.map(s => Object.assign(s.map(x => num(x.w) > 0 ? { ...x, w: tidyKg(num(x.w)) } : x), { rx: s.rx }));   // think in kg, save in lb
   const last = sessions[0].filter(s => num(s.r) > 0);
   if (!last.length) return null;
   const target = topReps(rx), low = lowReps(rx);
@@ -219,7 +230,7 @@ function suggest(name, sessions, rx, opts) {
   }
   const top = weighted.reduce((a, b) => (e1rm(num(b.w), num(b.r)) > e1rm(num(a.w), num(a.r)) ? b : a));
   const lw = num(top.w), lr = num(top.r);
-  const inc = step(name, lw);
+  const inc = (kg ? stepKg : step)(name, lw);
   const lastTarget = sessions[0].rx ? topReps(sessions[0].rx) : null;
   const hitAll = weighted.length >= Math.max(1, sessions[0].filter(s => s.done).length) && weighted.every(s => num(s.r) >= (lastTarget || target));
   // weight for today's target reps, leaving a rep or two in the tank
@@ -234,20 +245,20 @@ function suggest(name, sessions, rx, opts) {
   // never more than about +10%, but always allow one step up (light dumbbells and cables can't move 10%)
   w = Math.max(inc, Math.min(w, Math.max(lw + inc, roundTo(lw * 1.1, inc))));
   let text;
-  const lastTxt = `Last time: ${fmtW(lw)} lb × ${lr}.`;
+  const lastTxt = `Last time: ${fmtW(lw)} ${wu} × ${lr}.`;
   const bigJump = w > lw && (w - lw) / lw > 0.15;
   const lowR = low && low < target ? low : Math.max(1, target - 2);
-  if (w > lw) text = `${lastTxt} Try ${fmtW(w)} lb today.` + (bigJump ? ` It's a big jump, so ${lowR} reps is a win. Build back up to ${target}.` : "");
-  else if (w < lw) text = `${lastTxt} Try ${fmtW(w)} lb for today's ${low && low !== target ? `${low} to ${target}` : target} reps.`;
+  if (w > lw) text = `${lastTxt} Try ${fmtW(w)} ${wu} today.` + (bigJump ? ` It's a big jump, so ${lowR} reps is a win. Build back up to ${target}.` : "");
+  else if (w < lw) text = `${lastTxt} Try ${fmtW(w)} ${wu} for today's ${low && low !== target ? `${low} to ${target}` : target} reps.`;
   else if (careful) text = `${lastTxt} Same weight is perfect.`;
   else if (Math.max(...weighted.map(s => num(s.r))) >= target)
-    text = `${lastTxt} You hit ${target} on your best set. Get every set to ${target} at ${fmtW(w)} lb, then it goes up.`;
-  else text = `${lastTxt} Stay at ${fmtW(w)} lb and beat your reps.`;
-  if (careful && w > lw) text = `${lastTxt} Try ${fmtW(w)} lb if it feels good, or stay at ${fmtW(lw)}.`;
-  return { w, r: target, text };
+    text = `${lastTxt} You hit ${target} on your best set. Get every set to ${target} at ${fmtW(w)} ${wu}, then it goes up.`;
+  else text = `${lastTxt} Stay at ${fmtW(w)} ${wu} and beat your reps.`;
+  if (careful && w > lw) text = `${lastTxt} Try ${fmtW(w)} ${wu} if it feels good, or stay at ${fmtW(lw)}.`;
+  return { w: kg ? Math.round(w / KG * 100) / 100 : w, r: target, text };
 }
-function fmtW(w) { return Number.isInteger(w) ? String(w) : w.toFixed(1); }
+function fmtW(w) { return Number.isInteger(w) ? String(w) : METRIC ? String(w).replace(/(\.\d\d)\d+/, "$1") : w.toFixed(1); }
 function num(v) { const n = parseFloat(v); return isFinite(n) ? n : 0; }
 
-root.AdonisCoach = { cues, restFor, suggest, e1rm, kind, step };
+root.AdonisCoach = { cues, restFor, suggest, e1rm, kind, step, stepKg };
 })(typeof window !== "undefined" ? window : globalThis);
