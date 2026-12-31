@@ -2973,11 +2973,15 @@ function renderToday(){
     const others = P.ex.length - L.length, prs = Object.values(D.lifts).reduce((a,ss)=>a+ss.filter(s=>s.pr).length,0);
     const status = D.complete ? `Finished ✓${D.dur!=null?` · ${wclockTxt(D)}`:""}${prs?` · ${prs} new record${prs>1?"s":""}`:""}` : done ? `${done} of ${total} sets done` : `${L.length} exercises · ${total} sets${others?` + ${others} more`:""}`;
     const trip = tripOn(cur), lite = lifeNote(cur);
-    h += `<div class="tcard"><div class="th"><b>Workout</b><span>${esc(status)}</span></div>
-      <p>${esc(L.slice(0,4).map(x=>x.name).join(", "))}${L.length>4?", and more":""}.</p>
+    // a day of only cardio or circuits has no lifts for workout mode, so it starts on the Train tab instead
+    const noLifts = !L.length, sessDone = noLifts && P.ex.every((e,ei)=>((D.cardio||{})[`${ei}:${e.n}`]||{}).done);
+    const names = noLifts ? P.ex.map(e=>e.n) : L.map(x=>x.name);
+    const right = noLifts && !D.complete ? (sessDone ? "Logged ✓" : "") : status;
+    h += `<div class="tcard"><div class="th"><b>Workout</b>${right?`<span>${esc(right)}</span>`:""}</div>
+      <p>${esc(names.slice(0,4).join(", "))}${names.length>4?", and more":""}.</p>
       ${trip?`<p class="tip">On the road${trip.place?` in ${esc(trip.place)}`:""}: exercises are swapped to fit your equipment.</p>`:""}${lite?`<p class="tip">${esc(lite)}</p>`:""}
       ${D.complete ? `<button class="linkbtn" data-gotab="train">See what you did</button>`
-        : `<button class="primary start" id="focusgo">${done?"Resume workout":"Start workout"}</button><div class="acts"><button class="linkbtn" data-gotab="train">See the full list</button><button class="linkbtn" data-act="sick-open">Feeling sick?</button></div>`}</div>`;
+        : `<button class="primary start" id="focusgo">${done||(noLifts&&D.startedAt)?"Resume workout":"Start workout"}</button><div class="acts">${noLifts?"":`<button class="linkbtn" data-gotab="train">See the full list</button>`}<button class="linkbtn" data-act="sick-open">Feeling sick?</button></div>`}</div>`;
   }
 
   // food
@@ -3030,8 +3034,17 @@ function focusList(){
     return {e, name, R};
   });
 }
+/* cardio and circuit days: start the workout clock and open the session on the Train tab, where it's logged */
+function startSession(){
+  const p = progInfo(cur); if(p.before || !S.plan) return;
+  const P = dayDef(p.dn); if(!P || P.rest) return;
+  const D = day(cur);
+  if(!D.complete && !D.startedAt && cur===todayStr()){ D.startedAt = Date.now(); saveDay(cur); }
+  tab = "train"; render();
+  const el = $("#lifts"); if(el) el.scrollIntoView({block:"center"});
+}
 function openFocus(){
-  const L = focusList(); if(!L.length) return;
+  const L = focusList(); if(!L.length){ startSession(); return; }
   const D = day(cur), i = L.findIndex(x=>D.lifts[x.name].slice(0,x.R.s).some(s=>!s.done));
   FOCUS = {i: i<0 ? L.length-1 : i};
   if(!D.complete && !D.startedAt && cur===todayStr()){ D.startedAt = Date.now(); saveDay(cur); }   // workout clock starts on "Start workout"
@@ -3495,13 +3508,13 @@ function checkBodyWins(d, what){
 
 /* ---------- account menu: reset plans, send feedback ---------- */
 const FEEDBACK_EMAIL = "support@dmndconsultinggroup.com";   // the feedback inbox ("Send feedback" in the menu)
-const APP_VERSION = "2026.12.25.1";   // bump with the cache VERSION in sw.js on every release
+const APP_VERSION = "2026.12.31.1";   // bump with the cache VERSION in sw.js on every release
 /* ---------- Meritum Premium ----------
    Everything needed to get results is free. Premium adds things that save time or go deeper:
    meal plans (grocery and prep lists), weekly calorie check-ins, carb cycling and the muscle vs fat chart.
    The Meritum Promise: anyone already using those before Premium existed keeps them free, for good.
    That's anyone with logged days or plans dated before PREMIUM_FROM; the flag then lives in their profile. */
-const PREMIUM_FROM = "2026-12-12";
+const PREMIUM_FROM = "2027-01-01";
 const TERMS_URL = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
 const PRIVACY_URL = "https://tgoff3492.github.io/adonis/privacy.html";
 function firstDataDate(){
@@ -3637,8 +3650,8 @@ function openMenu(){
   openSheet("Your Meritum", `<div class="sheetbrand"><svg class="mark" aria-hidden="true"><use href="#adonis-mark"/></svg><span class="wordmark">MERITUM</span></div><div class="menu-list">
     <button class="menu-item" data-premium="menu"><span>Meritum Premium<small>${esc(premiumStatus())}</small></span></button>
     ${u ? `<button class="menu-item" data-menu="account"><span class="avatar" aria-hidden="true">${esc(initial(u))}</span><span>${esc(u.displayName || "Your account")}<small>${esc(u.email || "")}</small></span></button>` : ""}
-    ${u ? `<button class="menu-item" data-coach="mine"><span>Your coach<small>${COACH.mine ? `Linked to ${esc(COACH.mine.name)}` : "Have a trainer? Enter their invite code"}</small></span></button>
-    <button class="menu-item" data-coach="coach"><span>Coach mode<small>${coachOn() ? "Your clients and invite code" : "For trainers with an activation code"}</small></span></button>` : ""}
+    ${u && (COACHING_ON || COACH.mine) ? `<button class="menu-item" data-coach="mine"><span>Your coach<small>${COACH.mine ? `Linked to ${esc(COACH.mine.name)}` : "Have a trainer? Enter their invite code"}</small></span></button>` : ""}
+    ${u && COACHING_ON ? `<button class="menu-item" data-coach="coach"><span>Coach mode<small>${coachOn() ? "Your clients and invite code" : "For trainers with an activation code"}</small></span></button>` : ""}
     ${HEALTH ? `<button class="menu-item" data-health="menu"><span>Apple Health and wearables<small>${healthOn() ? "Connected: calories and heart rate from your watch" : "Add calories and heart rate from your watch"}</small></span></button>` : ""}
     <button class="menu-item" data-menu="lang"><span>Language and units<small>${esc(I18N.LANGS.find(l=>l[0]===I18N.lang)[1])} · ${UN.metric ? "kg, cm, km" : "lb, in, mi"}</small></span></button>
     <button class="menu-item" data-menu="feedback"><span>Send feedback<small>Tell us what's working and what isn't</small></span></button>
@@ -4102,6 +4115,9 @@ function openAccount(){
 }
 /* ---------- coaching: link to a coach, coach mode (cloud.js Cloud.coach does the Firebase work) ---------- */
 // coach access is locked: it takes a one-time activation code from an admin (admins/{uid}, made in the Firebase console)
+// COACHING_ON: coach mode isn't in version 1.0. While it's off, nobody can turn on coach mode or link to a coach;
+// someone already linked still sees "Your coach", so they can unlink.
+const COACHING_ON = false;
 let COACH = {uid:"", profile:null, mine:null, admin:false, loaded:false};
 // what this person's coach has set for them: {targets, letEdit, note, coachName}. Kept on the device for offline use.
 let COACHING = null;
@@ -4133,7 +4149,7 @@ async function loadCoach(){
 // pick up new targets or a new note when the app comes back to the front (at most once a minute)
 document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible" && Cloud.user && Date.now()-COACH_AT > 60000) loadCoach(); });
 function clearCoach(){ COACH = {uid:"", profile:null, mine:null, admin:false, loaded:false}; COACHING = null; try{ localStorage.removeItem(COACHING_KEY); localStorage.removeItem(OWN_KEY); }catch(e){} renderModeSwitch(); }
-const coachActive = () => !!(COACH.profile && COACH.profile.active);
+const coachActive = () => COACHING_ON && !!(COACH.profile && COACH.profile.active);
 const coachOn = () => coachActive() && !!COACH.profile.code;
 function renderModeSwitch(){ const el = $("#modesw"); if(el) el.hidden = !(Cloud.user && coachOn()); }
 // coaching screens need fresh info from the account first; offline, say so instead of guessing
@@ -4158,6 +4174,7 @@ function openMyCoach(){
       <p class="tip">Unlinking stops their access right away. Your data stays in your account.</p></div>`);
     return;
   }
+  if(!COACHING_ON){ closeBuilder(); return; }   // just unlinked
   openSheet("Your coach", `<div class="acct"><p class="sub">Working with a trainer or coach? Enter the invite code they gave you to link your Meritum account.</p>
     <form class="card" data-coachf="link" novalidate><div class="field"><label for="co-code">Invite code</label><input id="co-code" class="codein" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="12" placeholder="ABCD-2345"></div>
     <div class="err" role="alert"></div><button class="primary" type="submit">Link to my coach</button></form>
@@ -4165,6 +4182,7 @@ function openMyCoach(){
   setTimeout(()=>{ const x = $("#co-code"); x && x.focus(); }, 50);
 }
 function openCoach(){
+  if(!COACHING_ON){ closeBuilder(); return; }
   COACHNEXT = "coach";
   const p = COACH.profile;
   if(!coachActive()){
