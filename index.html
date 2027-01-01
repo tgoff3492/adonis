@@ -2283,6 +2283,7 @@ function next(){
   if(!answered(q)){ $("#berr").textContent = q.type==="fields" ? q.check(F.a) : q.multi ? "Pick at least one option." : "Pick an option to continue."; return; }
   if(bi < qs.length-1){ bi++; renderBuilder(); } else { bview = "sum"; renderBuilder(); }
 }
+const DOC_NOTE = `<p class="tip docnote">Meritum gives general fitness and nutrition guidance, not medical advice. Talk with your doctor before you start, especially if you have a health condition, are pregnant or recently had a baby.</p>`;
 function sumShell(el, title, sub, inner, startLabel){
   el.innerHTML = `<div class="in">
     <div class="top"><button class="iconbtn" data-b="close" aria-label="Close">✕</button><svg class="mark-sm" aria-hidden="true"><use href="#adonis-mark"/></svg><div class="bar"><i style="width:100%"></i></div></div>
@@ -2304,7 +2305,7 @@ function planSummary(el){
   const plan = E.generate({...F.a, start:todayStr()});
   const days = plan.days.map((d,i)=>`<div class="pday"><b>Day ${i+1}: ${esc(d.name)}</b>${d.rest?`<div class="rest">${d.name==="Rest"?"Rest":"Walk, stretch or easy cardio"}</div>`:`<ol>${d.ex.map(e=>`<li${ssRole(d.ex,e)?` class="ssli ss-${ssRole(d.ex,e)}"`:""}>${esc(e.n)}${ssRole(d.ex,e)==="a"?` <span class="ssmark">Superset</span>`:""} <span class="sub">${e.type==="cardio"||e.type==="circuit" ? esc(e.wk[0].r) : `${e.wk[0].s} × ${esc(e.wk[0].r)}`}</span></li>`).join("")}</ol>`}</div>`).join("");
   sumShell(el, plan.title, "4 weeks. Week 1 is shown; the app adjusts sets, reps and weight each week.",
-    `${plan.warning?`<div class="warn"><b>Stop and call your provider</b> ${esc(plan.warning.replace(/^Stop and call your OB or midwife if you notice /,"if you notice "))}</div>`:""}
+    `${DOC_NOTE}${plan.warning?`<div class="warn"><b>Stop and call your provider</b> ${esc(plan.warning.replace(/^Stop and call your OB or midwife if you notice /,"if you notice "))}</div>`:""}
     ${plan.notes.length?`<div class="card"><ul style="margin:0;padding-left:18px">${plan.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`:""}${days}`, "Start today");
 }
 function startPlan(){
@@ -2464,7 +2465,7 @@ function nutriSummary(el){
   const r = N.compute(p, {today:todayStr(), trainingDays: S.plan ? trainingDaysPerWeek() : (+F.a.workDays||0), bf:p.bfMode==="tape"?null:b.bf, adj:0});
   const carbs = r.cycle ? `${r.carbsTrain} g training days · ${r.carbsRest} g rest days` : `${r.carbs} g`;
   sumShell(el, `${r.cal.toLocaleString()} calories a day`, goalLine(r),
-    `<div class="card"><dl class="kv">
+    `${DOC_NOTE}<div class="card"><dl class="kv">
       <dt>Protein</dt><dd>${r.protein} g</dd><dt>Carbs</dt><dd>${carbs}</dd><dt>Fat</dt><dd>${r.fat} g</dd>
       <dt>Body fat</dt><dd>${r.bf!=null?r.bf+"%":"Not used"}</dd><dt>BMI</dt><dd>${r.bmi}</dd>
       <dt>Burn at rest</dt><dd>${r.bmr.toLocaleString()} cal</dd><dt>Maintenance</dt><dd>${r.tdee.toLocaleString()} cal</dd>
@@ -2499,7 +2500,7 @@ function cutSummary(el){
   const r = N.compute(nutriInputs(), {today:todayStr(), trainingDays:trainingDaysPerWeek(), weight:b.weight, bf:b.bf, waist:b.waist, adj:n.adj||0, cut});
   const end = parse(addDays(todayStr(), cut.weeks*7)).toLocaleDateString(undefined,{month:"long",day:"numeric"});
   sumShell(el, `${r.cal.toLocaleString()} calories a day`, `${cut.weeks}-week cut, ending ${end}`,
-    `<div class="card"><dl class="kv"><dt>Protein</dt><dd>${r.protein} g</dd><dt>Carbs</dt><dd>${r.carbs} g</dd><dt>Fat</dt><dd>${r.fat} g</dd><dt>Planned loss</dt><dd>about ${Math.abs(Math.round(r.delta/500*10)/10)} lb a week</dd></dl></div>
+    `${DOC_NOTE}<div class="card"><dl class="kv"><dt>Protein</dt><dd>${r.protein} g</dd><dt>Carbs</dt><dd>${r.carbs} g</dd><dt>Fat</dt><dd>${r.fat} g</dd><dt>Planned loss</dt><dd>about ${Math.abs(Math.round(r.delta/500*10)/10)} lb a week</dd></dl></div>
     <p class="sub">Keep lifting heavy during the cut. It tells your body to hold on to muscle. Meritum checks your weekly trend and suggests changes if you're losing too fast or too slow.</p>
     ${r.notes.length?`<div class="card"><ul style="margin:0;padding-left:18px">${r.notes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}`, "Start my cut");
 }
@@ -3508,7 +3509,7 @@ function checkBodyWins(d, what){
 
 /* ---------- account menu: reset plans, send feedback ---------- */
 const FEEDBACK_EMAIL = "support@dmndconsultinggroup.com";   // the feedback inbox ("Send feedback" in the menu)
-const APP_VERSION = "2026.12.31.1";   // bump with the cache VERSION in sw.js on every release
+const APP_VERSION = "2027.01.01.1";   // bump with the cache VERSION in sw.js on every release
 /* ---------- Meritum Premium ----------
    Everything needed to get results is free. Premium adds things that save time or go deeper:
    meal plans (grocery and prep lists), weekly calorie check-ins, carb cycling and the muscle vs fat chart.
@@ -3516,6 +3517,7 @@ const APP_VERSION = "2026.12.31.1";   // bump with the cache VERSION in sw.js on
    That's anyone with logged days or plans dated before PREMIUM_FROM; the flag then lives in their profile. */
 const PREMIUM_FROM = "2027-01-01";
 const TERMS_URL = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
+const SUPPORT_URL = "https://tgoff3492.github.io/adonis/support.html";
 const PRIVACY_URL = "https://tgoff3492.github.io/adonis/privacy.html";
 function firstDataDate(){
   const ds = Object.keys(S.days||{}).filter(d=>{ const D = S.days[d]; return D && ((D.food&&D.food.length) || Object.keys(D.lifts||{}).length || D.weight || D.complete); });
@@ -3649,7 +3651,7 @@ function openMenu(){
   const u = Cloud.user;
   openSheet("Your Meritum", `<div class="sheetbrand"><svg class="mark" aria-hidden="true"><use href="#adonis-mark"/></svg><span class="wordmark">MERITUM</span></div><div class="menu-list">
     <button class="menu-item" data-premium="menu"><span>Meritum Premium<small>${esc(premiumStatus())}</small></span></button>
-    ${u ? `<button class="menu-item" data-menu="account"><span class="avatar" aria-hidden="true">${esc(initial(u))}</span><span>${esc(u.displayName || "Your account")}<small>${esc(u.email || "")}</small></span></button>` : ""}
+    ${u ? `<button class="menu-item" data-menu="account"><span class="avatar" aria-hidden="true">${esc(initial(u))}</span><span>${esc(u.displayName || "Your account")}<small>${esc(u.email || "")}</small></span></button>` : Cloud.enabled ? `<button class="menu-item" data-menu="signup"><span>Create an account or sign in<small>Back up your plans and logs, and use them on any phone</small></span></button>` : ""}
     ${u && (COACHING_ON || COACH.mine) ? `<button class="menu-item" data-coach="mine"><span>Your coach<small>${COACH.mine ? `Linked to ${esc(COACH.mine.name)}` : "Have a trainer? Enter their invite code"}</small></span></button>` : ""}
     ${u && COACHING_ON ? `<button class="menu-item" data-coach="coach"><span>Coach mode<small>${coachOn() ? "Your clients and invite code" : "For trainers with an activation code"}</small></span></button>` : ""}
     ${HEALTH ? `<button class="menu-item" data-health="menu"><span>Apple Health and wearables<small>${healthOn() ? "Connected: calories and heart rate from your watch" : "Add calories and heart rate from your watch"}</small></span></button>` : ""}
@@ -3658,7 +3660,7 @@ function openMenu(){
     <button class="menu-item" data-menu="backup"><span>Save a backup<small>${u ? "Optional, since your account saves everything" : S.settings.lastBackup?`Last backup: ${esc(parse(S.settings.lastBackup).toLocaleDateString(undefined,{month:"short",day:"numeric"}))}`:"No backup yet"}</small></span></button>
     <button class="menu-item" data-menu="restore"><span>Restore from backup<small>Load a backup file, like when you get a new phone</small></span></button>
     <button class="menu-item danger" data-menu="reset"><span>Reset all plans<small>Start fresh with new workout, nutrition and meal plans</small></span></button>
-  </div>${testerNew() ? `<p class="tip" style="margin-top:16px"><b>Tester mode:</b> you're seeing Meritum as a new customer would, without the early-user free Premium. Tap the version line 5 times to turn it off.</p>` : ""}<p class="tip" id="verline" style="margin-top:16px">Meritum version ${APP_VERSION}</p>`);
+  </div>${testerNew() ? `<p class="tip" style="margin-top:16px"><b>Tester mode:</b> you're seeing Meritum as a new customer would, without the early-user free Premium. Tap the version line 5 times to turn it off.</p>` : ""}<p class="tip pw-links" style="margin-top:16px"><a href="${SUPPORT_URL}" target="_blank" rel="noopener">Help</a> · <a href="${PRIVACY_URL}" target="_blank" rel="noopener">Privacy Policy</a> · <a href="${TERMS_URL}" target="_blank" rel="noopener">Terms of Use</a></p><p class="tip" id="verline" style="margin-top:16px">Meritum version ${APP_VERSION}</p>`);
 }
 function langHTML(){
   const opt = (attr, k, on, name, sub) => `<button class="opt single" ${attr}="${k}" role="radio" aria-checked="${on}" aria-pressed="${on}"><span class="box">${on?"✓":""}</span><span><b>${esc(name)}</b>${sub?`<small style="display:block;color:var(--muted)">${esc(sub)}</small>`:""}</span></button>`;
@@ -3696,6 +3698,7 @@ $("#menu").addEventListener("click", openMenu);
 document.addEventListener("click", async e=>{
   const t = e.target.closest("[data-menu]"); if(!t) return;
   const m = t.dataset.menu;
+  if(m==="signup"){ closeBuilder(); showAuth("signup"); return; }
   if(m==="feedback"){ openSheet("Send feedback", feedbackHTML()); setTimeout(()=>{ const x=$("#fbtext"); x && x.focus(); }, 50); return; }
   if(m==="account"){ openAccount(); return; }
   if(m==="lang"){ openSheet("Language and units", langHTML()); return; }
@@ -3961,6 +3964,12 @@ const AUTHBRAND = `<div class="sheetbrand"><svg class="mark" aria-hidden="true">
 const GHOST = `style="background:var(--field);color:var(--ink);border:1px solid var(--line)"`;
 let AUTH = {mode:"signup", email:"", msg:"", ok:""}, mergeResolve = null;
 function showAuth(mode, extra){ AUTH = {...AUTH, msg:"", ok:"", ...(extra||{}), mode}; const el = $("#auth"); el.hidden = false; renderAuth(); el.scrollTop = 0; }
+/* using Meritum without an account: everything stays on this phone. The choice is remembered on the device until someone signs in. */
+const GUEST_KEY = "meritum-guest";
+function isGuest(){ try{ return localStorage.getItem(GUEST_KEY)==="1"; }catch(e){ return false; } }
+function setGuest(on){ try{ on ? localStorage.setItem(GUEST_KEY,"1") : localStorage.removeItem(GUEST_KEY); }catch(e){} }
+// not while this phone still holds an account's data (a sign-in that expired): that person needs to sign back in
+function guestBtn(){ return Cloud.claimed ? "" : `<button class="alt" data-auth-go="guest">Continue without an account</button><p class="tip" style="text-align:center;margin:2px 0 0">Your plans and logs stay on this phone only. You can create an account anytime.</p>`; }
 function hideAuth(){ const el = $("#auth"); const was = !el.hidden; el.hidden = true; el.innerHTML = ""; return was; }
 function loggedDays(){ return Object.keys(S.days).filter(d=>!Cloud.blankDay(S.days[d])).length; }
 function hasLocalData(){ return !!(S.plan || S.nutri || S.mealplan || loggedDays()); }
@@ -3978,7 +3987,7 @@ function renderAuth(){
       <label class="checkrow"><input type="checkbox" data-auth-show><span>Show password</span></label>
       <div class="err" role="alert">${esc(a.msg)}</div>
       <button class="primary start" type="submit">Create account</button></form>
-    <button class="alt" data-auth-go="signin">Already have an account? Sign in</button>${keepNote}`;
+    <button class="alt" data-auth-go="signin">Already have an account? Sign in</button>${guestBtn()}${keepNote}`;
   else if(a.mode==="reset") h = `<h2>Reset your password</h2><p class="sub">Enter your account's email and we'll send you a link to pick a new password.</p>
     <form data-auth="reset" novalidate>${authField("au-email","Email","email","email")}
       <div class="err" role="alert">${esc(a.msg)}</div><div class="ok" role="status">${esc(a.ok)}</div>
@@ -3997,7 +4006,7 @@ function renderAuth(){
       <div class="err" role="alert">${esc(a.msg)}</div>
       <button class="primary start" type="submit">Sign in</button></form>
     <button class="alt" data-auth-go="reset">Forgot your password?</button>
-    <button class="alt" style="margin-top:0" data-auth-go="signup">New to Meritum? Create an account</button>${keepNote}`;
+    <button class="alt" style="margin-top:0" data-auth-go="signup">New to Meritum? Create an account</button>${guestBtn()}${keepNote}`;
   const other = I18N.LANGS.find(l=>l[0]!==I18N.lang);
   $("#auth").innerHTML = `<div class="in">${AUTHBRAND}${h}${a.mode==="signup"||a.mode==="signin" ? `<button class="alt" data-setlang="${other[0]}" lang="${other[0]}">${esc(other[1])}</button>` : ""}</div>`;
 }
@@ -4029,6 +4038,7 @@ document.addEventListener("click", async e=>{
     const g = t.dataset.authGo;
     if(g==="retry"){ showAuth("loading"); Cloud.retry(); return; }
     if(g==="signout"){ try{ await Cloud.signOut(); }catch(x){} showAuth("signin"); return; }
+    if(g==="guest"){ setGuest(true); hideAuth(); render(); window.scrollTo(0,0); return; }
     const em = $("#au-email"); if(em) AUTH.email = em.value.trim();
     showAuth(g); setTimeout(()=>{ const f = $("#auth input"); f && !f.value && f.focus(); }, 50); return;
   }
@@ -4400,10 +4410,10 @@ const CloudApp = {
   askMerge(){ return new Promise(res=>{ mergeResolve = res; showAuth("merge"); }); },
   onStatus(){ const el = $("#syncline"); if(el) el.innerHTML = syncLine(); },
   onAuth(u, phase, msg){
-    if(!u){ if($("#auth").hidden) showAuth(Cloud.claimed ? "signin" : "signup"); return; }
+    if(!u){ if(isGuest() && !Cloud.claimed) return; if($("#auth").hidden) showAuth(Cloud.claimed ? "signin" : "signup"); return; }
     if(phase==="loading"){ showAuth("loading"); return; }
     if(phase==="error"){ showAuth("error", {msg}); return; }
-    if(phase==="ready"){ loadCoach(); const wasShowing = hideAuth(); render(); if(wasShowing) showToast(`Signed in${u.displayName ? ` as ${u.displayName}` : ""}. Everything now saves to your account.`, true); }
+    if(phase==="ready"){ setGuest(false); loadCoach(); const wasShowing = hideAuth(); render(); if(wasShowing) showToast(`Signed in${u.displayName ? ` as ${u.displayName}` : ""}. Everything now saves to your account.`, true); }
   }
 };
 
@@ -4411,7 +4421,7 @@ loadLocal();
 render();
 Cloud.start(CloudApp);
 // accounts are on and this phone isn't signed in yet: show the sign-up screen behind the splash
-if(Cloud.enabled && !Cloud.claimed) showAuth("signup");
+if(Cloud.enabled && !Cloud.claimed && !isGuest()) showAuth("signup");
 // start the intro now that the startup work is done, once its fonts are in (capped, so a slow network never holds it up)
 (() => {
   const h = $("#home"); if(!h || h.hidden || !h.classList.contains("wait")) return;
