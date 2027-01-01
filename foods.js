@@ -313,10 +313,11 @@ const R = [
 ];
 
 const FOODS = [...G.map(r => mk(r, 0)), ...R.map(r => mk(r, 1))];
+function local(s) { return root.MeritumI18n && root.MeritumI18n.lang !== "en" ? root.MeritumI18n.t(s) : s; }
 function mk(r, rest) {
   const [name, serving, p, c, f, k, words] = r;
   return { id: (rest ? "r:" : "g:") + name.toLowerCase().replace(/[^a-z0-9]+/g, "-"), name, serving, p, c, f, k: k || 0, rest: !!rest,
-    hay: norm(name + " " + (words || "")) };
+    hay: norm((local(name) !== name ? local(name) + " " : "") + name + " " + (words || "")) };   // searchable in both languages
 }
 function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/['’]/g, "").replace(/[^a-z0-9%]+/g, " ").trim(); }
 const POP = new Set(["Chicken breast, cooked", "Egg, large", "White rice, cooked", "Banana", "Apple", "Greek yogurt, plain nonfat", "Ground beef 90/10, cooked",
@@ -339,7 +340,7 @@ function search(q, extra) {
     }
     if (f.mine) score -= 3;
     if (POP.has(f.name)) score -= 1.5;
-    if (norm(f.name).startsWith(words.join(" "))) score -= 4;
+    if (norm(f.name).startsWith(words.join(" ")) || norm(local(f.name)).startsWith(words.join(" "))) score -= 4;
     out.push([score + norm(f.name).length / 100, f]);
   });
   return out.sort((a, b) => a[0] - b[0]).slice(0, 25).map(x => x[1]);

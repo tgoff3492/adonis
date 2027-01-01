@@ -814,6 +814,8 @@ h2{font:700 22px/1.1 var(--display)}
   <button role="tab" data-tab="body" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 8-8M15 7h5v5"/></svg>Body</button>
 </div></nav>
 
+<script src="lang-pt-BR.js"></script>
+<script src="i18n.js"></script>
 <script src="firebase-config.js"></script>
 <script src="vendor/firebase.js"></script>
 <script src="cloud.js"></script>
@@ -837,6 +839,7 @@ const MP = window.AdonisMeals;
 const N = window.AdonisNutrition;
 const E = window.AdonisEngine;
 const LF = window.AdonisLife;
+const I18N = window.MeritumI18n, UN = I18N.U;   // language and units (i18n.js): the app itself stays in English, lb, inches and miles
 let cur = todayStr();
 let tab = "today";
 
@@ -1036,7 +1039,7 @@ function specialCard(e, ei, D, week, num_){
       <div class="exnote">${esc(W.how)}</div>
       <div class="set${c.done?" is-done":""}" style="margin-left:36px;grid-template-columns:1fr 1fr 44px">
         <input inputmode="decimal" placeholder="Minutes" value="${esc(c.min||"")}" data-cx="${esc(key)}" data-k="min" aria-label="Minutes">
-        ${unit?`<input inputmode="decimal" placeholder="${esc(unit==="m"?"Meters":unit==="yd"?"Yards":"Miles")}" value="${esc(c.dist||"")}" data-cx="${esc(key)}" data-k="dist" aria-label="Distance">`:`<span></span>`}
+        ${unit?`<input inputmode="decimal" placeholder="${esc(unit==="m"?"Meters":unit==="yd"?"Yards":"Miles")}" value="${esc(c.dist||"")}" data-cx="${esc(key)}" data-k="dist" data-u="${esc(unit)}" aria-label="Distance">`:`<span></span>`}
         <button class="done" data-cdone="${esc(key)}" data-def="${esc(String(W.r).replace(/\D.*$/,""))}" aria-pressed="${!!c.done}" aria-label="Mark ${esc(e.n)} done">✓</button>
       </div></section>`;
   }
@@ -1167,7 +1170,7 @@ function renderTrain(){
         <span class="n">${i+1}</span>
         ${(()=>{ const wPre = (sets.slice(0,i).reverse().find(x=>x.w!=="")||{}).w || (sug && sug.w ? String(sug.w) : "");
           const amrap = e.amrap && !swapped, rPre = amrap ? "" : topRx(R.r);
-          return `<input inputmode="decimal" class="${wPre?"pre":""}" placeholder="${esc(wPre || (bw?"BW":"lb"))}" value="${esc(s.w)}" data-ex="${esc(name)}" data-i="${i}" data-k="w" aria-label="${esc(name)} set ${i+1} weight">
+          return `<input inputmode="decimal" class="${wPre?"pre":""}" placeholder="${esc(wPre || (bw?"BW":"lb"))}" value="${esc(s.w)}" data-ex="${esc(name)}" data-i="${i}" data-k="w" data-u="lb" aria-label="${esc(name)} set ${i+1} weight">
         <span class="x">×</span>
         <input inputmode="numeric" class="${rPre?"pre":""}" placeholder="${esc(amrap?"max":rPre)}" value="${esc(s.r)}" data-ex="${esc(name)}" data-i="${i}" data-k="r" aria-label="${esc(name)} set ${i+1} reps">`; })()}
         <button class="done" data-ex="${esc(name)}" data-orig="${esc(e.n)}" data-i="${i}" data-sw="${sug && sug.w ? sug.w : ""}" aria-pressed="${!!s.done}" aria-label="Mark set ${i+1} done">${s.pr&&!isPregnant()?"PR":"✓"}</button>
@@ -1533,11 +1536,11 @@ function bodyFatCard(D){
   if(miss.length){
     return `<div class="card">${head}${chips}<p class="tip" style="margin-top:0">The formula needs a little about you first. You only do this once.</p><div class="row">
       ${miss.includes("sex")?`<div class="field" style="grid-column:span 2"><label for="bsex">Sex</label><select id="bsex"><option value="">Choose</option><option value="male">Male</option><option value="female">Female</option></select></div>`:""}
-      ${miss.includes("height")?`<div class="field"><label for="bhft">Height ft</label><input id="bhft" inputmode="numeric"></div><div class="field"><label for="bhin">in</label><input id="bhin" inputmode="numeric"></div>`:""}
+      ${miss.includes("height")?UN.metric ? `<div class="field" style="grid-column:span 2"><label for="bhcm">Height (cm)</label><input id="bhcm" inputmode="decimal"></div>` : `<div class="field"><label for="bhft">Height ft</label><input id="bhft" inputmode="numeric"></div><div class="field"><label for="bhin">in</label><input id="bhin" inputmode="numeric"></div>`:""}
       ${miss.includes("age")?`<div class="field" style="grid-column:span 2"><label for="bage">Age</label><input id="bage" inputmode="numeric"></div>`:""}
     </div><button class="primary" data-bfsetup="1" style="margin-top:10px">Continue</button></div>`;
   }
-  const fld = (id, label, val, tip, ph) => `<div class="field wide"><label for="${id}">${label}</label><input id="${id}" inputmode="decimal" value="${esc(val||"")}"${ph?` placeholder="${esc(ph)}"`:""}>${tip?`<p class="tip">${esc(tip)}</p>`:""}</div>`;
+  const fld = (id, label, val, tip, ph) => `<div class="field wide"><label for="${id}">${label}</label><input id="${id}" inputmode="decimal"${id==="bbf"?"":` data-u="in"`} value="${esc(val||"")}"${ph?` placeholder="${esc(ph)}"`:""}>${tip?`<p class="tip">${esc(tip)}</p>`:""}</div>`;
   let body = "";
   if(how==="tape"){
     const lastNeck = !num(D.neck) && lastField("neck", addDays(cur,-1)), lastHips = sex==="female" && !num(D.hips) && lastField("hips", addDays(cur,-1));
@@ -1562,6 +1565,7 @@ function updateBfOut(){
 }
 
 /* ----- today: this week + check-in ----- */
+const wtxt = lb => `${UN.tidy(UN.from(lb, "lb"))} ${UN.name("lb")}`;
 function todayView(){
   const D = day(cur), ws = weights(), a = avg7(ws, todayStr()), first = ws[0];
   const change = a!=null && first ? a - first.w : null;
@@ -1577,17 +1581,17 @@ function todayView(){
     <div class="stats prog">
       <div class="stat"><b>${sk.weeks}</b><span>Consistent weeks in a row</span></div>
       <div class="stat"><b>${sk.protein}</b><span>Days in a row at protein goal</span></div>
-      <div class="stat"><b>${st.change==null?"—":(st.change>0?"+":"")+st.change}</b><span>Weight vs last week</span></div>
+      <div class="stat"><b>${st.change==null?"—":(st.change>0?"+":"")+(UN.metric?wtxt(st.change):st.change)}</b><span>Weight vs last week</span></div>
     </div>
     <p class="tip statnote">A day counts toward your protein goal when you log food and reach at least 90% of your protein target${targetsOn(todayStr()).protein?` (${targetsOn(todayStr()).protein} g today)`:""}.</p>
     <h2>Check-in</h2><p class="sub">Weigh in most mornings, same conditions. The weekly average is what matters.</p>
     <div class="card"><div class="row">
-      <div class="field wide"><label for="bw">Weight (lb)</label><input id="bw" inputmode="decimal" value="${esc(D.weight)}"></div>
+      <div class="field wide"><label for="bw">Weight (lb)</label><input id="bw" data-u="lb" inputmode="decimal" value="${esc(D.weight)}"></div>
     </div></div>
     ${bodyFatCard(D)}
     <div class="stats">
-      <div class="stat"><b>${a!=null?a.toFixed(1):"—"}</b><span>7-day average</span></div>
-      <div class="stat"><b>${change!=null?(change>0?"+":"")+change.toFixed(1):"—"}</b><span>Since first weigh-in</span></div>
+      <div class="stat"><b>${a!=null?(UN.metric?wtxt(a):a.toFixed(1)):"—"}</b><span>7-day average</span></div>
+      <div class="stat"><b>${change!=null?(change>0?"+":"")+(UN.metric?wtxt(change):change.toFixed(1)):"—"}</b><span>Since first weigh-in</span></div>
       <div class="stat"><b id="bflast">${lastBf!=null?lastBf+"%":"—"}</b><span>Latest body fat</span></div>
     </div>
     <p class="sub">${S.nutri?"Your weigh-ins, body fat and waist feed straight into your Eat tab targets. ":""}See your trends and goals in <button class="inlink" data-bsub="progress">Progress</button>.</p>`;
@@ -1598,6 +1602,8 @@ function avgN(pts, d){ const w = pts.filter(p=>p.d<=d && diff(d,p.d)<7); return 
 function trendChart(pts, o={}){
   if(pts.length < 2) return `<div class="chart"><p class="empty">${esc(o.empty || "Log a few more entries to see a trend here.")}</p></div>`;
   pts = pts.slice(-120);
+  const cu = (o.unit||"").trim();   // charts are drawn in the units on screen
+  if(UN.metric && (cu==="lb" || cu==="in")){ pts = pts.map(p=>({...p, v:UN.from(p.v, cu)})); o = {...o, unit:" "+UN.name(cu), goal: o.goal ? {...o.goal, v:UN.from(o.goal.v, cu)} : null}; }
   const W=320, H=170, L=38, R=12, T=14, B=24, unit = o.unit || "";
   const t0 = pts[0].d; let tEnd = pts[pts.length-1].d;
   const g = o.goal && o.goal.v ? o.goal : null, gDated = g && g.d && g.d > tEnd ? g : null;
@@ -1657,7 +1663,7 @@ function historyView(){
   const recs = isPregnant() ? null : prsBetween(first, last > t ? t : last).length;
   return `<div class="card calcard">
       <div class="calhead"><button class="iconbtn" data-hmonth="${prevM}" aria-label="Previous month">‹</button><b>${esc(m0.toLocaleDateString(undefined,{month:"long",year:"numeric"}))}</b><button class="iconbtn" data-hmonth="${nextM}" aria-label="Next month"${nextM > t ? " disabled" : ""}>›</button></div>
-      <div class="calgrid">${["M","T","W","T","F","S","S"].map(x=>`<span class="dow">${x}</span>`).join("")}${cells}</div>
+      <div class="calgrid">${(I18N.lang==="pt-BR" ? ["S","T","Q","Q","S","S","D"] : ["M","T","W","T","F","S","S"]).map(x=>`<span class="dow">${x}</span>`).join("")}${cells}</div>
       <div class="legend"><span><i class="sw" style="background:var(--protein)"></i>Workout</span><span><i class="sw" style="background:var(--cal)"></i>Food</span><span><i class="sw" style="background:var(--carbs)"></i>Weigh-in</span>${miss?`<span><i class="sw" style="border:1.5px dashed var(--muted)"></i>Missed</span>`:""}</div>
     </div>
     <div class="stats">
@@ -1768,7 +1774,7 @@ function progressView(){
   // goal + program settings
   h += `<h2>Your goal</h2>
     <div class="card"><div class="row">
-      <div class="field"><label for="g-w">Weight lb</label><input id="g-w" data-set="goalWeight" inputmode="decimal" placeholder="e.g. 165" value="${esc(s.goalWeight)}"></div>
+      <div class="field"><label for="g-w">Weight lb</label><input id="g-w" data-u="lb" data-set="goalWeight" inputmode="decimal" placeholder="e.g. 165" value="${esc(s.goalWeight)}"></div>
       <div class="field"><label for="g-bf">Body fat %</label><input id="g-bf" data-set="goalBf" inputmode="decimal" placeholder="e.g. 15" value="${esc(s.goalBf)}"></div>
       <div class="field" style="grid-column:span 2"><label for="g-date">By</label><input id="g-date" type="date" value="${esc(s.goalDate)}"></div>
       <div class="field" style="grid-column:span 2"><label for="t-start">Program start</label><input id="t-start" type="date" value="${esc(s.start)}"></div>
@@ -1785,7 +1791,7 @@ function leanMassSection(bf){
   const pts = bf.map(p=>{ const w = avg7(ws, p.d) ?? (ws.filter(x=>Math.abs(diff(x.d,p.d))<=3).sort((a,b)=>Math.abs(diff(a.d,p.d))-Math.abs(diff(b.d,p.d)))[0]||{}).w;
     return w ? {d:p.d, lean:w*(1-p.v/100), fat:w*p.v/100} : null; }).filter(Boolean);
   if(!pts.length) return "";
-  const a = pts[0], z = pts[pts.length-1], sg = v => (v>0?"+":"")+r1(v);
+  const a = pts[0], z = pts[pts.length-1], sg = v => (v>0?"+":"")+r1(UN.from(v, "lb"));
   let h = `<h2>Lean mass</h2>${trendChart(pts.map(p=>({d:p.d, v:Math.round(p.lean*10)/10})), {unit:" lb", minPad:1, label:"Lean mass (lb)", color:"var(--protein)", aria:"Lean mass trend", empty:"Weigh in and measure body fat for two weeks to see your lean mass trend."})}
     <div class="stats" style="grid-template-columns:repeat(2,1fr)">
       <div class="stat"><b>${r1(z.lean)} lb</b><span>Lean mass${pts.length>1?` · ${sg(z.lean-a.lean)} since ${esc(sd(a.d))}`:""}</span></div>
@@ -1870,7 +1876,7 @@ function goalFields(id){
   if(b.kind === "lift"){
     let top = null;   // heaviest-feeling set logged: the one with the highest estimated max
     Object.values(S.days).forEach(D=>(D.lifts?.[id]||[]).forEach(x=>{ if(num(x.w)>0 && num(x.r)>0 && (!top || CO.e1rm(num(x.w),num(x.r)) > CO.e1rm(num(top.w),num(top.r)))) top = x; }));
-    h = `<div class="field" style="grid-column:span 2"><label for="sg-w">Weight lb</label><input id="sg-w" inputmode="decimal" placeholder="225"></div>
+    h = `<div class="field" style="grid-column:span 2"><label for="sg-w">Weight lb</label><input id="sg-w" data-u="lb" inputmode="decimal" placeholder="225"></div>
       <div class="field" style="grid-column:span 2"><label for="sg-r">Reps</label><input id="sg-r" inputmode="numeric" value="1"></div>`;
     if(top) hint = `Your best set so far: ${num(top.w)} lb × ${num(top.r)}.`;
   } else if(b.kind === "reps"){
@@ -1898,7 +1904,7 @@ function testForm(g){
   const f = kind === "run"
     ? `<div class="field wide"><label for="sgt-t">Your time</label><input id="sgt-t" inputmode="text" placeholder="${esc(fmtTime(g.sec))}"><p class="tip">Time yourself over the full ${esc(sgLabel(g))}. A watch or phone app works.</p></div>`
     : kind === "lift"
-    ? `<div class="field" style="grid-column:span 2"><label for="sgt-w">Weight lb</label><input id="sgt-w" inputmode="decimal"></div><div class="field" style="grid-column:span 2"><label for="sgt-r">Reps</label><input id="sgt-r" inputmode="numeric" value="1"></div><p class="tip" style="grid-column:1/-1;margin:0">Your best set. Meritum works out your estimated max from it.</p>`
+    ? `<div class="field" style="grid-column:span 2"><label for="sgt-w">Weight lb</label><input id="sgt-w" data-u="lb" inputmode="decimal"></div><div class="field" style="grid-column:span 2"><label for="sgt-r">Reps</label><input id="sgt-r" inputmode="numeric" value="1"></div><p class="tip" style="grid-column:1/-1;margin:0">Your best set. Meritum works out your estimated max from it.</p>`
     : `<div class="field wide"><label for="sgt-r">Reps in one set</label><input id="sgt-r" inputmode="numeric"><p class="tip">One all-out set, full range of motion.</p></div>`;
   const shown = t => kind === "run" ? fmtTime(t.sec) : kind === "lift" ? `${t.w} lb × ${t.r}` : `${t.r} reps`;
   return `<p class="sub">${esc(goalTitle(g))}</p><div class="card"><div class="row">
@@ -1924,7 +1930,7 @@ function liftRecords(from){
   return Object.values(out).map(R=>({...R, d: R.dates.sort().pop()})).sort((a,b)=>b.d.localeCompare(a.d) || b.e - a.e);
 }
 function paceFmt(minPer){ const m = Math.floor(minPer), s = Math.round((minPer-m)*60); return s===60 ? `${m+1}:00` : `${m}:${pad(s)}`; }
-const PACE = {mi:{div:1, lbl:"per mile"}, m:{div:500, lbl:"per 500 m"}, yd:{div:100, lbl:"per 100 yd"}};
+const PACE = {mi: UN.metric ? {div:1/1.609344, lbl:"per km"} : {div:1, lbl:"per mile"}, m:{div:500, lbl:"per 500 m"}, yd: UN.metric ? {div:100/.9144, lbl:"per 100 m"} : {div:100, lbl:"per 100 yd"}};
 function cardioRecords(from){
   const mods = {}, circ = {};
   Object.keys(S.days).sort().forEach(k=>{
@@ -2096,8 +2102,9 @@ document.addEventListener("click", e=>{
   if(t.dataset.bfm){ S.settings.bfMethod = t.dataset.bfm; saveSettings(); if(t.dataset.bfm!=="known" && (num(D.waist)||num(D.neck)||D.sf)) { recalcBf(D, cur); saveDay(cur); } render(); return }
   if(t.dataset.bfopen){ bfOpen = true; render(); return }
   if(t.dataset.bfsetup){
-    const pf = S.profile, sx = $("#bsex"), hf = $("#bhft"), hi = $("#bhin"), ag = $("#bage");
+    const pf = S.profile, sx = $("#bsex"), hf = $("#bhft"), hi = $("#bhin"), hc = $("#bhcm"), ag = $("#bage");
     if(sx){ if(!sx.value) return showToast("Choose male or female. The formulas are different for each."); pf.sex = sx.value; }
+    if(hc){ const h = num(hc.value)/2.54; if(!(h>=48 && h<=90)) return showToast("Enter your height in centimeters."); pf.heightIn = Math.round(h*100)/100; }
     if(hf){ const h = num(hf.value)*12 + num(hi.value); if(!(h>=48 && h<=90)) return showToast("Enter your height in feet and inches."); pf.heightIn = h; }
     if(ag){ const v = num(ag.value); if(!(v>=14 && v<=90)) return showToast("Enter an age between 14 and 90."); pf.age = v; }
     recalcBf(D, cur); cacheLocal(); render(); return;
@@ -2161,11 +2168,12 @@ const TQ = [
 const NQ = [
   {k:"sex", t:"Are you male or female?", sub:"The calorie and body fat formulas are different for each.", opts:[["male","Male"],["female","Female"]]},
   {k:"about", type:"fields", t:"About you", fields:[
-    {k:"age", label:"Age", type:"number"}, {k:"weight", label:"Weight (lb)", type:"number"},
-    {k:"hFt", label:"Height (feet)", type:"number"}, {k:"hIn", label:"Height (inches)", type:"number"}],
+    {k:"age", label:"Age", type:"number"}, {k:"weight", label:"Weight (lb)", type:"number", u:"lb"},
+    ...(UN.metric ? [{k:"hCm", label:"Height (cm)", type:"number"}] : [{k:"hFt", label:"Height (feet)", type:"number"}, {k:"hIn", label:"Height (inches)", type:"number"}])],
     check:a=>{ if(!(+a.age>=14 && +a.age<=90)) return "Enter an age between 14 and 90.";
       if(!(+a.weight>=70 && +a.weight<=600)) return "Enter your weight in pounds.";
-      const h=(+a.hFt||0)*12+(+a.hIn||0); if(!(h>=48 && h<=90)) return "Enter your height in feet and inches."; return ""; }},
+      if(UN.metric){ const t=(+a.hCm||0)/2.54; a.hFt=String(Math.floor(t/12)); a.hIn=String(Math.round((t%12)*100)/100); }
+      const h=(+a.hFt||0)*12+(+a.hIn||0); if(!(h>=48 && h<=90)) return UN.metric ? "Enter your height in centimeters." : "Enter your height in feet and inches."; return ""; }},
   {k:"status", only:a=>a.sex==="female", t:"Are you pregnant or breastfeeding?", sub:"Meritum adjusts your calories automatically for either one.", opts:[["none","Neither"],["pregnant","Pregnant"],["breastfeeding","Breastfeeding"]]},
   {k:"dueDate", type:"fields", only:a=>a.sex==="female" && a.status==="pregnant", t:"When is your due date?", fields:[{k:"dueDate", label:"Due date", type:"date", wide:true}],
     check:a=>{ if(!a.dueDate) return "Enter your due date."; const d=N.daysBetween(a.dueDate, todayStr()); if(d<-21||d>290) return "That date doesn't look right. Check the year."; return ""; }},
@@ -2174,9 +2182,9 @@ const NQ = [
   {k:"bf", type:"fields", only:a=>a.bfMode==="known", t:"What's your body fat percentage?", fields:[{k:"bf", label:"Body fat %", type:"number", wide:true}],
     check:a=> (+a.bf>=3 && +a.bf<=60) ? "" : "Enter a body fat percentage between 3 and 60."},
   {k:"tape", type:"fields", only:a=>a.bfMode==="tape", t:"Your measurements", sub:"Measure on bare skin, tape snug but not pressing in.",
-    fields:a=>[{k:"waist", label:"Waist (inches)", type:"number", tip:a.sex==="female"?"At the narrowest point":"At your belly button"},
-      {k:"neck", label:"Neck (inches)", type:"number", tip:"Just below the Adam's apple"},
-      ...(a.sex==="female"?[{k:"hips", label:"Hips (inches)", type:"number", tip:"At the widest point"}]:[])],
+    fields:a=>[{k:"waist", label:"Waist (inches)", type:"number", u:"in", tip:a.sex==="female"?"At the narrowest point":"At your belly button"},
+      {k:"neck", label:"Neck (inches)", type:"number", u:"in", tip:"Just below the Adam's apple"},
+      ...(a.sex==="female"?[{k:"hips", label:"Hips (inches)", type:"number", u:"in", tip:"At the widest point"}]:[])],
     check:a=>{ if(!(+a.waist>15&&+a.waist<80)) return "Enter your waist in inches."; if(!(+a.neck>8&&+a.neck<30)) return "Enter your neck in inches.";
       if(a.sex==="female" && !(+a.hips>20&&+a.hips<90)) return "Enter your hips in inches."; return ""; }},
   {k:"life", t:"Outside your workouts, how active are you?", sub:"Your training days come from your plan automatically.", opts:[["sit","Mostly sitting","Desk job, driving"],["some","On my feet some","Errands, chasing kids"],["most","On my feet most of the day","Retail, teaching, nursing"],["physical","Physical job","Construction, warehouse, landscaping"]]},
@@ -2229,7 +2237,7 @@ function renderBuilder(){
   const pct = Math.round((bi)/(qs.length)*100);
   let body;
   if(q.type==="fields"){
-    body = `<div class="flds">${fieldsOf(q).map(f=>`<div class="field${f.wide?" wide":""}"><label for="q-${f.k}">${esc(f.label)}</label><input id="q-${f.k}" data-fk="${f.k}" type="${f.type==="date"?"date":"text"}" ${f.type==="number"?'inputmode="decimal"':""} value="${esc(F.a[f.k]??"")}">${f.tip?`<div class="tip">${esc(f.tip)}</div>`:""}</div>`).join("")}</div>`;
+    body = `<div class="flds">${fieldsOf(q).map(f=>`<div class="field${f.wide?" wide":""}"><label for="q-${f.k}">${esc(f.label)}</label><input id="q-${f.k}" data-fk="${f.k}" type="${f.type==="date"?"date":"text"}" ${f.type==="number"?'inputmode="decimal"':""}${f.u?` data-u="${f.u}"`:""} value="${esc(F.a[f.k]??"")}">${f.tip?`<div class="tip">${esc(f.tip)}</div>`:""}</div>`).join("")}</div>`;
   } else {
     const val = F.a[q.k];
     const sel = o => q.multi ? (val||[]).includes(o) : String(val)===String(o);
@@ -2275,6 +2283,7 @@ function next(){
   if(!answered(q)){ $("#berr").textContent = q.type==="fields" ? q.check(F.a) : q.multi ? "Pick at least one option." : "Pick an option to continue."; return; }
   if(bi < qs.length-1){ bi++; renderBuilder(); } else { bview = "sum"; renderBuilder(); }
 }
+const DOC_NOTE = `<p class="tip docnote">Meritum gives general fitness and nutrition guidance, not medical advice. Talk with your doctor before you start, especially if you have a health condition, are pregnant or recently had a baby.</p>`;
 function sumShell(el, title, sub, inner, startLabel){
   el.innerHTML = `<div class="in">
     <div class="top"><button class="iconbtn" data-b="close" aria-label="Close">✕</button><svg class="mark-sm" aria-hidden="true"><use href="#adonis-mark"/></svg><div class="bar"><i style="width:100%"></i></div></div>
@@ -2296,7 +2305,7 @@ function planSummary(el){
   const plan = E.generate({...F.a, start:todayStr()});
   const days = plan.days.map((d,i)=>`<div class="pday"><b>Day ${i+1}: ${esc(d.name)}</b>${d.rest?`<div class="rest">${d.name==="Rest"?"Rest":"Walk, stretch or easy cardio"}</div>`:`<ol>${d.ex.map(e=>`<li${ssRole(d.ex,e)?` class="ssli ss-${ssRole(d.ex,e)}"`:""}>${esc(e.n)}${ssRole(d.ex,e)==="a"?` <span class="ssmark">Superset</span>`:""} <span class="sub">${e.type==="cardio"||e.type==="circuit" ? esc(e.wk[0].r) : `${e.wk[0].s} × ${esc(e.wk[0].r)}`}</span></li>`).join("")}</ol>`}</div>`).join("");
   sumShell(el, plan.title, "4 weeks. Week 1 is shown; the app adjusts sets, reps and weight each week.",
-    `${plan.warning?`<div class="warn"><b>Stop and call your provider</b> ${esc(plan.warning.replace(/^Stop and call your OB or midwife if you notice /,"if you notice "))}</div>`:""}
+    `${DOC_NOTE}${plan.warning?`<div class="warn"><b>Stop and call your provider</b> ${esc(plan.warning.replace(/^Stop and call your OB or midwife if you notice /,"if you notice "))}</div>`:""}
     ${plan.notes.length?`<div class="card"><ul style="margin:0;padding-left:18px">${plan.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`:""}${days}`, "Start today");
 }
 function startPlan(){
@@ -2437,7 +2446,7 @@ function openNutrition(){
   const a = {...prev};
   if(pf.sex) a.sex = pf.sex;
   if(pf.age) a.age = String(pf.age);
-  if(pf.heightIn){ a.hFt = String(Math.floor(pf.heightIn/12)); a.hIn = String(Math.round(pf.heightIn%12)); }
+  if(pf.heightIn){ a.hFt = String(Math.floor(pf.heightIn/12)); a.hIn = String(Math.round(pf.heightIn%12)); a.hCm = String(Math.round(pf.heightIn*2.54)); }
   if(b.weight) a.weight = String(Math.round(b.weight*10)/10);
   if(pf.status && pf.status!=="ask") a.status = pf.status;
   if(pf.dueDate) a.dueDate = pf.dueDate;
@@ -2456,7 +2465,7 @@ function nutriSummary(el){
   const r = N.compute(p, {today:todayStr(), trainingDays: S.plan ? trainingDaysPerWeek() : (+F.a.workDays||0), bf:p.bfMode==="tape"?null:b.bf, adj:0});
   const carbs = r.cycle ? `${r.carbsTrain} g training days · ${r.carbsRest} g rest days` : `${r.carbs} g`;
   sumShell(el, `${r.cal.toLocaleString()} calories a day`, goalLine(r),
-    `<div class="card"><dl class="kv">
+    `${DOC_NOTE}<div class="card"><dl class="kv">
       <dt>Protein</dt><dd>${r.protein} g</dd><dt>Carbs</dt><dd>${carbs}</dd><dt>Fat</dt><dd>${r.fat} g</dd>
       <dt>Body fat</dt><dd>${r.bf!=null?r.bf+"%":"Not used"}</dd><dt>BMI</dt><dd>${r.bmi}</dd>
       <dt>Burn at rest</dt><dd>${r.bmr.toLocaleString()} cal</dd><dt>Maintenance</dt><dd>${r.tdee.toLocaleString()} cal</dd>
@@ -2491,7 +2500,7 @@ function cutSummary(el){
   const r = N.compute(nutriInputs(), {today:todayStr(), trainingDays:trainingDaysPerWeek(), weight:b.weight, bf:b.bf, waist:b.waist, adj:n.adj||0, cut});
   const end = parse(addDays(todayStr(), cut.weeks*7)).toLocaleDateString(undefined,{month:"long",day:"numeric"});
   sumShell(el, `${r.cal.toLocaleString()} calories a day`, `${cut.weeks}-week cut, ending ${end}`,
-    `<div class="card"><dl class="kv"><dt>Protein</dt><dd>${r.protein} g</dd><dt>Carbs</dt><dd>${r.carbs} g</dd><dt>Fat</dt><dd>${r.fat} g</dd><dt>Planned loss</dt><dd>about ${Math.abs(Math.round(r.delta/500*10)/10)} lb a week</dd></dl></div>
+    `${DOC_NOTE}<div class="card"><dl class="kv"><dt>Protein</dt><dd>${r.protein} g</dd><dt>Carbs</dt><dd>${r.carbs} g</dd><dt>Fat</dt><dd>${r.fat} g</dd><dt>Planned loss</dt><dd>about ${Math.abs(Math.round(r.delta/500*10)/10)} lb a week</dd></dl></div>
     <p class="sub">Keep lifting heavy during the cut. It tells your body to hold on to muscle. Meritum checks your weekly trend and suggests changes if you're losing too fast or too slow.</p>
     ${r.notes.length?`<div class="card"><ul style="margin:0;padding-left:18px">${r.notes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}`, "Start my cut");
 }
@@ -2940,7 +2949,7 @@ function heroBody(){
     const P_ = pts.map(x=>`${(diff(x.d,pts[0].d)/span*350).toFixed(1)},${(6 + (mx===mn ? 22 : (mx-x.v)/(mx-mn)*44)).toFixed(1)}`).join(" ");
     spark = `<svg class="spark" viewBox="0 0 350 56" preserveAspectRatio="none" role="img" aria-label="7-day average weight over the last 30 days"><polyline points="${P_}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
   }
-  return `<span class="hk">${esc(lbl)}</span><div class="hbig"><b>${r1(w)}</b><span>lb</span>${ch!=null?`<em>${ch>0?"+":"−"}${r1(Math.abs(ch))} lb in 30 days</em>`:""}</div>${spark}`;
+  return `<span class="hk">${esc(lbl)}</span><div class="hbig"><b>${r1(UN.from(w, "lb"))}</b><span>${UN.name("lb")}</span>${ch!=null?`<em>${ch>0?"+":"−"}${r1(Math.abs(ch))} lb in 30 days</em>`:""}</div>${spark}`;
 }
 function renderToday(){
   const D = day(cur), isToday = cur===todayStr();
@@ -2951,7 +2960,7 @@ function renderToday(){
   let h = "";
 
   // pinned note from a coach
-  if(COACHING && COACHING.note && COACHING.note.text) h += `<div class="tcard coachnote"><div class="th"><b>From ${esc(COACHING.coachName)}</b>${COACHING.note.t?`<span>${esc(ago(COACHING.note.t))}</span>`:""}</div><p>${esc(COACHING.note.text)}</p></div>`;
+  if(COACHING && COACHING.note && COACHING.note.text) h += `<div class="tcard coachnote"><div class="th"><b>From ${esc(COACHING.coachName)}</b>${COACHING.note.t?`<span>${esc(ago(COACHING.note.t))}</span>`:""}</div><p translate="no">${esc(COACHING.note.text)}</p></div>`;
 
   // workout
   if(!S.plan) h += `<div class="tcard"><div class="th"><b>Your training plan</b></div><p>Answer a few quick questions and Meritum builds a 4-week plan around your goal, schedule and equipment.</p><button class="primary" id="build" style="background:var(--gold-btn);color:#1E1E22">Build my plan</button></div>`;
@@ -2965,11 +2974,15 @@ function renderToday(){
     const others = P.ex.length - L.length, prs = Object.values(D.lifts).reduce((a,ss)=>a+ss.filter(s=>s.pr).length,0);
     const status = D.complete ? `Finished ✓${D.dur!=null?` · ${wclockTxt(D)}`:""}${prs?` · ${prs} new record${prs>1?"s":""}`:""}` : done ? `${done} of ${total} sets done` : `${L.length} exercises · ${total} sets${others?` + ${others} more`:""}`;
     const trip = tripOn(cur), lite = lifeNote(cur);
-    h += `<div class="tcard"><div class="th"><b>Workout</b><span>${esc(status)}</span></div>
-      <p>${esc(L.slice(0,4).map(x=>x.name).join(", "))}${L.length>4?", and more":""}.</p>
+    // a day of only cardio or circuits has no lifts for workout mode, so it starts on the Train tab instead
+    const noLifts = !L.length, sessDone = noLifts && P.ex.every((e,ei)=>((D.cardio||{})[`${ei}:${e.n}`]||{}).done);
+    const names = noLifts ? P.ex.map(e=>e.n) : L.map(x=>x.name);
+    const right = noLifts && !D.complete ? (sessDone ? "Logged ✓" : "") : status;
+    h += `<div class="tcard"><div class="th"><b>Workout</b>${right?`<span>${esc(right)}</span>`:""}</div>
+      <p>${esc(names.slice(0,4).join(", "))}${names.length>4?", and more":""}.</p>
       ${trip?`<p class="tip">On the road${trip.place?` in ${esc(trip.place)}`:""}: exercises are swapped to fit your equipment.</p>`:""}${lite?`<p class="tip">${esc(lite)}</p>`:""}
       ${D.complete ? `<button class="linkbtn" data-gotab="train">See what you did</button>`
-        : `<button class="primary start" id="focusgo">${done?"Resume workout":"Start workout"}</button><div class="acts"><button class="linkbtn" data-gotab="train">See the full list</button><button class="linkbtn" data-act="sick-open">Feeling sick?</button></div>`}</div>`;
+        : `<button class="primary start" id="focusgo">${done||(noLifts&&D.startedAt)?"Resume workout":"Start workout"}</button><div class="acts">${noLifts?"":`<button class="linkbtn" data-gotab="train">See the full list</button>`}<button class="linkbtn" data-act="sick-open">Feeling sick?</button></div>`}</div>`;
   }
 
   // food
@@ -2986,7 +2999,7 @@ function renderToday(){
   // check-in
   const ws = weights(), a7 = avg7(ws, cur);
   h += `<div class="tcard"><div class="th"><b>Check-in</b>${a7!=null?`<span>7-day average ${a7.toFixed(1)} lb</span>`:""}</div>
-    <div class="ci"><input id="bw" inputmode="decimal" placeholder="Weight (lb)" value="${esc(D.weight)}" aria-label="Today's weight in pounds"><button class="linkbtn" data-gotab="body">Trends</button></div></div>`;
+    <div class="ci"><input id="bw" data-u="lb" inputmode="decimal" placeholder="Weight (lb)" value="${esc(D.weight)}" aria-label="Today's weight in pounds"><button class="linkbtn" data-gotab="body">Trends</button></div></div>`;
   h += forecastCard();
 
   // this week
@@ -3022,8 +3035,17 @@ function focusList(){
     return {e, name, R};
   });
 }
+/* cardio and circuit days: start the workout clock and open the session on the Train tab, where it's logged */
+function startSession(){
+  const p = progInfo(cur); if(p.before || !S.plan) return;
+  const P = dayDef(p.dn); if(!P || P.rest) return;
+  const D = day(cur);
+  if(!D.complete && !D.startedAt && cur===todayStr()){ D.startedAt = Date.now(); saveDay(cur); }
+  tab = "train"; render();
+  const el = $("#lifts"); if(el) el.scrollIntoView({block:"center"});
+}
 function openFocus(){
-  const L = focusList(); if(!L.length) return;
+  const L = focusList(); if(!L.length){ startSession(); return; }
   const D = day(cur), i = L.findIndex(x=>D.lifts[x.name].slice(0,x.R.s).some(s=>!s.done));
   FOCUS = {i: i<0 ? L.length-1 : i};
   if(!D.complete && !D.startedAt && cur===todayStr()){ D.startedAt = Date.now(); saveDay(cur); }   // workout clock starts on "Start workout"
@@ -3060,7 +3082,7 @@ function renderFocus(){
       const pre = focusPre(it, sets, i, sug);
       if(simple) return `<div class="fcur"><div class="lab">Set ${i+1} of ${R.s} · ${esc(R.r)}</div><button class="flog" data-flog="${i}">Done</button></div>`;
       const wBox = bw ? "" : `<div class="fnum"><button data-fstep="w" data-d="-1" aria-label="Less weight">−</button>
-          <label><input inputmode="decimal" value="${esc(pre.w)}" placeholder="—" data-ex="${esc(name)}" data-i="${i}" data-k="w" aria-label="Weight for set ${i+1}"><span class="u">lb</span></label>
+          <label><input inputmode="decimal" value="${esc(pre.w)}" placeholder="—" data-ex="${esc(name)}" data-i="${i}" data-k="w" data-u="lb" aria-label="Weight for set ${i+1}"><span class="u">lb</span></label>
           <button data-fstep="w" data-d="1" aria-label="More weight">+</button></div>`;
       const rBox = repsNumeric ? `<div class="fnum"><button data-fstep="r" data-d="-1" aria-label="Fewer reps">−</button>
           <label><input inputmode="numeric" value="${esc(pre.r)}" placeholder="${amrap?"max":"0"}" data-ex="${esc(name)}" data-i="${i}" data-k="r" aria-label="Reps for set ${i+1}"><span class="u">reps</span></label>
@@ -3108,7 +3130,9 @@ $("#focus").addEventListener("click", e=>{
   if(t.dataset.fstep){
     const i = sets.slice(0,it.R.s).findIndex(s=>!s.done); if(i<0) return;
     const pre = focusPre(it, sets, i, focusSug(it)), k = t.dataset.fstep, d = +t.dataset.d;
-    if(k==="w"){ const w = num(pre.w), inc = CO.step(it.name, w) || 5; sets[i].w = String(Math.max(0, Math.round((w + d*inc)*10)/10)); }
+    if(k==="w"){ const w = num(pre.w), inc = CO.step(it.name, w) || 5;
+      if(UN.metric){ const kg = UN.tidy(UN.from(w, "lb")); sets[i].w = String(Math.round(UN.to(Math.max(0, kg + d*CO.stepKg(it.name, kg)), "lb")*100)/100); }
+      else sets[i].w = String(Math.max(0, Math.round((w + d*inc)*10)/10)); }
     else { sets[i].r = String(Math.max(0, Math.floor(num(pre.r)) + d)); }
     if(k==="w" && sets[i].r==="" && pre.r!=="") sets[i].r = pre.r;      // keep the shown reps
     if(k==="r" && sets[i].w==="" && pre.w!=="") sets[i].w = pre.w;      // keep the shown weight
@@ -3349,7 +3373,7 @@ function summaryHTML(d){
   const D = S.days[d] || {}, st = workoutStats(D), w = D.wear;
   const tile = (v, k) => `<div class="stile"><b>${v}</b><span>${k}</span></div>`;
   let h = `<div data-sum="${esc(d)}"><p class="sub">${esc(workoutName(d))} · ${esc(parse(d).toLocaleDateString(undefined,{weekday:"long", month:"short", day:"numeric"}))}</p>
-    <div class="stiles">${D.dur!=null ? tile(wclockTxt(D), "time") : ""}${st.sets ? tile(st.sets, st.sets===1?"set":"sets") : ""}${st.vol ? tile(st.vol.toLocaleString(), "lb lifted") : ""}${st.prs ? tile(st.prs, st.prs===1?"new record":"new records") : ""}</div>`;
+    <div class="stiles">${D.dur!=null ? tile(wclockTxt(D), "time") : ""}${st.sets ? tile(st.sets, st.sets===1?"set":"sets") : ""}${st.vol ? tile(Math.round(UN.from(st.vol, "lb")).toLocaleString(), "lb lifted") : ""}${st.prs ? tile(st.prs, st.prs===1?"new record":"new records") : ""}</div>`;
   if(!HEALTH){
     h += `<p class="tip">In the Meritum iPhone app, your watch's calories and heart rate show up here too.</p>`;
   } else if(!healthOn()){
@@ -3485,14 +3509,15 @@ function checkBodyWins(d, what){
 
 /* ---------- account menu: reset plans, send feedback ---------- */
 const FEEDBACK_EMAIL = "support@dmndconsultinggroup.com";   // the feedback inbox ("Send feedback" in the menu)
-const APP_VERSION = "2026.12.10.4";   // bump with the cache VERSION in sw.js on every release
+const APP_VERSION = "2027.01.01.1";   // bump with the cache VERSION in sw.js on every release
 /* ---------- Meritum Premium ----------
    Everything needed to get results is free. Premium adds things that save time or go deeper:
    meal plans (grocery and prep lists), weekly calorie check-ins, carb cycling and the muscle vs fat chart.
    The Meritum Promise: anyone already using those before Premium existed keeps them free, for good.
    That's anyone with logged days or plans dated before PREMIUM_FROM; the flag then lives in their profile. */
-const PREMIUM_FROM = "2026-12-12";
+const PREMIUM_FROM = "2027-01-01";
 const TERMS_URL = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
+const SUPPORT_URL = "https://tgoff3492.github.io/adonis/support.html";
 const PRIVACY_URL = "https://tgoff3492.github.io/adonis/privacy.html";
 function firstDataDate(){
   const ds = Object.keys(S.days||{}).filter(d=>{ const D = S.days[d]; return D && ((D.food&&D.food.length) || Object.keys(D.lifts||{}).length || D.weight || D.complete); });
@@ -3626,16 +3651,30 @@ function openMenu(){
   const u = Cloud.user;
   openSheet("Your Meritum", `<div class="sheetbrand"><svg class="mark" aria-hidden="true"><use href="#adonis-mark"/></svg><span class="wordmark">MERITUM</span></div><div class="menu-list">
     <button class="menu-item" data-premium="menu"><span>Meritum Premium<small>${esc(premiumStatus())}</small></span></button>
-    ${u ? `<button class="menu-item" data-menu="account"><span class="avatar" aria-hidden="true">${esc(initial(u))}</span><span>${esc(u.displayName || "Your account")}<small>${esc(u.email || "")}</small></span></button>` : ""}
-    ${u ? `<button class="menu-item" data-coach="mine"><span>Your coach<small>${COACH.mine ? `Linked to ${esc(COACH.mine.name)}` : "Have a trainer? Enter their invite code"}</small></span></button>
-    <button class="menu-item" data-coach="coach"><span>Coach mode<small>${coachOn() ? "Your clients and invite code" : "For trainers with an activation code"}</small></span></button>` : ""}
+    ${u ? `<button class="menu-item" data-menu="account"><span class="avatar" aria-hidden="true">${esc(initial(u))}</span><span>${esc(u.displayName || "Your account")}<small>${esc(u.email || "")}</small></span></button>` : Cloud.enabled ? `<button class="menu-item" data-menu="signup"><span>Create an account or sign in<small>Back up your plans and logs, and use them on any phone</small></span></button>` : ""}
+    ${u && (COACHING_ON || COACH.mine) ? `<button class="menu-item" data-coach="mine"><span>Your coach<small>${COACH.mine ? `Linked to ${esc(COACH.mine.name)}` : "Have a trainer? Enter their invite code"}</small></span></button>` : ""}
+    ${u && COACHING_ON ? `<button class="menu-item" data-coach="coach"><span>Coach mode<small>${coachOn() ? "Your clients and invite code" : "For trainers with an activation code"}</small></span></button>` : ""}
     ${HEALTH ? `<button class="menu-item" data-health="menu"><span>Apple Health and wearables<small>${healthOn() ? "Connected: calories and heart rate from your watch" : "Add calories and heart rate from your watch"}</small></span></button>` : ""}
+    <button class="menu-item" data-menu="lang"><span>Language and units<small>${esc(I18N.LANGS.find(l=>l[0]===I18N.lang)[1])} · ${UN.metric ? "kg, cm, km" : "lb, in, mi"}</small></span></button>
     <button class="menu-item" data-menu="feedback"><span>Send feedback<small>Tell us what's working and what isn't</small></span></button>
     <button class="menu-item" data-menu="backup"><span>Save a backup<small>${u ? "Optional, since your account saves everything" : S.settings.lastBackup?`Last backup: ${esc(parse(S.settings.lastBackup).toLocaleDateString(undefined,{month:"short",day:"numeric"}))}`:"No backup yet"}</small></span></button>
     <button class="menu-item" data-menu="restore"><span>Restore from backup<small>Load a backup file, like when you get a new phone</small></span></button>
     <button class="menu-item danger" data-menu="reset"><span>Reset all plans<small>Start fresh with new workout, nutrition and meal plans</small></span></button>
-  </div>${testerNew() ? `<p class="tip" style="margin-top:16px"><b>Tester mode:</b> you're seeing Meritum as a new customer would, without the early-user free Premium. Tap the version line 5 times to turn it off.</p>` : ""}<p class="tip" id="verline" style="margin-top:16px">Meritum version ${APP_VERSION}</p>`);
+  </div>${testerNew() ? `<p class="tip" style="margin-top:16px"><b>Tester mode:</b> you're seeing Meritum as a new customer would, without the early-user free Premium. Tap the version line 5 times to turn it off.</p>` : ""}<p class="tip pw-links" style="margin-top:16px"><a href="${SUPPORT_URL}" target="_blank" rel="noopener">Help</a> · <a href="${PRIVACY_URL}" target="_blank" rel="noopener">Privacy Policy</a> · <a href="${TERMS_URL}" target="_blank" rel="noopener">Terms of Use</a></p><p class="tip" id="verline" style="margin-top:16px">Meritum version ${APP_VERSION}</p>`);
 }
+function langHTML(){
+  const opt = (attr, k, on, name, sub) => `<button class="opt single" ${attr}="${k}" role="radio" aria-checked="${on}" aria-pressed="${on}"><span class="box">${on?"✓":""}</span><span><b>${esc(name)}</b>${sub?`<small style="display:block;color:var(--muted)">${esc(sub)}</small>`:""}</span></button>`;
+  return `<h2 style="font-size:20px">Language</h2><div class="opts" role="radiogroup" aria-label="Language">${I18N.LANGS.map(([k,n])=>opt("data-setlang", k, I18N.lang===k, n)).join("")}</div>
+    <h2 style="font-size:20px;margin-top:18px">Units</h2><div class="opts" role="radiogroup" aria-label="Units">${opt("data-setunits", "us", !UN.metric, "US units", "Pounds, feet and inches, miles")}${opt("data-setunits", "metric", UN.metric, "Metric", "Kilograms, centimeters, kilometers")}</div>
+    <p class="tip">Your logs stay the same. Only how they're shown changes.</p>`;
+}
+function reloadApp(){ cacheLocal(); try{ sessionStorage.setItem("meritum-skip-intro","1"); }catch(e){} location.reload(); }
+document.addEventListener("click", e=>{
+  const t = e.target.closest("[data-setlang],[data-setunits]"); if(!t) return;
+  if(t.dataset.setlang){ if(t.dataset.setlang===I18N.lang) return; I18N.setLang(t.dataset.setlang); }
+  else { if((t.dataset.setunits==="metric")===UN.metric) return; I18N.setUnits(t.dataset.setunits); }
+  reloadApp();
+});
 function resetHTML(){
   const has = [S.plan?"your workout plan":"", S.nutri?"your nutrition targets":"", S.mealplan?"your meal plan":""].filter(Boolean);
   return `<p class="sub">This clears ${has.length ? esc(has.join(", ").replace(/, ([^,]*)$/," and $1")) : "your plans"} so you can build new ones from scratch.</p>
@@ -3659,8 +3698,10 @@ $("#menu").addEventListener("click", openMenu);
 document.addEventListener("click", async e=>{
   const t = e.target.closest("[data-menu]"); if(!t) return;
   const m = t.dataset.menu;
+  if(m==="signup"){ closeBuilder(); showAuth("signup"); return; }
   if(m==="feedback"){ openSheet("Send feedback", feedbackHTML()); setTimeout(()=>{ const x=$("#fbtext"); x && x.focus(); }, 50); return; }
   if(m==="account"){ openAccount(); return; }
+  if(m==="lang"){ openSheet("Language and units", langHTML()); return; }
   if(m==="backup"){ exportData(); return; }
   if(m==="restore"){ $("#importfile").click(); return; }
   if(m==="reset"){ openSheet("Reset all plans", resetHTML()); return; }
@@ -3923,6 +3964,12 @@ const AUTHBRAND = `<div class="sheetbrand"><svg class="mark" aria-hidden="true">
 const GHOST = `style="background:var(--field);color:var(--ink);border:1px solid var(--line)"`;
 let AUTH = {mode:"signup", email:"", msg:"", ok:""}, mergeResolve = null;
 function showAuth(mode, extra){ AUTH = {...AUTH, msg:"", ok:"", ...(extra||{}), mode}; const el = $("#auth"); el.hidden = false; renderAuth(); el.scrollTop = 0; }
+/* using Meritum without an account: everything stays on this phone. The choice is remembered on the device until someone signs in. */
+const GUEST_KEY = "meritum-guest";
+function isGuest(){ try{ return localStorage.getItem(GUEST_KEY)==="1"; }catch(e){ return false; } }
+function setGuest(on){ try{ on ? localStorage.setItem(GUEST_KEY,"1") : localStorage.removeItem(GUEST_KEY); }catch(e){} }
+// not while this phone still holds an account's data (a sign-in that expired): that person needs to sign back in
+function guestBtn(){ return Cloud.claimed ? "" : `<button class="alt" data-auth-go="guest">Continue without an account</button><p class="tip" style="text-align:center;margin:2px 0 0">Your plans and logs stay on this phone only. You can create an account anytime.</p>`; }
 function hideAuth(){ const el = $("#auth"); const was = !el.hidden; el.hidden = true; el.innerHTML = ""; return was; }
 function loggedDays(){ return Object.keys(S.days).filter(d=>!Cloud.blankDay(S.days[d])).length; }
 function hasLocalData(){ return !!(S.plan || S.nutri || S.mealplan || loggedDays()); }
@@ -3940,7 +3987,7 @@ function renderAuth(){
       <label class="checkrow"><input type="checkbox" data-auth-show><span>Show password</span></label>
       <div class="err" role="alert">${esc(a.msg)}</div>
       <button class="primary start" type="submit">Create account</button></form>
-    <button class="alt" data-auth-go="signin">Already have an account? Sign in</button>${keepNote}`;
+    <button class="alt" data-auth-go="signin">Already have an account? Sign in</button>${guestBtn()}${keepNote}`;
   else if(a.mode==="reset") h = `<h2>Reset your password</h2><p class="sub">Enter your account's email and we'll send you a link to pick a new password.</p>
     <form data-auth="reset" novalidate>${authField("au-email","Email","email","email")}
       <div class="err" role="alert">${esc(a.msg)}</div><div class="ok" role="status">${esc(a.ok)}</div>
@@ -3959,8 +4006,9 @@ function renderAuth(){
       <div class="err" role="alert">${esc(a.msg)}</div>
       <button class="primary start" type="submit">Sign in</button></form>
     <button class="alt" data-auth-go="reset">Forgot your password?</button>
-    <button class="alt" style="margin-top:0" data-auth-go="signup">New to Meritum? Create an account</button>${keepNote}`;
-  $("#auth").innerHTML = `<div class="in">${AUTHBRAND}${h}</div>`;
+    <button class="alt" style="margin-top:0" data-auth-go="signup">New to Meritum? Create an account</button>${guestBtn()}${keepNote}`;
+  const other = I18N.LANGS.find(l=>l[0]!==I18N.lang);
+  $("#auth").innerHTML = `<div class="in">${AUTHBRAND}${h}${a.mode==="signup"||a.mode==="signin" ? `<button class="alt" data-setlang="${other[0]}" lang="${other[0]}">${esc(other[1])}</button>` : ""}</div>`;
 }
 document.addEventListener("submit", async e=>{
   const f = e.target.closest("form[data-auth]"); if(!f) return;
@@ -3990,6 +4038,7 @@ document.addEventListener("click", async e=>{
     const g = t.dataset.authGo;
     if(g==="retry"){ showAuth("loading"); Cloud.retry(); return; }
     if(g==="signout"){ try{ await Cloud.signOut(); }catch(x){} showAuth("signin"); return; }
+    if(g==="guest"){ setGuest(true); hideAuth(); render(); window.scrollTo(0,0); return; }
     const em = $("#au-email"); if(em) AUTH.email = em.value.trim();
     showAuth(g); setTimeout(()=>{ const f = $("#auth input"); f && !f.value && f.focus(); }, 50); return;
   }
@@ -4076,6 +4125,9 @@ function openAccount(){
 }
 /* ---------- coaching: link to a coach, coach mode (cloud.js Cloud.coach does the Firebase work) ---------- */
 // coach access is locked: it takes a one-time activation code from an admin (admins/{uid}, made in the Firebase console)
+// COACHING_ON: coach mode isn't in version 1.0. While it's off, nobody can turn on coach mode or link to a coach;
+// someone already linked still sees "Your coach", so they can unlink.
+const COACHING_ON = false;
 let COACH = {uid:"", profile:null, mine:null, admin:false, loaded:false};
 // what this person's coach has set for them: {targets, letEdit, note, coachName}. Kept on the device for offline use.
 let COACHING = null;
@@ -4107,7 +4159,7 @@ async function loadCoach(){
 // pick up new targets or a new note when the app comes back to the front (at most once a minute)
 document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible" && Cloud.user && Date.now()-COACH_AT > 60000) loadCoach(); });
 function clearCoach(){ COACH = {uid:"", profile:null, mine:null, admin:false, loaded:false}; COACHING = null; try{ localStorage.removeItem(COACHING_KEY); localStorage.removeItem(OWN_KEY); }catch(e){} renderModeSwitch(); }
-const coachActive = () => !!(COACH.profile && COACH.profile.active);
+const coachActive = () => COACHING_ON && !!(COACH.profile && COACH.profile.active);
 const coachOn = () => coachActive() && !!COACH.profile.code;
 function renderModeSwitch(){ const el = $("#modesw"); if(el) el.hidden = !(Cloud.user && coachOn()); }
 // coaching screens need fresh info from the account first; offline, say so instead of guessing
@@ -4132,6 +4184,7 @@ function openMyCoach(){
       <p class="tip">Unlinking stops their access right away. Your data stays in your account.</p></div>`);
     return;
   }
+  if(!COACHING_ON){ closeBuilder(); return; }   // just unlinked
   openSheet("Your coach", `<div class="acct"><p class="sub">Working with a trainer or coach? Enter the invite code they gave you to link your Meritum account.</p>
     <form class="card" data-coachf="link" novalidate><div class="field"><label for="co-code">Invite code</label><input id="co-code" class="codein" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="12" placeholder="ABCD-2345"></div>
     <div class="err" role="alert"></div><button class="primary" type="submit">Link to my coach</button></form>
@@ -4139,6 +4192,7 @@ function openMyCoach(){
   setTimeout(()=>{ const x = $("#co-code"); x && x.focus(); }, 50);
 }
 function openCoach(){
+  if(!COACHING_ON){ closeBuilder(); return; }
   COACHNEXT = "coach";
   const p = COACH.profile;
   if(!coachActive()){
@@ -4300,7 +4354,7 @@ document.addEventListener("click", async e=>{
     if(g==="delkey"){ confirmSheet("Cancel activation code", `${esc(prettyKey(t.dataset.key))} will stop working. Nobody has used it yet.`, "Cancel this code", "delkey-go", `data-key="${esc(t.dataset.key)}"`); return; }
     if(g==="delkey-go"){ busy("Cancelling…"); await C.deleteKey(t.dataset.key); openCoach(); showToast("Code cancelled."); return; }
     if(g==="copy"){ try{ await navigator.clipboard.writeText(prettyCode(COACH.profile.code)); showToast("Code copied."); }catch(x){ showToast("Couldn't copy. Press and hold the code to copy it."); } return; }
-    if(g==="share"){ try{ await navigator.share({title:"Train with me on Meritum", text:`I'm coaching on Meritum. In the app, open the menu, tap Your coach and enter my invite code: ${prettyCode(COACH.profile.code)}`, url: (window.MeritumNative && MeritumNative.on) ? MeritumNative.webUrl : location.origin + location.pathname}); }catch(x){} return; }
+    if(g==="share"){ try{ await navigator.share({title:I18N.t("Train with me on Meritum"), text:I18N.t(`I'm coaching on Meritum. In the app, open the menu, tap Your coach and enter my invite code: ${prettyCode(COACH.profile.code)}`), url: (window.MeritumNative && MeritumNative.on) ? MeritumNative.webUrl : location.origin + location.pathname}); }catch(x){} return; }
     if(g==="newcode"){ confirmSheet("New invite code", "Your current code stops working. Clients already linked to you stay linked.", "Make a new code", "newcode-go"); return; }
     if(g==="newcode-go"){ busy("Making a new code…"); const code = await C.newCode(); COACH.profile = {...COACH.profile, code}; openCoach(); showToast("New code ready.", true); return; }
     if(g==="remove"){ const n = t.dataset.name; confirmSheet("Remove client", `${esc(n)} will be unlinked and you'll lose access to their logs right away. Their data stays in their account.`, `Remove ${esc(n)}`, "remove-go", `data-id="${esc(t.dataset.id)}" data-name="${esc(n)}"`); return; }
@@ -4356,10 +4410,10 @@ const CloudApp = {
   askMerge(){ return new Promise(res=>{ mergeResolve = res; showAuth("merge"); }); },
   onStatus(){ const el = $("#syncline"); if(el) el.innerHTML = syncLine(); },
   onAuth(u, phase, msg){
-    if(!u){ if($("#auth").hidden) showAuth(Cloud.claimed ? "signin" : "signup"); return; }
+    if(!u){ if(isGuest() && !Cloud.claimed) return; if($("#auth").hidden) showAuth(Cloud.claimed ? "signin" : "signup"); return; }
     if(phase==="loading"){ showAuth("loading"); return; }
     if(phase==="error"){ showAuth("error", {msg}); return; }
-    if(phase==="ready"){ loadCoach(); const wasShowing = hideAuth(); render(); if(wasShowing) showToast(`Signed in${u.displayName ? ` as ${u.displayName}` : ""}. Everything now saves to your account.`, true); }
+    if(phase==="ready"){ setGuest(false); loadCoach(); const wasShowing = hideAuth(); render(); if(wasShowing) showToast(`Signed in${u.displayName ? ` as ${u.displayName}` : ""}. Everything now saves to your account.`, true); }
   }
 };
 
@@ -4367,7 +4421,7 @@ loadLocal();
 render();
 Cloud.start(CloudApp);
 // accounts are on and this phone isn't signed in yet: show the sign-up screen behind the splash
-if(Cloud.enabled && !Cloud.claimed) showAuth("signup");
+if(Cloud.enabled && !Cloud.claimed && !isGuest()) showAuth("signup");
 // start the intro now that the startup work is done, once its fonts are in (capped, so a slow network never holds it up)
 (() => {
   const h = $("#home"); if(!h || h.hidden || !h.classList.contains("wait")) return;
